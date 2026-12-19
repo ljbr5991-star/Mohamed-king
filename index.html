@@ -66,25 +66,37 @@
             background: linear-gradient(135deg, #fde68a 0%, #d4af37 55%, #8c6b14 100%);
         }
         .royal-card {
-            background: linear-gradient(180deg, rgba(18,18,22,0.97) 0%, rgba(45,6,12,0.38) 100%);
-            border: 1px solid rgba(212,175,55,0.30);
-            box-shadow: 0 14px 44px rgba(0,0,0,0.7);
+            background: linear-gradient(180deg, rgba(18,18,22,0.97) 0%, rgba(45,6,12,0.42) 100%);
+            border: 1px solid rgba(212,175,55,0.32);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.75);
+        }
+        .glass-bar {
+            background: rgba(18,18,22,0.88);
+            backdrop-filter: blur(12px);
         }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #09090b; }
         ::-webkit-scrollbar-thumb { background: #4a0e17; border-radius: 9999px; border: 1px solid #d4af37; }
         .markdown-body h1, .markdown-body h2, .markdown-body h3 {
-            color: #fde68a; font-weight: 800; margin: 0.65rem 0 0.35rem;
+            color: #fde68a; font-weight: 800; margin: 0.75rem 0 0.35rem;
         }
-        .markdown-body p { margin-bottom: 0.5rem; line-height: 1.8; }
-        .markdown-body ul, .markdown-body ol { padding-right: 1.25rem; margin-bottom: 0.5rem; }
+        .markdown-body p { margin-bottom: 0.55rem; line-height: 1.9; }
+        .markdown-body ul, .markdown-body ol { padding-right: 1.35rem; margin-bottom: 0.55rem; }
         .markdown-body ul { list-style-type: disc; }
         .markdown-body ol { list-style-type: decimal; }
-        .markdown-body li { margin-bottom: 0.25rem; line-height: 1.7; }
+        .markdown-body li { margin-bottom: 0.3rem; line-height: 1.8; }
         .markdown-body strong { color: #fef08a; font-weight: 700; }
-        .markdown-body table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.85rem; }
-        .markdown-body th, .markdown-body td { border: 1px solid rgba(212,175,55,0.3); padding: 0.45rem 0.6rem; text-align: right; }
-        .markdown-body th { background: rgba(74,14,23,0.75); color: #fde68a; }
+        .markdown-body table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.85rem; }
+        .markdown-body th, .markdown-body td { border: 1px solid rgba(212,175,55,0.32); padding: 0.5rem 0.65rem; text-align: right; }
+        .markdown-body th { background: rgba(74,14,23,0.82); color: #fde68a; }
+        .markdown-body blockquote {
+            border-right: 3px solid #d4af37;
+            background: rgba(74,14,23,0.35);
+            padding: 0.5rem 0.85rem;
+            border-radius: 0.5rem;
+            color: #fef08a;
+            margin: 0.6rem 0;
+        }
         @keyframes bounceDot {
             0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
             40% { transform: scale(1); opacity: 1; }
@@ -124,6 +136,31 @@
                 <button onclick="closeLimitModal()" class="flex-1 py-2.5 rounded-xl bg-obsidian-800 text-gray-300 text-sm font-semibold">إلغاء</button>
                 <button onclick="saveLimitModal()" class="flex-1 py-2.5 rounded-xl gold-gradient-bg text-obsidian-950 text-sm font-extrabold">حفظ</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Interactive Quiz Drawer/Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="royal-card rounded-3xl max-w-xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-gold-500/20 pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="award" class="w-5 h-5 text-gold-400"></i>
+                    <h3 class="text-base sm:text-lg font-extrabold gold-gradient-text">اختبار الخديوي التفاعلي من المذكرة</h3>
+                </div>
+                <button onclick="closeQuizModal()" class="p-1.5 rounded-xl bg-obsidian-900 text-gray-400 hover:text-gold-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                <button onclick="startQuiz('all')" class="px-3 py-1.5 rounded-xl bg-burgundy-900 border border-gold-500/35 text-xs font-bold text-gold-200">كل الوحدات</button>
+                <button onclick="startQuiz('u1')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-gold-500/20 text-xs text-gray-200 hover:border-gold-400">الوحدة 1</button>
+                <button onclick="startQuiz('u2')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-gold-500/20 text-xs text-gray-200 hover:border-gold-400">الوحدة 2</button>
+                <button onclick="startQuiz('u3')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-gold-500/20 text-xs text-gray-200 hover:border-gold-400">الوحدة 3</button>
+                <button onclick="startQuiz('u4')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-gold-500/20 text-xs text-gray-200 hover:border-gold-400">الوحدة 4</button>
+            </div>
+
+            <div id="quiz-body" class="space-y-4"></div>
         </div>
     </div>
 
@@ -260,10 +297,19 @@
                     </div>
                     <p id="quota-remaining" class="text-[10px] text-gray-400">متبقي 20 سؤالاً اليوم</p>
                 </div>
+                <div class="p-2.5 rounded-2xl bg-burgundy-950/60 border border-gold-500/20 flex items-center justify-between text-xs">
+                    <span class="text-gold-200 font-semibold">أعلى درجة اختبار</span>
+                    <span id="best-quiz-score" class="font-extrabold text-emerald-300">0 / 5</span>
+                </div>
             </div>
 
             <div class="p-4 flex-1 overflow-y-auto space-y-2">
-                <p class="text-[11px] font-bold text-gold-300/90 mb-2">أسئلة سريعة من المذكرة</p>
+                <button onclick="openQuizModal()" class="w-full py-2.5 px-3 rounded-xl gold-gradient-bg text-obsidian-950 text-xs font-extrabold flex items-center justify-center gap-2 shadow-md hover:brightness-110 transition mb-2">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>اختبار تفاعلي من المذكرة</span>
+                </button>
+
+                <p class="text-[11px] font-bold text-gold-300/90 mb-1.5">أسئلة سريعة من المذكرة</p>
                 <button onclick="sendQuickPrompt('اشرح تضاريس قارات العالم الجديد (أمريكا الشمالية والجنوبية وأستراليا) من المذكرة.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: تضاريس قارات العالم الجديد</button>
                 <button onclick="sendQuickPrompt('قارن بين حضارة المايا وحضارة الإنكا من حيث الموقع وأهم الإنجازات في جدول.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: المقارنة بين المايا والإنكا</button>
                 <button onclick="sendQuickPrompt('ما هي نتائج الكشوف الجغرافية على العالم الإسلامي ومصر؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: نتائج الكشوف الجغرافية</button>
@@ -272,10 +318,16 @@
                 <button onclick="sendQuickPrompt('اشرح مفهوم النظم البيئية في قارات العالم الجديد وأهم أنواعها.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 3: النظم البيئية والتغير المناخي</button>
                 <button onclick="sendQuickPrompt('ما هي أسباب وأهم أحداث الثورة العرابية والاحتلال البريطاني لمصر؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 4: الثورة العرابية والاحتلال البريطاني</button>
 
-                <button onclick="clearChatMessages()" class="w-full mt-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-950 border border-gray-700 text-xs text-gray-300 flex items-center justify-center gap-1.5 transition">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    <span>مسح المحادثة الحالية</span>
-                </button>
+                <div class="grid grid-cols-2 gap-2 pt-3">
+                    <button onclick="exportChatTxt()" class="py-2 rounded-xl bg-burgundy-950 hover:bg-burgundy-900 border border-gold-500/25 text-gold-300 text-[11px] font-bold flex items-center justify-center gap-1 transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>حفظ نصي</span>
+                    </button>
+                    <button onclick="clearChatMessages()" class="py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-950 border border-gray-700 text-gray-300 text-[11px] flex items-center justify-center gap-1 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>مسح الشات</span>
+                    </button>
+                </div>
             </div>
 
             <div class="p-3 border-t border-gold-500/20 space-y-2">
@@ -305,7 +357,7 @@
         </aside>
 
         <main class="flex-1 flex flex-col min-w-0 h-screen">
-            <header class="px-4 py-3 bg-obsidian-900/95 border-b border-gold-500/20 flex items-center justify-between gap-2 shrink-0">
+            <header class="glass-bar px-4 py-3 border-b border-gold-500/20 flex items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-gold-400">
                         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -316,10 +368,30 @@
                         <p class="text-[10px] sm:text-[11px] text-gray-400 truncate">مقفول على مذكرة الدراسات الاجتماعية — الصف الثالث الإعدادي (2026-2027م)</p>
                     </div>
                 </div>
-                <span id="ai-mode-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-burgundy-900/80 border border-gold-500/30 text-[10px] font-bold text-gold-300">Gemini 2.5 Flash • مذكرة</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openQuizModal()" class="px-3 py-1.5 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-[10px] sm:text-[11px] font-bold text-gold-200 flex items-center gap-1 transition">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>اختبار</span>
+                    </button>
+                    <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-burgundy-900/80 border border-gold-500/30 text-[10px] font-bold text-gold-300">مقفول على المذكرة</span>
+                </div>
             </header>
 
-            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[radial-gradient(circle_at_bottom_right,_rgba(74,14,23,0.18),_transparent_50%)]">
+            <!-- Quick Study & Answer Style Bar -->
+            <div class="px-4 py-2 bg-obsidian-950/85 border-b border-gold-500/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+                    <button onclick="sendQuickPrompt('هات 3 أسئلة بما تفسر من المذكرة مع الإجابات.')" class="shrink-0 px-3 py-1 rounded-full bg-obsidian-900 hover:bg-burgundy-900 border border-gold-500/25 text-[11px] text-gold-200 transition">بما تفسر</button>
+                    <button onclick="sendQuickPrompt('هات 3 أسئلة ما النتائج المترتبة على من المذكرة مع الإجابات.')" class="shrink-0 px-3 py-1 rounded-full bg-obsidian-900 hover:bg-burgundy-900 border border-gold-500/25 text-[11px] text-gold-200 transition">ما النتائج</button>
+                    <button onclick="sendQuickPrompt('لخص أهم التواريخ والشخصيات في المذكرة في جدول.')" class="shrink-0 px-3 py-1 rounded-full bg-obsidian-900 hover:bg-burgundy-900 border border-gold-500/25 text-[11px] text-gold-200 transition">شخصيات وتواريخ</button>
+                </div>
+                <div class="flex items-center gap-1 bg-obsidian-900 p-0.5 rounded-xl border border-gold-500/20 text-[10px]">
+                    <button id="mode-concise" onclick="setAnswerMode('concise')" class="px-2.5 py-1 rounded-lg font-bold text-gray-300 transition">مختصر</button>
+                    <button id="mode-exam" onclick="setAnswerMode('exam')" class="px-2.5 py-1 rounded-lg font-bold gold-gradient-bg text-obsidian-950 transition">نموذجي</button>
+                    <button id="mode-deep" onclick="setAnswerMode('deep')" class="px-2.5 py-1 rounded-lg font-bold text-gray-300 transition">تفصيلي</button>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[radial-gradient(circle_at_bottom_right,_rgba(74,14,23,0.22),_transparent_55%)]">
                 <div id="welcome-state" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center py-10 space-y-3">
                     <div class="khedawy-logo-slot w-20 h-20 rounded-full p-1 gold-gradient-bg shadow-lg shadow-gold-500/20 flex items-center justify-center overflow-hidden"></div>
                     <h2 id="chat-welcome-title" class="text-xl sm:text-2xl font-extrabold gold-gradient-text font-amiri">أهلاً بك يا بطل في مساعد الخديوي الذكي!</h2>
@@ -329,7 +401,7 @@
                 </div>
             </div>
 
-            <div class="p-3 sm:p-4 bg-obsidian-900/95 border-t border-gold-500/20 shrink-0">
+            <div class="glass-bar p-3 sm:p-4 border-t border-gold-500/20 shrink-0">
                 <form onsubmit="handleSendMessage(event)" class="max-w-3xl mx-auto flex items-end gap-2">
                     <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك من المذكرة هنا..." onkeydown="handleInputKeydown(event)" class="flex-1 resize-none px-4 py-3 rounded-2xl bg-obsidian-950 border border-gold-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 max-h-32"></textarea>
                     <button type="submit" id="btn-send-msg" class="p-3 rounded-2xl gold-gradient-bg text-obsidian-950 font-bold shadow-lg hover:brightness-110 transition shrink-0">
@@ -453,7 +525,7 @@
                     <h3 class="text-base font-bold text-gold-300 border-b border-gold-500/20 pb-3">إعدادات المنصة والذكاء الاصطناعي</h3>
 
                     <div class="p-4 rounded-xl bg-obsidian-950/85 border border-gold-500/30 space-y-2">
-                        <label class="block text-xs font-bold text-gold-300">مفتاح Gemini API (مضاف ومفعّل)</label>
+                        <label class="block text-xs font-bold text-gold-300">مفتاح API (مضاف ومفعّل)</label>
                         <input type="text" id="setting-gemini-key" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-xs text-emerald-300 font-mono focus:outline-none focus:border-gold-400">
                     </div>
 
@@ -589,6 +661,8 @@
         const LS_LOGS = 'khedawy_search_logs_db';
         const LS_SETTINGS = 'khedawy_system_settings';
         const LS_SESSION = 'khedawy_current_session_uid';
+        const chatStorageKey = (uid) => `khedawy_chat_history_${uid || 'guest'}`;
+        const quizScoreKey = (uid) => `khedawy_quiz_best_${uid || 'guest'}`;
 
         const DEFAULT_KHEDAWY_SVG = `
             <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full rounded-full">
@@ -618,7 +692,19 @@
             </svg>
         `;
 
-        // حارس المذكرة الصارم: يقبل فقط أسئلة منهج الدراسات الاجتماعية 3 إعدادي (الترم الأول 2026-2027)
+        // بنك أسئلة الاختبار التفاعلي من المذكرة
+        const QUIZ_BANK = [
+            { unit: 'u1', q: 'أعلى جبال أمريكا الجنوبية والممتدة على الساحل الغربي هي:', opts: ['الروكي', 'الأنديز', 'الأبالاش', 'الحاجز الكبير'], ans: 1, tip: 'جبال الأنديز تمتد غرب أمريكا الجنوبية.' },
+            { unit: 'u1', q: 'أوسع سهول فيضية في العالم في قارة أمريكا الجنوبية هي سهول:', opts: ['لابلاتا', 'المسيسبي', 'الأمازون', 'مرّي ودارلنج'], ans: 2, tip: 'حوض نهر الأمازون أوسع سهول فيضية في العالم.' },
+            { unit: 'u1', q: 'الحضارة التي اشتهرت ببناء مدينة ماتشو بيتشو والمدرجات الجبلية هي:', opts: ['المايا', 'الإنكا', 'الأزتك', 'الفينيقيون'], ans: 1, tip: 'حضارة الإنكا ازدهرت في جبال الأنديز ببيرو.' },
+            { unit: 'u1', q: 'تحولت التجارة بين الشرق والغرب بعد الكشوف الجغرافية إلى طريق:', opts: ['الحرير', 'رأس الرجاء الصالح', 'السويس', 'الواحات'], ans: 1, tip: 'اكتشف البرتغاليون رأس الرجاء الصالح عام 1498م.' },
+            { unit: 'u2', q: 'أنشأ محمد علي القناطر الخيرية وشق ترعة المحمودية لتطوير:', opts: ['الزراعة', 'التعدين', 'السياحة', 'الصيد'], ans: 0, tip: 'الاهتمام بالري والترع من أبرز إنجازات محمد علي الزراعية.' },
+            { unit: 'u2', q: 'النظام الاقتصادي الذي طبقه محمد علي وجعل الدولة الموجه الأساسي للإنتاج هو:', opts: ['الرأسمالية', 'الاحتكار', 'الإقطاع', 'التجارة الحرة'], ans: 1, tip: 'نظام الاحتكار هدفه المنافسة في السوق العالمية.' },
+            { unit: 'u3', q: 'تُعد سهول البراري في أمريكا الشمالية والبمباس في أمريكا الجنوبية من:', opts: ['الغابات الاستوائية', 'الحشائش', 'الصحاري الجليدية', 'السبخات'], ans: 1, tip: 'الحشائش الطبيعية تُعد مراعي هامة.' },
+            { unit: 'u4', q: 'مظاهرة عابدين بقيادة أحمد عرابي كانت في سبتمبر عام:', opts: ['1879م', '1881م', '1882م', '1919م'], ans: 1, tip: 'مظاهرة عابدين الكبرى كانت 9 سبتمبر 1881م.' },
+            { unit: 'u4', q: 'المعركة التي انتهت ببدء الاحتلال البريطاني لمصر عام 1882م هي:', opts: ['أبو قير', 'التل الكبير', 'الريدانينة', 'حطين'], ans: 1, tip: 'معركة التل الكبير وقعت في سبتمبر 1882م.' }
+        ];
+
         const MEMO_KEYWORDS = [
             'مذكرة', 'الخديوي', 'دراسات', 'جغرافيا', 'تاريخ', 'قارات', 'العالم الجديد',
             'أمريكا الشمالية', 'امريكا الشمالية', 'أمريكا الجنوبية', 'امريكا الجنوبية',
@@ -631,7 +717,7 @@
             'عباس', 'الديون', 'الامتيازات', 'قناة السويس', 'نظم بيئية', 'نظام بيئي',
             'الغابات', 'الحشائش', 'السافانا', 'الاستبس', 'الصحاري', 'أتاكاما', 'تغير مناخي',
             'عرابي', 'العرابية', 'عابدين', 'التل الكبير', 'الاحتلال البريطاني', 'بريطانيا',
-            'بم تفسر', 'ما النتائج', 'قارن', 'ما المقصود', 'لمن تنسب', 'دلل'
+            'بم تفسر', 'ما النتائج', 'قارن', 'ما المقصود', 'لمن تنسب', 'دلل', 'اختبار', 'تواريخ', 'شخصيات', 'راجع', 'لخص'
         ];
 
         const OUT_OF_MEMO_BLOCKLIST = [
@@ -644,25 +730,30 @@
             const q = (text || '').toLowerCase();
             if (MEMO_KEYWORDS.some(k => q.includes(k.toLowerCase()))) return true;
             if (OUT_OF_MEMO_BLOCKLIST.some(k => q.includes(k.toLowerCase()))) return false;
-            // السماح بالمتابعات القصيرة داخل نفس المحادثة
-            if (conversationHistory.length > 0 && q.split(/\s+/).length <= 5) return true;
+            if (conversationHistory.length > 0 && q.split(/\s+/).length <= 6) return true;
             return false;
         }
 
         const OUT_OF_MEMO_REPLY = `### خارج نطاق المذكرة
 عذراً يا بطل، أنا **مساعد الخديوي الذكي** ومبرمج للإجابة **فقط** على أسئلة **مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)** لسلسلة الخديوي — أ/ علي صابر علي جبر.
 
-اسألني في:
-* **الوحدة 1:** تضاريس قارات العالم الجديد، المايا والإنكا، الكشوف الجغرافية.
-* **الوحدة 2:** إنجازات محمد علي (الاحتكار)، خلفاء محمد علي والتدخل الأجنبي.
-* **الوحدة 3:** النظم البيئية والتغير المناخي.
-* **الوحدة 4:** الثورة العرابية والاحتلال البريطاني لمصر.`;
+> **زتونة الامتحان:** ركّز على الوحدات الأربع للمذكرة (قارات العالم الجديد والمايا والإنكا والكشوف — محمد علي وخلفائه — النظم البيئية — الثورة العرابية والاحتلال).`;
 
-        const SYSTEM_PROMPT = `أنت "مساعد الخديوي الذكي"، مقفول حصرياً على مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) — سلسلة الخديوي للأستاذ علي صابر علي جبر.
-قواعد صارمة جداً:
-1. ممنوع منعاً باتاً الإجابة عن أي موضوع خارج المذكرة أو اختراع معلومات تاريخية/جغرافية غير موجودة في المنهج.
-2. إذا كان السؤال خارج المذكرة، اكتب حرفياً: "هذا السؤال خارج مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)، يرجى سؤالي من المذكرة فقط."
-3. عند الإجابة من المذكرة: اجعل الشرح منظماً ودقيقاً (عناوين، نقاط، جداول مقارنة)، ثم أضف سطراً بعنوان "**زتونة الامتحان:**" يلخص الفكرة في جملة واحدة.`;
+        const ANSWER_STYLE_INSTRUCTIONS = {
+            concise: 'أجب بإيجاز شديد وواضح في نقاط مركزة جداً تناسب المراجعة السريعة قبل اللجنة.',
+            exam: 'أجب بأسلوب نموذجي امتحاني دقيق (عناوين + نقاط مرقمة + جدول إذا لزم الأمر) ثم أضف سطر "**زتونة الامتحان:**".',
+            deep: 'اشرح بتفصيل منهجي يشمل التعريف، العناصر، المقارنة، وأهم أسئلة (بم تفسر / ما النتائج) المتوقعة في المذكرة.'
+        };
+
+        let answerMode = 'exam';
+
+        function buildSystemPrompt() {
+            return `أنت "مساعد الخديوي الذكي"، مقفول حصرياً على مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) — سلسلة الخديوي للأستاذ علي صابر علي جبر.
+قواعد صارمة:
+1. ممنوع الإجابة عن أي موضوع خارج المذكرة أو اختراع معلومات.
+2. إذا خرج السؤال عن المذكرة، اكتب: "هذا السؤال خارج مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)، يرجى سؤالي من المذكرة فقط."
+3. نمط الإجابة المطلوب: ${ANSWER_STYLE_INSTRUCTIONS[answerMode] || ANSWER_STYLE_INSTRUCTIONS.exam}`;
+        }
 
         const OFFLINE_KB = [
             {
@@ -672,7 +763,7 @@
 * **أمريكا الجنوبية:** جبال الأنديز غرباً، هضاب غيانا والبرازيل وبتاجونيا، سهول الأمازون ولابلاتا.
 * **أستراليا:** جبال الحاجز الكبير شرقاً، الهضبة الغربية، سهول مرّي ودارلنج.
 
-**زتونة الامتحان:** أوسع سهول فيضية في العالم سهول الأمازون، وأعلى جبال العالم الجديد الروكي والأنديز.`
+> **زتونة الامتحان:** أوسع سهول فيضية في العالم سهول الأمازون، وأعلى جبال العالم الجديد الروكي والأنديز.`
             },
             {
                 keywords: ['مايا', 'إنكا', 'انكا', 'حضار', 'مقارن'],
@@ -682,7 +773,7 @@
 | **الموقع** | أمريكا الوسطى (المكسيك وجواتيمالا) | أمريكا الجنوبية (جبال الأنديز - بيرو) |
 | **الإنجازات** | الفلك والرياضيات والأهرامات المدرجة | شبكة طرق جبلية وماتشو بيتشو والمدرجات |
 
-**زتونة الامتحان:** المايا تميزت بالفلك والرياضيات، والإنكا برعت في الهندسة الجبلية والمدرجات.`
+> **زتونة الامتحان:** المايا تميزت بالفلك والرياضيات، والإنكا برعت في الهندسة الجبلية والمدرجات.`
             },
             {
                 keywords: ['محمد علي', 'محمد على', 'الزراعة', 'الصناعة', 'التجارة', 'الاحتكار'],
@@ -691,7 +782,36 @@
 * **الصناعة:** مصانع حكومية (الغزل والنسيج، السكر، الأسلحة) والبعثات.
 * **التجارة:** تسويق الحاصلات والمنتجات عبر الدولة وتنشيط الأسطول.
 
-**زتونة الامتحان:** نظام الاحتكار جعل الدولة هي الموجه الوحيد للإنتاج والتسويق.`
+> **زتونة الامتحان:** نظام الاحتكار جعل الدولة هي الموجه الوحيد للإنتاج والتسويق.`
+            },
+            {
+                keywords: ['بما تفسر'],
+                answer: `### أهم أسئلة (بم تفسر) من المذكرة
+1. **بم تفسر قيام محمد علي بتطبيق نظام الاحتكار؟** لكي يضمن القدرة على المنافسة في التجارة الدولية ويدخل السوق العالمية.
+2. **بم تفسر تدهور التجارة في العالم الإسلامي بعد الكشوف الجغرافية؟** لتحول طريق التجارة بين الشرق والغرب إلى طريق رأس الرجاء الصالح.
+3. **بم تفسر قيام الثورة العرابية؟** لازدياد التدخل الأجنبي، وسوء الأحوال الاقتصادية، واضطهاد الضباط المصريين.
+
+> **زتونة الامتحان:** اربط دائماً الإجابة بالسبب المباشر الوارد في المذكرة.`
+            },
+            {
+                keywords: ['ما النتائج'],
+                answer: `### أهم أسئلة (ما النتائج المترتبة على) من المذكرة
+1. **اكتشاف طريق رأس الرجاء الصالح:** تدهور أحوال المماليك الاقتصادية وضعف التجارة المصرية.
+2. **هزيمة الجيش المصري في معركة التل الكبير (1882م):** دخول القوات البريطانية القاهرة وبدء الاحتلال البريطاني لمصر.
+
+> **زتونة الامتحان:** ركّز على النتيجة الاقتصادية والسياسية معاً.`
+            },
+            {
+                keywords: ['تواريخ', 'شخصيات'],
+                answer: `### أبرز التواريخ والشخصيات في المذكرة
+| التاريخ / الشخصية | الحدث / الدور |
+| :--- | :--- |
+| **1498م** | اكتشاف طريق رأس الرجاء الصالح |
+| **محمد علي** | تطبيق نظام الاحتكار وبناء الدولة الحديثة |
+| **9 سبتمبر 1881م** | مظاهرة عابدين بقيادة أحمد عرابي |
+| **1882م** | معركة التل الكبير وبداية الاحتلال البريطاني |
+
+> **زتونة الامتحان:** راجع التواريخ المرتبطة بالتحولات الكبرى أولاً.`
             }
         ];
 
@@ -720,6 +840,7 @@
         let adminLogsCache = [];
         let editingLimitUid = null;
         let confirmCallback = null;
+        let activeQuizItems = [];
 
         const getLS = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
         const setLS = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
@@ -730,9 +851,84 @@
             return k || DEFAULT_GEMINI_API_KEY;
         }
 
-        function updateAiBadge() {
-            const badge = document.getElementById('ai-mode-badge');
-            if (badge) badge.textContent = 'Gemini 2.5 Flash • مذكرة';
+        window.setAnswerMode = function(mode) {
+            answerMode = mode;
+            ['concise', 'exam', 'deep'].forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (!btn) return;
+                btn.className = m === mode
+                    ? 'px-2.5 py-1 rounded-lg font-bold gold-gradient-bg text-obsidian-950 transition'
+                    : 'px-2.5 py-1 rounded-lg font-bold text-gray-300 transition';
+            });
+            const labels = { concise: 'مختصر', exam: 'نموذجي', deep: 'تفصيلي' };
+            showToast(`تم تفعيل نمط الإجابة: ${labels[mode]}`, 'info');
+        };
+
+        // Quiz Engine
+        window.openQuizModal = function() {
+            const m = document.getElementById('quiz-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            startQuiz('all');
+            lucide.createIcons();
+        };
+        window.closeQuizModal = function() {
+            const m = document.getElementById('quiz-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        };
+        window.startQuiz = function(unit) {
+            const pool = unit === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(i => i.unit === unit);
+            activeQuizItems = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+            const body = document.getElementById('quiz-body');
+            body.innerHTML = activeQuizItems.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/20 space-y-2.5">
+                    <p class="text-xs sm:text-sm font-bold text-gold-200">${idx + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.opts.map((opt, oi) => `
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-obsidian-900 border border-gold-500/15 cursor-pointer hover:border-gold-400 text-xs text-gray-200">
+                                <input type="radio" name="q_${idx}" value="${oi}" class="accent-gold-500">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `
+                <button onclick="submitQuiz()" class="w-full py-3 rounded-xl gold-gradient-bg text-obsidian-950 font-extrabold text-sm shadow-lg hover:brightness-110 transition">
+                    تصحيح الاختبار فوراً
+                </button>
+            `;
+        };
+        window.submitQuiz = function() {
+            let score = 0;
+            const review = activeQuizItems.map((item, idx) => {
+                const chosen = Number(document.querySelector(`input[name="q_${idx}"]:checked`)?.value ?? -1);
+                const ok = chosen === item.ans;
+                if (ok) score++;
+                return `<div class="p-3 rounded-xl ${ok ? 'bg-emerald-950/60 border border-emerald-500/35' : 'bg-red-950/60 border border-red-500/35'} text-xs space-y-1">
+                    <p class="font-bold text-white">${idx + 1}. ${ok ? 'صحيح' : 'خطأ'} — الإجابة: <span class="text-gold-300">${item.opts[item.ans]}</span></p>
+                    <p class="text-gray-300">${item.tip}</p>
+                </div>`;
+            }).join('');
+
+            if (currentUser) {
+                const prevBest = Number(getLS(quizScoreKey(currentUser.uid), 0));
+                if (score > prevBest) setLS(quizScoreKey(currentUser.uid), score);
+                updateBestQuizBadge();
+            }
+
+            document.getElementById('quiz-body').innerHTML = `
+                <div class="p-5 rounded-2xl bg-burgundy-950/70 border border-gold-500/40 text-center space-y-2">
+                    <p class="text-xs text-gold-300 font-bold">نتيجتك في الاختبار</p>
+                    <p class="text-3xl font-extrabold gold-gradient-text">${score} / ${activeQuizItems.length}</p>
+                </div>
+                <div class="space-y-2">${review}</div>
+                <button onclick="startQuiz('all')" class="w-full py-2.5 rounded-xl bg-burgundy-900 border border-gold-500/40 text-gold-200 text-xs font-bold">إعادة الاختبار بأسئلة جديدة</button>
+            `;
+        };
+        function updateBestQuizBadge() {
+            if (!currentUser) return;
+            const best = Number(getLS(quizScoreKey(currentUser.uid), 0));
+            const el = document.getElementById('best-quiz-score');
+            if (el) el.textContent = `${best} / 5`;
         }
 
         function ensureLocalAdmin() {
@@ -778,7 +974,6 @@
             document.querySelectorAll('.teacher-phone-link').forEach(el => el.setAttribute('href', `tel:${teacherPhone}`));
             document.querySelectorAll('.lesson-location-text').forEach(el => el.textContent = lessonLocation);
             applyLogoEverywhere();
-            updateAiBadge();
         }
 
         window.showToast = function(msg, type = 'info') {
@@ -840,6 +1035,23 @@
             applyBrandingEverywhere();
         }
 
+        function restoreSavedChat(uid) {
+            const saved = getLS(chatStorageKey(uid), []);
+            conversationHistory = saved.slice(-10);
+            const box = document.getElementById('chat-messages');
+            box.innerHTML = `
+                <div id="welcome-state" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center py-10 space-y-3">
+                    <div class="khedawy-logo-slot w-20 h-20 rounded-full p-1 gold-gradient-bg shadow-lg shadow-gold-500/20 flex items-center justify-center overflow-hidden">${getActiveLogoHtml()}</div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold gold-gradient-text font-amiri">أهلاً بك يا بطل في مساعد الخديوي الذكي!</h2>
+                    <p class="text-xs sm:text-sm text-gray-300 max-w-lg leading-relaxed">${systemSettings.welcomeMessage}</p>
+                </div>
+            `;
+            saved.forEach(item => {
+                const txt = item?.parts?.[0]?.text || '';
+                if (txt) appendMessage(item.role === 'user' ? 'user' : 'ai', txt, false);
+            });
+        }
+
         function routeUser(user) {
             currentUser = user;
             if (!user) { showScreen('auth'); return; }
@@ -876,6 +1088,8 @@
             }
 
             updateChatSidebarInfo();
+            updateBestQuizBadge();
+            restoreSavedChat(user.uid);
             showScreen('chat');
         }
 
@@ -1072,8 +1286,27 @@
             handleSendMessage(new Event('submit'));
         };
 
+        window.exportChatTxt = function() {
+            if (!conversationHistory.length) {
+                showToast('لا توجد محادثة لحفظها', 'info');
+                return;
+            }
+            const content = conversationHistory
+                .map(m => `${m.role === 'user' ? 'الطالب' : 'مساعد الخديوي'}: ${m.parts?.[0]?.text || ''}`)
+                .join('\n\n------------------------------\n\n');
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `khedawy-notes-${todayStr()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم حفظ المحادثة كملف نصي', 'success');
+        };
+
         window.clearChatMessages = function() {
             conversationHistory = [];
+            if (currentUser) localStorage.removeItem(chatStorageKey(currentUser.uid));
             const box = document.getElementById('chat-messages');
             box.innerHTML = `
                 <div id="welcome-state" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center py-10 space-y-3">
@@ -1095,7 +1328,7 @@
             ta.remove();
         };
 
-        function appendMessage(role, content) {
+        function appendMessage(role, content, shouldPersist = true) {
             const welcome = document.getElementById('welcome-state');
             if (welcome) welcome.remove();
             const container = document.getElementById('chat-messages');
@@ -1125,6 +1358,13 @@
             container.appendChild(wrapper);
             lucide.createIcons();
             container.scrollTop = container.scrollHeight;
+
+            if (shouldPersist && currentUser) {
+                const key = chatStorageKey(currentUser.uid);
+                const list = getLS(key, []);
+                list.push({ role: role === 'user' ? 'user' : 'model', parts: [{ text: content }] });
+                setLS(key, list.slice(-40));
+            }
         }
 
         function appendTypingIndicator() {
@@ -1154,7 +1394,6 @@
             input.value = '';
             appendMessage('user', text);
 
-            // رفض فوري للأسئلة الخارجة عن المذكرة بدون استهلاك رصيد الطالب
             if (!isQuestionInMemo(text)) {
                 appendMessage('ai', OUT_OF_MEMO_REPLY);
                 return;
@@ -1202,8 +1441,8 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             contents: historyWindow,
-                            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-                            generationConfig: { temperature: 0.25, maxOutputTokens: 2048 }
+                            systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+                            generationConfig: { temperature: 0.22, maxOutputTokens: 2048 }
                         })
                     });
                     const data = await resp.json().catch(() => ({}));
@@ -1213,10 +1452,10 @@
                             .join('')
                             .trim();
                     } else {
-                        console.error('Gemini API error:', resp.status, data);
+                        console.error('API error:', resp.status, data);
                     }
                 } catch (err) {
-                    console.error('Gemini request failed:', err);
+                    console.error('API request failed:', err);
                 }
             }
 
@@ -1239,6 +1478,8 @@
 
         window.openStudentChatFromAdmin = function() {
             updateChatSidebarInfo();
+            updateBestQuizBadge();
+            if (currentUser) restoreSavedChat(currentUser.uid);
             showScreen('chat');
         };
 
@@ -1479,7 +1720,7 @@
             const sub = document.getElementById('chat-welcome-subtitle');
             if (sub) sub.textContent = systemSettings.welcomeMessage;
             applyBrandingEverywhere();
-            showToast('تم حفظ إعدادات النظام ومفتاح Gemini بنجاح', 'success');
+            showToast('تم حفظ إعدادات النظام بنجاح', 'success');
         };
 
         window.addEventListener('load', async () => {
