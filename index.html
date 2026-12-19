@@ -264,7 +264,7 @@
 
             <div class="p-4 flex-1 overflow-y-auto space-y-2">
                 <p class="text-[11px] font-bold text-gold-300/90 mb-2">أسئلة سريعة من المذكرة</p>
-                <button onclick="sendQuickPrompt('اشرح تضاريس قارات العالم الجديد (أمريكا الشمالية والجنوبية وأستراليا) باختصار مع أسئلة بما تفسر.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: تضاريس قارات العالم الجديد</button>
+                <button onclick="sendQuickPrompt('اشرح تضاريس قارات العالم الجديد (أمريكا الشمالية والجنوبية وأستراليا) من المذكرة.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: تضاريس قارات العالم الجديد</button>
                 <button onclick="sendQuickPrompt('قارن بين حضارة المايا وحضارة الإنكا من حيث الموقع وأهم الإنجازات في جدول.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: المقارنة بين المايا والإنكا</button>
                 <button onclick="sendQuickPrompt('ما هي نتائج الكشوف الجغرافية على العالم الإسلامي ومصر؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: نتائج الكشوف الجغرافية</button>
                 <button onclick="sendQuickPrompt('ما هي أهم إنجازات محمد علي في الزراعة والصناعة والتجارة؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 2: إنجازات محمد علي الاقتصادية</button>
@@ -313,10 +313,10 @@
                     <div class="khedawy-logo-slot w-10 h-10 rounded-full p-0.5 gold-gradient-bg shrink-0 hidden sm:flex items-center justify-center overflow-hidden"></div>
                     <div class="min-w-0">
                         <h1 class="text-sm sm:text-base font-extrabold gold-gradient-text truncate">مساعد الخديوي الذكي</h1>
-                        <p class="text-[10px] sm:text-[11px] text-gray-400 truncate">منهج الدراسات الاجتماعية — الصف الثالث الإعدادي (الترم الأول 2026-2027م)</p>
+                        <p class="text-[10px] sm:text-[11px] text-gray-400 truncate">مقفول على مذكرة الدراسات الاجتماعية — الصف الثالث الإعدادي (2026-2027م)</p>
                     </div>
                 </div>
-                <span id="ai-mode-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-burgundy-900/80 border border-gold-500/30 text-[10px] font-bold text-gold-300">Gemini 2.5 Flash</span>
+                <span id="ai-mode-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-burgundy-900/80 border border-gold-500/30 text-[10px] font-bold text-gold-300">Gemini 2.5 Flash • مذكرة</span>
             </header>
 
             <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[radial-gradient(circle_at_bottom_right,_rgba(74,14,23,0.18),_transparent_50%)]">
@@ -324,14 +324,14 @@
                     <div class="khedawy-logo-slot w-20 h-20 rounded-full p-1 gold-gradient-bg shadow-lg shadow-gold-500/20 flex items-center justify-center overflow-hidden"></div>
                     <h2 id="chat-welcome-title" class="text-xl sm:text-2xl font-extrabold gold-gradient-text font-amiri">أهلاً بك يا بطل في مساعد الخديوي الذكي!</h2>
                     <p id="chat-welcome-subtitle" class="text-xs sm:text-sm text-gray-300 max-w-lg leading-relaxed">
-                        اسألني أي سؤال في منهج الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) وسأجيبك بدقة من سلسلة الخديوي للأستاذ علي صابر علي جبر.
+                        أجيب فقط على أسئلة مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) من سلسلة الخديوي للأستاذ علي صابر علي جبر.
                     </p>
                 </div>
             </div>
 
             <div class="p-3 sm:p-4 bg-obsidian-900/95 border-t border-gold-500/20 shrink-0">
                 <form onsubmit="handleSendMessage(event)" class="max-w-3xl mx-auto flex items-end gap-2">
-                    <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك في المنهج هنا..." onkeydown="handleInputKeydown(event)" class="flex-1 resize-none px-4 py-3 rounded-2xl bg-obsidian-950 border border-gold-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 max-h-32"></textarea>
+                    <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك من المذكرة هنا..." onkeydown="handleInputKeydown(event)" class="flex-1 resize-none px-4 py-3 rounded-2xl bg-obsidian-950 border border-gold-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 max-h-32"></textarea>
                     <button type="submit" id="btn-send-msg" class="p-3 rounded-2xl gold-gradient-bg text-obsidian-950 font-bold shadow-lg hover:brightness-110 transition shrink-0">
                         <i data-lucide="send" class="w-5 h-5 rotate-180"></i>
                     </button>
@@ -452,16 +452,11 @@
                 <div class="p-5 rounded-2xl bg-obsidian-900 border border-gold-500/25 space-y-5">
                     <h3 class="text-base font-bold text-gold-300 border-b border-gold-500/20 pb-3">إعدادات المنصة والذكاء الاصطناعي</h3>
 
-                    <!-- Gemini API Key Setting -->
                     <div class="p-4 rounded-xl bg-obsidian-950/85 border border-gold-500/30 space-y-2">
-                        <label class="block text-xs font-bold text-gold-300">مفتاح Gemini API (ظاهر ومفعّل للمنصة)</label>
-                        <input type="text" id="setting-gemini-key" dir="ltr" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-xs text-emerald-300 font-mono focus:outline-none focus:border-gold-400">
-                        <p class="text-[11px] text-amber-300/90 leading-relaxed">
-                            ملاحظة GitHub Pages: وضع المفتاح مباشرة في الواجهة يجعله يعمل فوراً بعد الرفع، لكنه يكون مرئياً في الكود العام. راقب حصتك في Google AI Studio.
-                        </p>
+                        <label class="block text-xs font-bold text-gold-300">مفتاح Gemini API (مضاف ومفعّل)</label>
+                        <input type="text" id="setting-gemini-key" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-xs text-emerald-300 font-mono focus:outline-none focus:border-gold-400">
                     </div>
 
-                    <!-- Custom Logo Uploader -->
                     <div class="p-4 rounded-xl bg-obsidian-950/70 border border-gold-500/20 space-y-3">
                         <div class="flex items-center justify-between gap-3">
                             <div>
@@ -567,8 +562,7 @@
             addDoc
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-        // ضع مفتاح Gemini API هنا مباشرة ليعمل بعد الرفع على GitHub Pages بدون إخفاء
-        const DEFAULT_GEMINI_API_KEY = "ضع_مفتاح_GEMINI_API_HERE";
+        const DEFAULT_GEMINI_API_KEY = "AQ.Ab8RN6KTnKGbqneJnzZDYsWFb4zwPq2XzV7tb1mlZOZG65rc0Q";
 
         const firebaseConfig = {
             apiKey: "AIzaSyC4p61SsdO_xpqFf9hyOrOdLwzqm-ur6k4",
@@ -624,20 +618,61 @@
             </svg>
         `;
 
-        const SYSTEM_PROMPT = `أنت "مساعد الخديوي الذكي"، مدرس ذكي ومساعد تعليمي متميز لطلاب الصف الثالث الإعدادي في مادة الدراسات الاجتماعية (الترم الأول 2026-2027م) من سلسلة الخديوي للأستاذ علي صابر علي جبر.
-تعليمات الذكاء والأسلوب:
-1. أجب باللغة العربية الفصحى المبسطة والواضحة بأسلوب أستاذ خبير (منظم، عناوين، نقاط، وجداول Markdown عند المقارنة).
-2. أجب بدقة وعمق عن أسئلة المنهج (قارات العالم الجديد، المايا والإنكا، الكشوف الجغرافية، محمد علي وخلفائه، النظم البيئية والتغير المناخي، الثورة العرابية والاحتلال البريطاني)، وادعم إجابتك بنموذج سؤال امتحاني قصير (بم تفسر / ما النتائج) أو "زتونة الخديوي" في السطر الأخير عند الحاجة.
-3. احترم سياق المحادثة السابقة وفصّل النقاط الغامضة للطالب.
-4. إذا خرج السؤال تماماً عن المنهج الدراسي، اعتذر بلطف ووجّه الطالب لربطه بالمنهج أو طرح سؤال دراسي.`;
+        // حارس المذكرة الصارم: يقبل فقط أسئلة منهج الدراسات الاجتماعية 3 إعدادي (الترم الأول 2026-2027)
+        const MEMO_KEYWORDS = [
+            'مذكرة', 'الخديوي', 'دراسات', 'جغرافيا', 'تاريخ', 'قارات', 'العالم الجديد',
+            'أمريكا الشمالية', 'امريكا الشمالية', 'أمريكا الجنوبية', 'امريكا الجنوبية',
+            'أستراليا', 'استراليا', 'تضاريس', 'جبال', 'الروكي', 'الأبالاش', 'الأنديز',
+            'هضبة', 'لبرادور', 'المكسيك', 'غيانا', 'البرازيل', 'بتاجونيا', 'سهول',
+            'الأمازون', 'لابلاتا', 'البمباس', 'مرّي', 'دارلنج', 'المسيسبي', 'الحاجز الكبير',
+            'المايا', 'الإنكا', 'الانكا', 'حضارة', 'ماتشو بيتشو', 'كشوف', 'رأس الرجاء',
+            'فاسكو دا جاما', 'البرتغال', 'محمد علي', 'محمد على', 'الاحتكار', 'الالتزام',
+            'المحمودية', 'القناطر الخيرية', 'القطن', 'خلفاء', 'سعيد', 'إسماعيل', 'اسماعيل',
+            'عباس', 'الديون', 'الامتيازات', 'قناة السويس', 'نظم بيئية', 'نظام بيئي',
+            'الغابات', 'الحشائش', 'السافانا', 'الاستبس', 'الصحاري', 'أتاكاما', 'تغير مناخي',
+            'عرابي', 'العرابية', 'عابدين', 'التل الكبير', 'الاحتلال البريطاني', 'بريطانيا',
+            'بم تفسر', 'ما النتائج', 'قارن', 'ما المقصود', 'لمن تنسب', 'دلل'
+        ];
+
+        const OUT_OF_MEMO_BLOCKLIST = [
+            'كود', 'برمجة', 'html', 'css', 'javascript', 'python', 'sql', 'فيلم', 'مسلسل',
+            'أغنية', 'اغنية', 'مباراة', 'كرة قدم', 'طبخ', 'وصفة', 'عملات', 'بيتكوين', 'فوركس',
+            'حب', 'تعارف', 'سياسة حالية', 'انتخابات', 'تريند'
+        ];
+
+        function isQuestionInMemo(text) {
+            const q = (text || '').toLowerCase();
+            if (MEMO_KEYWORDS.some(k => q.includes(k.toLowerCase()))) return true;
+            if (OUT_OF_MEMO_BLOCKLIST.some(k => q.includes(k.toLowerCase()))) return false;
+            // السماح بالمتابعات القصيرة داخل نفس المحادثة
+            if (conversationHistory.length > 0 && q.split(/\s+/).length <= 5) return true;
+            return false;
+        }
+
+        const OUT_OF_MEMO_REPLY = `### خارج نطاق المذكرة
+عذراً يا بطل، أنا **مساعد الخديوي الذكي** ومبرمج للإجابة **فقط** على أسئلة **مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)** لسلسلة الخديوي — أ/ علي صابر علي جبر.
+
+اسألني في:
+* **الوحدة 1:** تضاريس قارات العالم الجديد، المايا والإنكا، الكشوف الجغرافية.
+* **الوحدة 2:** إنجازات محمد علي (الاحتكار)، خلفاء محمد علي والتدخل الأجنبي.
+* **الوحدة 3:** النظم البيئية والتغير المناخي.
+* **الوحدة 4:** الثورة العرابية والاحتلال البريطاني لمصر.`;
+
+        const SYSTEM_PROMPT = `أنت "مساعد الخديوي الذكي"، مقفول حصرياً على مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) — سلسلة الخديوي للأستاذ علي صابر علي جبر.
+قواعد صارمة جداً:
+1. ممنوع منعاً باتاً الإجابة عن أي موضوع خارج المذكرة أو اختراع معلومات تاريخية/جغرافية غير موجودة في المنهج.
+2. إذا كان السؤال خارج المذكرة، اكتب حرفياً: "هذا السؤال خارج مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)، يرجى سؤالي من المذكرة فقط."
+3. عند الإجابة من المذكرة: اجعل الشرح منظماً ودقيقاً (عناوين، نقاط، جداول مقارنة)، ثم أضف سطراً بعنوان "**زتونة الامتحان:**" يلخص الفكرة في جملة واحدة.`;
 
         const OFFLINE_KB = [
             {
                 keywords: ['تضاريس', 'امريكا الشمالية', 'أمريكا الشمالية', 'امريكا الجنوبية', 'أمريكا الجنوبية', 'استراليا', 'أستراليا', 'العالم الجديد', 'قارات'],
-                answer: `### تضاريس قارات العالم الجديد (من سلسلة الخديوي)
+                answer: `### تضاريس قارات العالم الجديد (من المذكرة)
 * **أمريكا الشمالية:** جبال الروكي غرباً، الأبالاش شرقاً، هضبة لبرادور والمكسيك، السهول الوسطى ونهر المسيسبي.
 * **أمريكا الجنوبية:** جبال الأنديز غرباً، هضاب غيانا والبرازيل وبتاجونيا، سهول الأمازون ولابلاتا.
-* **أستراليا:** جبال الحاجز الكبير شرقاً، الهضبة الغربية، سهول مرّي ودارلنج.`
+* **أستراليا:** جبال الحاجز الكبير شرقاً، الهضبة الغربية، سهول مرّي ودارلنج.
+
+**زتونة الامتحان:** أوسع سهول فيضية في العالم سهول الأمازون، وأعلى جبال العالم الجديد الروكي والأنديز.`
             },
             {
                 keywords: ['مايا', 'إنكا', 'انكا', 'حضار', 'مقارن'],
@@ -645,14 +680,18 @@
 | وجه المقارنة | حضارة المايا | حضارة الإنكا |
 | :--- | :--- | :--- |
 | **الموقع** | أمريكا الوسطى (المكسيك وجواتيمالا) | أمريكا الجنوبية (جبال الأنديز - بيرو) |
-| **الإنجازات** | الفلك والرياضيات والأهرامات المدرجة | شبكة طرق جبلية وماتشو بيتشو والمدرجات |`
+| **الإنجازات** | الفلك والرياضيات والأهرامات المدرجة | شبكة طرق جبلية وماتشو بيتشو والمدرجات |
+
+**زتونة الامتحان:** المايا تميزت بالفلك والرياضيات، والإنكا برعت في الهندسة الجبلية والمدرجات.`
             },
             {
                 keywords: ['محمد علي', 'محمد على', 'الزراعة', 'الصناعة', 'التجارة', 'الاحتكار'],
                 answer: `### إنجازات محمد علي الاقتصادية (نظام الاحتكار)
 * **الزراعة:** إلغاء الالتزام، شق الترع (المحمودية)، القناطر الخيرية، وإدخال القطن طويل التيلة.
 * **الصناعة:** مصانع حكومية (الغزل والنسيج، السكر، الأسلحة) والبعثات.
-* **التجارة:** تسويق الحاصلات والمنتجات عبر الدولة وتنشيط الأسطول.`
+* **التجارة:** تسويق الحاصلات والمنتجات عبر الدولة وتنشيط الأسطول.
+
+**زتونة الامتحان:** نظام الاحتكار جعل الدولة هي الموجه الوحيد للإنتاج والتسويق.`
             }
         ];
 
@@ -661,9 +700,7 @@
             for (const entry of OFFLINE_KB) {
                 if (entry.keywords.some(k => q.includes(k.toLowerCase()))) return entry.answer;
             }
-            return `### تنبيه الاتصال بالذكاء الاصطناعي
-تعذر الوصول إلى خادم Gemini حالياً (تأكد من إضافة مفتاح API صحيح في إعدادات الأدمن أو وجود اتصال بالإنترنت).
-يمكنك سؤالي عن: **تضاريس العالم الجديد، المايا والإنكا، الكشوف الجغرافية، إنجازات محمد علي، خلفاء محمد علي، النظم البيئية، أو الثورة العرابية**.`;
+            return OUT_OF_MEMO_REPLY;
         }
 
         let currentUser = null;
@@ -676,7 +713,7 @@
             developerPhone: '01277831441',
             teacherPhone: '01065626600',
             lessonLocation: 'منوف - أرض الشوربجي - أمام سنترال أبو شنب',
-            welcomeMessage: 'اسألني أي سؤال في منهج الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) وسأجيبك بدقة من سلسلة الخديوي للأستاذ علي صابر علي جبر.',
+            welcomeMessage: 'أجيب فقط على أسئلة مذكرة الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) من سلسلة الخديوي للأستاذ علي صابر علي جبر.',
             customLogoBase64: ''
         };
         let adminUsersCache = [];
@@ -690,16 +727,12 @@
 
         function getActiveGeminiKey() {
             const k = (systemSettings.geminiApiKey || '').trim();
-            if (k && k !== 'ضع_مفتاح_GEMINI_API_HERE') return k;
-            if (DEFAULT_GEMINI_API_KEY && DEFAULT_GEMINI_API_KEY !== 'ضع_مفتاح_GEMINI_API_HERE') return DEFAULT_GEMINI_API_KEY;
-            return '';
+            return k || DEFAULT_GEMINI_API_KEY;
         }
 
         function updateAiBadge() {
             const badge = document.getElementById('ai-mode-badge');
-            if (!badge) return;
-            const hasKey = !!getActiveGeminiKey();
-            badge.textContent = hasKey ? 'Gemini 2.5 Flash • نشط' : 'وضع احتياطي (أضف API)';
+            if (badge) badge.textContent = 'Gemini 2.5 Flash • مذكرة';
         }
 
         function ensureLocalAdmin() {
@@ -1118,6 +1151,15 @@
             const text = input.value.trim();
             if (!text) return;
 
+            input.value = '';
+            appendMessage('user', text);
+
+            // رفض فوري للأسئلة الخارجة عن المذكرة بدون استهلاك رصيد الطالب
+            if (!isQuestionInMemo(text)) {
+                appendMessage('ai', OUT_OF_MEMO_REPLY);
+                return;
+            }
+
             const limit = Number(currentUser.dailyLimit || systemSettings.defaultDailyLimit || 20);
             const count = Number(currentUser.todayCount || 0);
             if (currentUser.role !== 'admin' && count >= limit) {
@@ -1125,8 +1167,6 @@
                 return;
             }
 
-            input.value = '';
-            appendMessage('user', text);
             appendTypingIndicator();
 
             currentUser.todayCount = count + 1;
@@ -1149,7 +1189,7 @@
             }
 
             conversationHistory.push({ role: 'user', parts: [{ text }] });
-            const historyWindow = conversationHistory.slice(-10);
+            const historyWindow = conversationHistory.slice(-8);
 
             let finalReply = '';
             const apiKey = getActiveGeminiKey();
@@ -1163,7 +1203,7 @@
                         body: JSON.stringify({
                             contents: historyWindow,
                             systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-                            generationConfig: { temperature: 0.45, maxOutputTokens: 2048 }
+                            generationConfig: { temperature: 0.25, maxOutputTokens: 2048 }
                         })
                     });
                     const data = await resp.json().catch(() => ({}));
