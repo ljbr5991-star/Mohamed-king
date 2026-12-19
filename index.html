@@ -1,1563 +1,1708 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مساعد الخديوي الذكي — الصف الثالث الإعدادي</title>
-
-    <!-- Google Fonts: Cairo & Amiri -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        amiri: ['Amiri', 'serif'],
-                    },
-                    colors: {
-                        obsidian: {
-                            800: '#1c1c21',
-                            900: '#121216',
-                            950: '#09090b',
-                        },
-                        gold: {
-                            200: '#fef08a',
-                            300: '#fde68a',
-                            400: '#f5c542',
-                            500: '#d4af37',
-                            600: '#b38c1d',
-                            700: '#8c6b14',
-                        },
-                        burgundy: {
-                            800: '#641220',
-                            900: '#4a0e17',
-                            950: '#2d060c',
-                        }
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد الخديوي الذكي — سلسلة الخديوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              bg: '#0B0B0F',
+              panel: '#161018',
+              card: '#1C141E',
+              gold: '#D4AF37',
+              goldLight: '#F5D76E',
+              crimson: '#5C161E'
             }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif']
+          }
         }
-    </script>
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Marked.js for Markdown Rendering -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #09090b;
-            color: #f3f4f6;
-            overflow-x: hidden;
-        }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #fef08a 0%, #d4af37 50%, #b38c1d 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-gradient-bg {
-            background: linear-gradient(135deg, #fde68a 0%, #d4af37 55%, #8c6b14 100%);
-        }
-        .royal-card {
-            background: linear-gradient(180deg, rgba(18,18,22,0.97) 0%, rgba(45,6,12,0.38) 100%);
-            border: 1px solid rgba(212,175,55,0.30);
-            box-shadow: 0 14px 44px rgba(0,0,0,0.7);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #4a0e17; border-radius: 9999px; border: 1px solid #d4af37; }
-        /* Markdown Prose */
-        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
-            color: #fde68a; font-weight: 800; margin: 0.65rem 0 0.35rem;
-        }
-        .markdown-body p { margin-bottom: 0.5rem; line-height: 1.8; }
-        .markdown-body ul, .markdown-body ol { padding-right: 1.25rem; margin-bottom: 0.5rem; }
-        .markdown-body ul { list-style-type: disc; }
-        .markdown-body ol { list-style-type: decimal; }
-        .markdown-body li { margin-bottom: 0.25rem; line-height: 1.7; }
-        .markdown-body strong { color: #fef08a; font-weight: 700; }
-        .markdown-body table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.85rem; }
-        .markdown-body th, .markdown-body td { border: 1px solid rgba(212,175,55,0.3); padding: 0.45rem 0.6rem; text-align: right; }
-        .markdown-body th { background: rgba(74,14,23,0.75); color: #fde68a; }
-        /* Typing Dots */
-        @keyframes bounceDot {
-            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
-            40% { transform: scale(1); opacity: 1; }
-        }
-        .dot-1 { animation: bounceDot 1.3s infinite ease-in-out 0s; }
-        .dot-2 { animation: bounceDot 1.3s infinite ease-in-out 0.2s; }
-        .dot-3 { animation: bounceDot 1.3s infinite ease-in-out 0.4s; }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-main: #0B0B0F;
+      --bg-panel: #161018;
+      --gold: #D4AF37;
+      --gold-light: #F5D76E;
+      --crimson: #5C161E;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #23141c 0%, #0B0B0F 52%, #08080c 100%);
+      color: #F6F2EA;
+      overflow-x: hidden;
+    }
+    .gold-border { border: 1px solid rgba(212, 175, 55, 0.35); }
+    .gold-glow { box-shadow: 0 0 28px rgba(212, 175, 55, 0.18); }
+    .royal-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F5D76E 50%, #B8901E 100%); }
+    .panel-gradient { background: linear-gradient(160deg, rgba(28, 20, 30, 0.96) 0%, rgba(16, 12, 18, 0.98) 100%); }
+    .hidden-view { display: none !important; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #100c12; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    .msg-content strong { color: #F5D76E; }
+    .msg-content h3, .msg-content h4 { color: #F5D76E; font-weight: 800; margin: 8px 0 4px; }
+    .msg-content ul { list-style: disc; padding-right: 20px; margin: 4px 0; }
+    .msg-content li { margin-bottom: 3px; }
+    .toast-enter { animation: slideIn 0.25s ease-out; }
+    @keyframes slideIn {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col bg-obsidian-950 text-gray-100">
+<body class="font-cairo antialiased">
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden-view max-w-sm rounded-xl border border-royal-gold/60 bg-royal-panel px-4 py-3 text-sm font-bold text-royal-goldLight shadow-2xl"></div>
 
-    <!-- Custom Confirm Modal -->
-    <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="royal-card rounded-2xl max-w-sm w-full p-5 text-center space-y-4">
-            <div class="w-12 h-12 mx-auto rounded-full bg-burgundy-900 border border-gold-500/40 flex items-center justify-center text-gold-400">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-            </div>
-            <h3 id="confirm-title" class="text-lg font-bold text-gold-300">تأكيد الإجراء</h3>
-            <p id="confirm-message" class="text-sm text-gray-300"></p>
-            <div class="flex items-center justify-center gap-3 pt-1">
-                <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-900 border border-gray-600/40 text-gray-200 text-sm font-semibold transition">إلغاء</button>
-                <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-bold transition">تأكيد</button>
-            </div>
-        </div>
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden-view items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-royal-gold/50 panel-gradient p-6 shadow-2xl">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-royal-goldLight mb-2">تأكيد الإجراء</h3>
+      <p id="confirmMessage" class="text-sm text-gray-300 leading-relaxed mb-5"></p>
+      <div class="flex gap-3 justify-end">
+        <button id="confirmCancelBtn" type="button" class="rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-sm font-bold text-gray-200 hover:bg-white/10">إلغاء</button>
+        <button id="confirmOkBtn" type="button" class="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500">تأكيد</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Edit Limit Modal -->
-    <div id="limit-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="royal-card rounded-2xl max-w-sm w-full p-5 space-y-4">
-            <h3 class="text-lg font-bold text-gold-300 text-center">تعديل الحد اليومي للطالب</h3>
-            <p id="limit-modal-user" class="text-xs text-gray-400 text-center"></p>
-            <input type="number" id="limit-modal-input" min="1" max="500" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/40 text-gold-200 text-center font-bold focus:outline-none focus:border-gold-400">
-            <div class="flex gap-3">
-                <button onclick="closeLimitModal()" class="flex-1 py-2.5 rounded-xl bg-obsidian-800 text-gray-300 text-sm font-semibold">إلغاء</button>
-                <button onclick="saveLimitModal()" class="flex-1 py-2.5 rounded-xl gold-gradient-bg text-obsidian-950 text-sm font-extrabold">حفظ</button>
-            </div>
+  <!-- ======================== AUTH VIEW ======================== -->
+  <section id="authView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl gold-border panel-gradient gold-glow p-6 sm:p-8">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div id="authLogoSlot" class="w-28 h-28 rounded-full overflow-hidden border-2 border-royal-gold shadow-lg mb-3 bg-royal-bg flex items-center justify-center"></div>
+        <span class="inline-block rounded-full border border-royal-gold/40 bg-royal-crimson/40 px-3 py-1 text-xs font-bold text-royal-goldLight mb-2">مع الخديوي نحتل القمة</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-royal-goldLight">مساعد الخديوي الذكي</h1>
+        <p class="text-sm text-gray-300 mt-1">الصف الثالث الإعدادي — مادة الدراسات الاجتماعية (الترم الأول 2026-2027م)</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-2 rounded-2xl bg-black/40 p-1.5 mb-5 border border-royal-gold/25">
+        <button id="tabLoginBtn" type="button" class="rounded-xl py-2.5 text-sm font-extrabold royal-gradient text-black transition">تسجيل الدخول</button>
+        <button id="tabRegisterBtn" type="button" class="rounded-xl py-2.5 text-sm font-bold text-gray-300 hover:text-royal-goldLight transition">إنشاء حساب جديد</button>
+      </div>
+
+      <div id="authAlert" class="hidden-view mb-4 rounded-xl border px-4 py-3 text-sm font-semibold"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-royal-goldLight mb-1">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" required placeholder="example@email.com"
+            class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
         </div>
+        <div>
+          <label class="block text-xs font-bold text-royal-goldLight mb-1">كلمة المرور</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••"
+            class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-xl royal-gradient py-3 text-base font-black text-black shadow-lg hover:brightness-110 transition">
+          دخول إلى المنصة
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="space-y-3.5 hidden-view">
+        <div>
+          <label class="block text-xs font-bold text-royal-goldLight mb-1">الاسم الثلاثي للطالب</label>
+          <input id="regName" type="text" required placeholder="أحمد محمد علي"
+            class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-royal-goldLight mb-1">رقم هاتف الطالب أو ولي الأمر</label>
+          <input id="regPhone" type="tel" required placeholder="010xxxxxxxx"
+            class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-royal-goldLight mb-1">البريد الإلكتروني</label>
+          <input id="regEmail" type="email" required placeholder="student@email.com"
+            class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-royal-goldLight mb-1">كلمة المرور (6 أحرف على الأقل)</label>
+          <input id="regPassword" type="password" minlength="6" required placeholder="••••••••"
+            class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-xl royal-gradient py-3 text-base font-black text-black shadow-lg hover:brightness-110 transition">
+          إرسال طلب تسجيل الطالب
+        </button>
+      </form>
+
+      <!-- Demo Admin Hint -->
+      <div class="mt-5 rounded-2xl border border-royal-gold/30 bg-royal-crimson/20 p-3.5 text-xs text-gray-200 leading-relaxed space-y-1.5">
+        <div class="flex flex-wrap justify-between gap-2">
+          <span><strong class="text-royal-goldLight">الأستاذ:</strong> أ/ علي صابر علي جبر</span>
+          <a href="tel:01065626600" class="text-royal-goldLight font-bold hover:underline" dir="ltr">01065626600</a>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2">
+          <span><strong class="text-royal-goldLight">المطور:</strong> مستر محمد — أسستنت مستر علي صابر جبر</span>
+          <a href="tel:01277831441" class="text-royal-goldLight font-bold hover:underline" dir="ltr">01277831441</a>
+        </div>
+        <div><strong class="text-royal-goldLight">مقر الدرس:</strong> <span class="js-location">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span></div>
+        <div class="pt-1 border-t border-royal-gold/20 text-[11px] text-gray-300">
+          دخول الأدمن التجريبي: <code class="text-royal-goldLight">admin@khedawy.com</code> / <code class="text-royal-goldLight">Admin@1234</code>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- ===================== SCREEN 1: AUTH ===================== -->
-    <section id="screen-auth" class="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,_#4a0e17_0%,_#09090b_62%)]">
-        <div class="royal-card w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-5">
-            <!-- Logo & Identity -->
-            <div class="flex flex-col items-center text-center">
-                <div class="khedawy-logo-slot w-24 h-24 rounded-full p-1 gold-gradient-bg shadow-lg shadow-gold-500/20 mb-4 flex items-center justify-center overflow-hidden"></div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold gold-gradient-text font-amiri">مساعد الخديوي الذكي</h1>
-                <p class="text-xs sm:text-sm text-gold-300/90 mt-1 font-semibold">الدراسات الاجتماعية — الصف الثالث الإعدادي</p>
-                <p class="text-[11px] text-gray-400 mt-0.5">الترم الأول 2026-2027م | سلسلة الخديوي — أ/ علي صابر علي جبر</p>
-            </div>
+  <!-- ======================== STATUS VIEW (pending/rejected/suspended/maintenance) ======================== -->
+  <section id="statusView" class="min-h-screen hidden-view items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl gold-border panel-gradient gold-glow p-8 text-center">
+      <div id="statusLogoSlot" class="w-24 h-24 rounded-full overflow-hidden border-2 border-royal-gold mx-auto mb-4 bg-royal-bg flex items-center justify-center"></div>
+      <span id="statusBadge" class="inline-block rounded-full border border-royal-gold/50 bg-royal-crimson/50 px-4 py-1 text-xs font-extrabold text-royal-goldLight mb-3">حالة الحساب</span>
+      <h2 id="statusTitle" class="text-2xl font-black text-royal-goldLight mb-2">جاري المراجعة</h2>
+      <p id="statusDesc" class="text-sm text-gray-300 leading-relaxed mb-6"></p>
 
-            <!-- Tabs -->
-            <div class="grid grid-cols-2 p-1 rounded-2xl bg-obsidian-950 border border-gold-500/20">
-                <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-sm font-bold gold-gradient-bg text-obsidian-950 transition">تسجيل الدخول</button>
-                <button id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-sm font-bold text-gray-300 hover:text-gold-300 transition">إنشاء حساب</button>
-            </div>
+      <div class="rounded-2xl border border-royal-gold/25 bg-black/35 p-4 text-xs text-gray-300 space-y-1.5 mb-6 text-right">
+        <div><strong class="text-royal-goldLight">أ/ علي صابر علي جبر:</strong> <a href="tel:01065626600" class="text-royal-goldLight font-bold js-teacher-phone">01065626600</a></div>
+        <div><strong class="text-royal-goldLight">مستر محمد (الدعم الفني):</strong> <a href="tel:01277831441" class="text-royal-goldLight font-bold js-dev-phone">01277831441</a></div>
+        <div><strong class="text-royal-goldLight">مقر الدرس:</strong> <span class="js-location">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span></div>
+      </div>
 
-            <!-- Login Form -->
-            <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-gold-300 mb-1.5">البريد الإلكتروني</label>
-                    <input type="email" id="login-email" required placeholder="example@gmail.com" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none focus:border-gold-400">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gold-300 mb-1.5">كلمة المرور</label>
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none focus:border-gold-400">
-                </div>
-                <button type="submit" id="btn-login-submit" class="w-full py-3 rounded-xl gold-gradient-bg text-obsidian-950 font-extrabold text-sm shadow-lg hover:brightness-110 transition">
-                    دخول إلى المنصة
-                </button>
-            </form>
-
-            <!-- Register Form -->
-            <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
-                <div>
-                    <label class="block text-xs font-semibold text-gold-300 mb-1.5">الاسم الثلاثي للطالب</label>
-                    <input type="text" id="reg-name" required placeholder="مثال: أحمد محمد علي" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none focus:border-gold-400">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gold-300 mb-1.5">البريد الإلكتروني</label>
-                    <input type="email" id="reg-email" required placeholder="student@gmail.com" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none focus:border-gold-400">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gold-300 mb-1.5">كلمة المرور (6 أحرف على الأقل)</label>
-                    <input type="password" id="reg-password" minlength="6" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none focus:border-gold-400">
-                </div>
-                <button type="submit" id="btn-reg-submit" class="w-full py-3 rounded-xl gold-gradient-bg text-obsidian-950 font-extrabold text-sm shadow-lg hover:brightness-110 transition">
-                    إنشاء حساب جديد
-                </button>
-            </form>
-
-            <!-- Auth Footer -->
-            <div class="pt-4 border-t border-gold-500/20 text-center space-y-2.5">
-                <div class="p-3 rounded-2xl bg-obsidian-950/85 border border-gold-500/25 space-y-1.5">
-                    <p class="text-[11px] font-bold text-gold-300 flex items-center justify-center gap-1.5">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
-                        <span>مقر الدرس: <span class="lesson-location-text text-gold-200">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span></span>
-                    </p>
-                    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs pt-1 border-t border-gold-500/10">
-                        <a href="tel:01065626600" class="teacher-phone-link inline-flex items-center gap-1 text-gold-300 hover:text-gold-200 transition">
-                            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-                            <span>أ/ علي صابر: <strong dir="ltr" class="teacher-phone-text">01065626600</strong></span>
-                        </a>
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-obsidian-950/70 border border-gold-500/15 space-y-1">
-                    <p class="text-[11px] text-gold-300/95 font-bold dev-name-text">تطوير: مستر محمد — أسستنت مستر علي صابر جبر</p>
-                    <a href="tel:01277831441" class="dev-phone-link inline-flex items-center justify-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-200 font-bold transition">
-                        <i data-lucide="headset" class="w-3.5 h-3.5"></i>
-                        <span>الدعم الفني والتطوير: <strong dir="ltr" class="dev-phone-text">01277831441</strong></span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== SCREEN 2: STATUS GATE ===================== -->
-    <section id="screen-status" class="hidden min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,_#4a0e17_0%,_#09090b_62%)]">
-        <div class="royal-card w-full max-w-md rounded-3xl p-7 text-center space-y-5">
-            <div class="khedawy-logo-slot w-20 h-20 mx-auto rounded-full p-1 gold-gradient-bg flex items-center justify-center overflow-hidden"></div>
-            <div id="status-icon-box" class="w-14 h-14 mx-auto rounded-full bg-burgundy-900 border border-gold-500/40 flex items-center justify-center text-gold-400"></div>
-            <h2 id="status-title" class="text-xl font-extrabold text-gold-300">حالة الحساب</h2>
-            <p id="status-message" class="text-sm text-gray-300 leading-relaxed"></p>
-            <div class="pt-2 flex flex-col gap-2">
-                <button onclick="refreshCurrentUserStatus()" class="w-full py-2.5 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 border border-gold-500/40 text-gold-300 text-sm font-bold transition">تحديث الحالة الآن</button>
-                <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-900 border border-gray-600/40 text-gray-200 text-sm font-semibold transition">تسجيل الخروج</button>
-            </div>
-            <div class="pt-3 border-t border-gold-500/15 space-y-1.5 text-[11px]">
-                <p class="text-gold-200 font-semibold flex items-center justify-center gap-1">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
-                    <span class="lesson-location-text">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span>
-                </p>
-                <p class="text-gold-300/90 font-semibold dev-name-text">تطوير: مستر محمد — أسستنت مستر علي صابر جبر</p>
-                <div class="flex flex-wrap items-center justify-center gap-3 text-gray-300">
-                    <a href="tel:01277831441" class="dev-phone-link text-emerald-300 hover:underline font-bold">دعم فني: <span dir="ltr" class="dev-phone-text">01277831441</span></a>
-                    <span>|</span>
-                    <a href="tel:01065626600" class="teacher-phone-link text-gold-300 hover:underline font-bold">الإدارة: <span dir="ltr" class="teacher-phone-text">01065626600</span></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== SCREEN 3: STUDENT CHAT ===================== -->
-    <div id="screen-chat" class="hidden min-h-screen flex bg-obsidian-950">
-        <!-- Mobile Sidebar Backdrop -->
-        <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
-
-        <!-- Sidebar -->
-        <aside id="chat-sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-72 bg-obsidian-900 border-l border-gold-500/20 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300">
-            <!-- Header -->
-            <div class="p-4 border-b border-gold-500/20 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="khedawy-logo-slot w-10 h-10 rounded-full p-0.5 gold-gradient-bg shrink-0 flex items-center justify-center overflow-hidden"></div>
-                    <div class="leading-tight">
-                        <h2 class="text-sm font-extrabold gold-gradient-text">مساعد الخديوي</h2>
-                        <p class="text-[10px] text-gray-400">الصف الثالث الإعدادي</p>
-                    </div>
-                </div>
-                <button onclick="toggleSidebar()" class="lg:hidden p-1.5 text-gray-400 hover:text-gold-300">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- User & Quota Card -->
-            <div class="p-4 space-y-3 border-b border-gold-500/15">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-burgundy-900 border border-gold-500/40 flex items-center justify-center text-gold-300 font-bold text-sm" id="student-avatar-initial">ط</div>
-                    <div class="min-w-0">
-                        <p id="student-name-display" class="text-xs font-bold text-white truncate">طالب الخديوي</p>
-                        <p id="student-email-display" class="text-[10px] text-gray-400 truncate"></p>
-                    </div>
-                </div>
-                <div class="p-3 rounded-2xl bg-obsidian-950 border border-gold-500/20 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-gold-300 font-semibold">أسئلة اليوم</span>
-                        <span id="quota-text" class="font-bold text-white">0 / 20</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-obsidian-800 overflow-hidden">
-                        <div id="quota-bar" class="h-full gold-gradient-bg transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                    <p id="quota-remaining" class="text-[10px] text-gray-400">متبقي 20 سؤالاً اليوم</p>
-                </div>
-            </div>
-
-            <!-- Quick Actions (Term 1 2026-2027 Curriculum) -->
-            <div class="p-4 flex-1 overflow-y-auto space-y-2">
-                <p class="text-[11px] font-bold text-gold-300/90 mb-2">أسئلة سريعة من المذكرة</p>
-                <button onclick="sendQuickPrompt('اشرح تضاريس قارات العالم الجديد (أمريكا الشمالية والجنوبية وأستراليا) باختصار.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: تضاريس قارات العالم الجديد</button>
-                <button onclick="sendQuickPrompt('قارن بين حضارة المايا وحضارة الإنكا من حيث الموقع وأهم الإنجازات.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: المقارنة بين المايا والإنكا</button>
-                <button onclick="sendQuickPrompt('ما هي نتائج الكشوف الجغرافية على العالم الإسلامي ومصر؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 1: نتائج الكشوف الجغرافية</button>
-                <button onclick="sendQuickPrompt('ما هي أهم إنجازات محمد علي في الزراعة والصناعة والتجارة؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 2: إنجازات محمد علي الاقتصادية</button>
-                <button onclick="sendQuickPrompt('ما أسباب تدهور أوضاع مصر في عهد خلفاء محمد علي؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 2: خلفاء محمد علي والتدخل الأجنبي</button>
-                <button onclick="sendQuickPrompt('اشرح مفهوم النظم البيئية في قارات العالم الجديد وأهم أنواعها.')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 3: النظم البيئية والتغير المناخي</button>
-                <button onclick="sendQuickPrompt('ما هي أسباب وأهم أحداث الثورة العرابية والاحتلال البريطاني لمصر؟')" class="w-full text-right p-2.5 rounded-xl bg-obsidian-950/70 hover:bg-burgundy-900/60 border border-gold-500/15 text-xs text-gray-200 transition">الوحدة 4: الثورة العرابية والاحتلال البريطاني</button>
-
-                <button onclick="clearChatMessages()" class="w-full mt-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-950 border border-gray-700 text-xs text-gray-300 flex items-center justify-center gap-1.5 transition">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    <span>مسح المحادثة الحالية</span>
-                </button>
-            </div>
-
-            <!-- Sidebar Footer -->
-            <div class="p-3 border-t border-gold-500/20 space-y-2">
-                <button id="btn-go-admin" onclick="openAdminPanel()" class="hidden w-full py-2 rounded-xl gold-gradient-bg text-obsidian-950 text-xs font-extrabold flex items-center justify-center gap-1.5">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>لوحة تحكم الأدمن</span>
-                </button>
-                <button onclick="handleLogout()" class="w-full py-2 rounded-xl bg-burgundy-950 hover:bg-burgundy-900 border border-gold-500/25 text-gold-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                    <span>تسجيل الخروج</span>
-                </button>
-                <div class="text-center text-[10px] text-gray-400 border-t border-gold-500/10 pt-2 space-y-1">
-                    <p class="text-gold-200 font-semibold flex items-center justify-center gap-1">
-                        <i data-lucide="map-pin" class="w-3 h-3 text-gold-400 shrink-0"></i>
-                        <span class="lesson-location-text">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span>
-                    </p>
-                    <p class="text-gold-300/90 font-semibold">أ/ علي صابر: <a href="tel:01065626600" class="teacher-phone-link hover:underline font-bold" dir="ltr"><span class="teacher-phone-text">01065626600</span></a></p>
-                    <p class="text-gray-300 font-semibold dev-name-text">تطوير: مستر محمد — أسستنت مستر علي صابر جبر</p>
-                    <p>
-                        <a href="tel:01277831441" class="dev-phone-link text-emerald-300 hover:underline font-bold inline-flex items-center gap-1">
-                            <i data-lucide="headset" class="w-3 h-3"></i>
-                            <span>دعم فني: <span dir="ltr" class="dev-phone-text">01277831441</span></span>
-                        </a>
-                    </p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Chat Area -->
-        <main class="flex-1 flex flex-col min-w-0 h-screen">
-            <!-- Header -->
-            <header class="px-4 py-3 bg-obsidian-900/95 border-b border-gold-500/20 flex items-center justify-between gap-2 shrink-0">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-gold-400">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
-                    <div class="khedawy-logo-slot w-10 h-10 rounded-full p-0.5 gold-gradient-bg shrink-0 hidden sm:flex items-center justify-center overflow-hidden"></div>
-                    <div class="min-w-0">
-                        <h1 class="text-sm sm:text-base font-extrabold gold-gradient-text truncate">مساعد الخديوي الذكي</h1>
-                        <p class="text-[10px] sm:text-[11px] text-gray-400 truncate">منهج الدراسات الاجتماعية — الصف الثالث الإعدادي (الترم الأول 2026-2027م)</p>
-                    </div>
-                </div>
-                <span class="shrink-0 px-2.5 py-1 rounded-full bg-burgundy-900/80 border border-gold-500/30 text-[10px] font-bold text-gold-300">سلسلة الخديوي</span>
-            </header>
-
-            <!-- Messages Container -->
-            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[radial-gradient(circle_at_bottom_right,_rgba(74,14,23,0.18),_transparent_50%)]">
-                <!-- Welcome Screen -->
-                <div id="welcome-state" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center py-10 space-y-3">
-                    <div class="khedawy-logo-slot w-20 h-20 rounded-full p-1 gold-gradient-bg shadow-lg shadow-gold-500/20 flex items-center justify-center overflow-hidden"></div>
-                    <h2 id="chat-welcome-title" class="text-xl sm:text-2xl font-extrabold gold-gradient-text font-amiri">أهلاً بك يا بطل في مساعد الخديوي الذكي!</h2>
-                    <p id="chat-welcome-subtitle" class="text-xs sm:text-sm text-gray-300 max-w-lg leading-relaxed">
-                        اسألني أي سؤال في منهج الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) وسأجيبك بدقة من سلسلة الخديوي للأستاذ علي صابر علي جبر.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Input Area + Footer -->
-            <div class="p-3 sm:p-4 bg-obsidian-900/95 border-t border-gold-500/20 shrink-0">
-                <form onsubmit="handleSendMessage(event)" class="max-w-3xl mx-auto flex items-end gap-2">
-                    <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك في المنهج هنا..." onkeydown="handleInputKeydown(event)" class="flex-1 resize-none px-4 py-3 rounded-2xl bg-obsidian-950 border border-gold-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 max-h-32"></textarea>
-                    <button type="submit" id="btn-send-msg" class="p-3 rounded-2xl gold-gradient-bg text-obsidian-950 font-bold shadow-lg hover:brightness-110 transition shrink-0">
-                        <i data-lucide="send" class="w-5 h-5 rotate-180"></i>
-                    </button>
-                </form>
-                <footer class="max-w-3xl mx-auto mt-2 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] text-gray-400 px-1 text-center">
-                    <span class="font-semibold text-gold-300/90">
-                        <span class="dev-name-text">تطوير: مستر محمد — أسستنت مستر علي صابر جبر</span> |
-                        <a href="tel:01277831441" class="dev-phone-link text-emerald-300 hover:underline font-bold">دعم فني: <span dir="ltr" class="dev-phone-text">01277831441</span></a>
-                    </span>
-                    <span class="text-gold-200/90">
-                        <span class="lesson-location-text">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span> |
-                        <a href="tel:01065626600" class="teacher-phone-link text-gold-400 hover:underline font-bold" dir="ltr"><span class="teacher-phone-text">01065626600</span></a>
-                    </span>
-                </footer>
-            </div>
-        </main>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button id="refreshStatusBtn" type="button" class="rounded-xl royal-gradient px-5 py-2.5 text-sm font-black text-black hover:brightness-110">تحديث الحالة الآن</button>
+        <button id="statusLogoutBtn" type="button" class="rounded-xl border border-red-500/50 bg-red-500/15 px-5 py-2.5 text-sm font-bold text-red-200 hover:bg-red-500/25">تسجيل الخروج</button>
+      </div>
     </div>
+  </section>
 
-    <!-- ===================== SCREEN 4: ADMIN DASHBOARD ===================== -->
-    <div id="screen-admin" class="hidden min-h-screen flex flex-col bg-obsidian-950">
-        <!-- Admin Header -->
-        <header class="px-4 sm:px-6 py-3.5 bg-obsidian-900 border-b border-gold-500/25 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+  <!-- ======================== MAIN APP SHELL ======================== -->
+  <div id="appView" class="hidden-view min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/70 hidden-view lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-72 shrink-0 transform translate-x-full lg:translate-x-0 transition-transform duration-200 panel-gradient border-l border-royal-gold/30 flex flex-col">
+      <div class="p-4 border-b border-royal-gold/25 flex items-center gap-3">
+        <div id="sidebarLogoSlot" class="w-14 h-14 rounded-full overflow-hidden border-2 border-royal-gold shrink-0 bg-royal-bg flex items-center justify-center"></div>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-base font-black text-royal-goldLight truncate">مساعد الخديوي الذكي</h2>
+          <p class="text-[11px] text-gray-300 truncate">مع الخديوي نحتل القمة</p>
+        </div>
+        <button id="closeSidebarBtn" type="button" class="lg:hidden rounded-lg p-1.5 text-gray-300 hover:bg-white/10" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <!-- User Info -->
+      <div class="p-4 border-b border-royal-gold/20 bg-black/25">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span id="sidebarUserName" class="text-sm font-extrabold text-white truncate">طالب الخديوي</span>
+          <span id="sidebarRoleBadge" class="rounded-full bg-royal-gold/20 border border-royal-gold/40 px-2 py-0.5 text-[10px] font-bold text-royal-goldLight">طالب</span>
+        </div>
+        <p id="sidebarUserEmail" class="text-[11px] text-gray-400 truncate mb-3"></p>
+
+        <!-- Quota Progress -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] font-bold">
+            <span class="text-gray-300">العداد اليومي</span>
+            <span id="sidebarQuotaText" class="text-royal-goldLight">20 / 20</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-black/60 overflow-hidden border border-royal-gold/20">
+            <div id="sidebarQuotaBar" class="h-full royal-gradient transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="p-3 space-y-1.5 flex-1 overflow-y-auto">
+        <button data-nav="chat" class="nav-btn w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40">
+          <span>💬</span><span>المحادثة الذكية</span>
+        </button>
+        <button data-nav="quiz" class="nav-btn w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition text-gray-300 hover:bg-white/5 hover:text-royal-goldLight border border-transparent">
+          <span>📝</span><span>الاختبارات التفاعلية</span>
+        </button>
+        <button data-nav="summaries" class="nav-btn w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition text-gray-300 hover:bg-white/5 hover:text-royal-goldLight border border-transparent">
+          <span>📚</span><span>ملخصات الخديوي</span>
+        </button>
+        <button data-nav="favorites" class="nav-btn w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition text-gray-300 hover:bg-white/5 hover:text-royal-goldLight border border-transparent">
+          <span>⭐</span><span>الإجابات المفضلة</span>
+          <span id="favCountBadge" class="mr-auto rounded-full bg-royal-gold/20 px-2 py-0.5 text-[10px] text-royal-goldLight">0</span>
+        </button>
+        <button id="adminNavBtn" data-nav="admin" class="nav-btn hidden-view w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition text-gray-300 hover:bg-royal-crimson/40 hover:text-royal-goldLight border border-royal-gold/30">
+          <span>👑</span><span>لوحة تحكم الأدمن</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Contact Footer -->
+      <div class="p-4 border-t border-royal-gold/25 bg-black/30 text-[11px] text-gray-300 space-y-1.5">
+        <div><strong class="text-royal-goldLight">أ/ علي صابر علي جبر:</strong> <a href="tel:01065626600" class="text-royal-goldLight hover:underline js-teacher-phone">01065626600</a></div>
+        <div><strong class="text-royal-goldLight">مستر محمد (المطور):</strong> <a href="tel:01277831441" class="text-royal-goldLight hover:underline js-dev-phone">01277831441</a></div>
+        <div class="text-gray-400"><strong class="text-royal-goldLight">المقر:</strong> <span class="js-location">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span></div>
+        <button id="logoutBtn" type="button" class="mt-2 w-full rounded-xl border border-red-500/40 bg-red-500/15 py-2 text-xs font-bold text-red-200 hover:bg-red-500/25 transition">
+          تسجيل الخروج
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Mobile/Desktop Header -->
+      <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-royal-gold/25 bg-royal-bg/90 px-4 py-3 backdrop-blur-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" type="button" class="lg:hidden rounded-xl border border-royal-gold/40 bg-royal-panel px-3 py-2 text-royal-goldLight font-bold">☰</button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-base sm:text-lg font-black text-royal-goldLight truncate">المحادثة الذكية</h1>
+            <p class="text-[11px] text-gray-400 truncate">منهج الدراسات الاجتماعية — الصف الثالث الإعدادي — الترم الأول 2026-2027م</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="exportChatBtn" type="button" class="rounded-xl border border-royal-gold/40 bg-royal-panel px-3 py-2 text-xs font-bold text-royal-goldLight hover:bg-royal-gold/15 transition">
+            📥 تصدير .txt
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Panels -->
+      <main class="flex-1 p-3 sm:p-5 max-w-6xl w-full mx-auto">
+
+        <!-- 1) SMART CHAT TAB -->
+        <section id="panel-chat" class="workspace-panel flex flex-col h-[calc(100vh-140px)] min-h-[520px] rounded-2xl gold-border panel-gradient overflow-hidden">
+          <!-- Quick Prompts -->
+          <div class="p-3 border-b border-royal-gold/20 bg-black/25 flex flex-wrap gap-2">
+            <button type="button" class="quick-q rounded-xl border border-royal-gold/35 bg-royal-crimson/30 px-3 py-1.5 text-xs font-bold text-royal-goldLight hover:bg-royal-crimson/55 transition" data-q="اشرح الكشوف الجغرافية وحضارتي المايا والإنكا في قارات العالم الجديد">الوحدة 1: العالم الجديد</button>
+            <button type="button" class="quick-q rounded-xl border border-royal-gold/35 bg-royal-crimson/30 px-3 py-1.5 text-xs font-bold text-royal-goldLight hover:bg-royal-crimson/55 transition" data-q="لخص بناء الدولة الحديثة في عهد محمد علي وسياسته الاقتصادية وأهم خلفائه">الوحدة 2: محمد علي وخلفائه</button>
+            <button type="button" class="quick-q rounded-xl border border-royal-gold/35 bg-royal-crimson/30 px-3 py-1.5 text-xs font-bold text-royal-goldLight hover:bg-royal-crimson/55 transition" data-q="قارن بين النظم البيئية الكبرى مثل الغابات الاستوائية والسافانا والأقاليم الصحراوية">الوحدة 3: النظم البيئية</button>
+            <button type="button" class="quick-q rounded-xl border border-royal-gold/35 bg-royal-crimson/30 px-3 py-1.5 text-xs font-bold text-royal-goldLight hover:bg-royal-crimson/55 transition" data-q="اشرح أسباب وأحداث ونتائج الثورة العرابية والاحتلال البريطاني لمصر">الوحدة 4: الثورة العرابية</button>
+          </div>
+
+          <!-- Messages Container -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+          <!-- Input Form -->
+          <form id="chatForm" class="p-3 border-t border-royal-gold/25 bg-black/35 flex flex-col sm:flex-row gap-2">
+            <input id="chatInput" type="text" required placeholder="اسأل مساعد الخديوي أي سؤال في منهج الدراسات الاجتماعية..."
+              class="flex-1 rounded-xl border border-royal-gold/35 bg-royal-bg px-4 py-3 text-sm text-white placeholder-gray-500 focus:border-royal-goldLight focus:outline-none" />
+            <button id="sendChatBtn" type="submit" class="rounded-xl royal-gradient px-6 py-3 text-sm font-black text-black hover:brightness-110 transition shrink-0">
+              إرسال السؤال
+            </button>
+          </form>
+        </section>
+
+        <!-- 2) INTERACTIVE QUIZ TAB -->
+        <section id="panel-quiz" class="workspace-panel hidden-view space-y-4">
+          <div class="rounded-2xl gold-border panel-gradient p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-black text-royal-goldLight">الاختبارات التفاعلية — بنك أسئلة الخديوي</h2>
+              <p class="text-xs text-gray-300 mt-1">12 سؤالاً متدرجاً من الوحدات الأربع مع التصحيح الفوري وشرح الإجابة</p>
+            </div>
             <div class="flex items-center gap-3">
-                <div class="khedawy-logo-slot w-10 h-10 rounded-full p-0.5 gold-gradient-bg shrink-0 flex items-center justify-center overflow-hidden"></div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-extrabold gold-gradient-text">لوحة تحكم الأدمن — الخديوي</h1>
-                    <p class="text-[11px] text-gray-400">إدارة الطلاب، الموافقات، سجل البحث، وإعدادات المنصة</p>
-                </div>
+              <div class="rounded-xl border border-royal-gold/40 bg-black/40 px-4 py-2 text-sm font-extrabold text-royal-goldLight">
+                الدرجة: <span id="quizScore">0</span> / <span id="quizTotal">12</span>
+              </div>
+              <button id="resetQuizBtn" type="button" class="rounded-xl royal-gradient px-4 py-2 text-sm font-black text-black hover:brightness-110">
+                🔄 إعادة الاختبار
+              </button>
             </div>
-            <div class="flex items-center gap-2">
-                <button onclick="openStudentChatFromAdmin()" class="px-3 py-2 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 border border-gold-500/40 text-gold-300 text-xs font-bold flex items-center gap-1.5 transition">
-                    <i data-lucide="message-square" class="w-4 h-4"></i>
-                    <span>المحادثة</span>
-                </button>
-                <button onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-950 border border-gray-600/40 text-gray-200 text-xs font-semibold flex items-center gap-1.5 transition">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                    <span>خروج</span>
-                </button>
+          </div>
+          <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 3) SUMMARIES TAB -->
+        <section id="panel-summaries" class="workspace-panel hidden-view space-y-4">
+          <div class="rounded-2xl gold-border panel-gradient p-5">
+            <h2 class="text-xl font-black text-royal-goldLight">ملخصات الخديوي للمراجعة السريعة</h2>
+            <p class="text-xs text-gray-300 mt-1">أهم المفاهيم والتواريخ وأسئلة بما تفسر والنتائج لكل وحدة — اضغط على زر السؤال لتفصيل أكبر من المساعد الذكي</p>
+          </div>
+          <div id="summariesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 4) FAVORITES TAB -->
+        <section id="panel-favorites" class="workspace-panel hidden-view space-y-4">
+          <div class="rounded-2xl gold-border panel-gradient p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-black text-royal-goldLight">الإجابات المفضلة قبل الامتحان</h2>
+              <p class="text-xs text-gray-300 mt-1">كل الأسئلة والإجابات التي قمت بحفظها من المحادثة الذكية</p>
             </div>
-        </header>
+            <button id="clearFavsBtn" type="button" class="rounded-xl border border-red-500/40 bg-red-500/15 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-500/25">حذف الكل</button>
+          </div>
+          <div id="favoritesContainer" class="space-y-3"></div>
+        </section>
 
-        <!-- Admin Tabs -->
-        <nav class="px-4 sm:px-6 pt-4 border-b border-gold-500/15 flex gap-2 overflow-x-auto bg-obsidian-900/50">
-            <button id="admtab-overview" onclick="switchAdminTab('overview')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap gold-gradient-bg text-obsidian-950">نظرة عامة</button>
-            <button id="admtab-users" onclick="switchAdminTab('users')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-gray-300 hover:text-gold-300 bg-obsidian-900 border border-b-0 border-gold-500/20">إدارة الحسابات</button>
-            <button id="admtab-logs" onclick="switchAdminTab('logs')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-gray-300 hover:text-gold-300 bg-obsidian-900 border border-b-0 border-gold-500/20">سجل البحث والأسئلة</button>
-            <button id="admtab-settings" onclick="switchAdminTab('settings')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-gray-300 hover:text-gold-300 bg-obsidian-900 border border-b-0 border-gold-500/20">إعدادات النظام</button>
-        </nav>
+        <!-- 5) ADMIN DASHBOARD TAB -->
+        <section id="panel-admin" class="workspace-panel hidden-view space-y-4">
+          <div class="rounded-2xl gold-border panel-gradient p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-black text-royal-goldLight">👑 لوحة تحكم الأدمن الكاملة</h2>
+              <p class="text-xs text-gray-300">إدارة الطلاب، الموافقات، سجل الأسئلة، مفتاح Gemini API، وإعدادات المنصة</p>
+            </div>
+            <button id="refreshAdminBtn" type="button" class="rounded-xl border border-royal-gold/40 bg-royal-gold/15 px-4 py-2 text-xs font-bold text-royal-goldLight hover:bg-royal-gold/25">🔄 تحديث البيانات</button>
+          </div>
 
-        <!-- Admin Content -->
-        <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
-            <!-- TAB 1: OVERVIEW -->
-            <div id="admview-overview" class="space-y-6">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="p-4 rounded-2xl bg-obsidian-900 border border-gold-500/25">
-                        <p class="text-xs text-gray-400">إجمالي الحسابات</p>
-                        <p id="stat-total-users" class="text-2xl sm:text-3xl font-extrabold gold-gradient-text mt-1">0</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-obsidian-900 border border-amber-500/35">
-                        <p class="text-xs text-amber-300">بانتظار الموافقة</p>
-                        <p id="stat-pending-users" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">0</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-obsidian-900 border border-emerald-500/35">
-                        <p class="text-xs text-emerald-300">الحسابات المقبولة</p>
-                        <p id="stat-approved-users" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-obsidian-900 border border-gold-500/25">
-                        <p class="text-xs text-gray-400">إجمالي الأسئلة المسجلة</p>
-                        <p id="stat-total-logs" class="text-2xl sm:text-3xl font-extrabold text-gold-300 mt-1">0</p>
-                    </div>
-                </div>
-                <div class="p-5 rounded-2xl bg-obsidian-900 border border-gold-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div>
-                        <h3 class="text-sm font-bold text-gold-300">حالة الاتصال بقاعدة البيانات</h3>
-                        <p id="admin-db-status" class="text-xs text-gray-400 mt-1">جاري التحقق...</p>
-                    </div>
-                    <button onclick="refreshAdminData()" class="px-4 py-2 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 border border-gold-500/40 text-gold-300 text-xs font-bold flex items-center gap-1.5">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>تحديث البيانات</span>
-                    </button>
-                </div>
+          <!-- Admin Sub-Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button data-admin-tab="overview" class="admin-tab-btn rounded-xl royal-gradient px-4 py-2 text-xs font-black text-black">نظرة عامة</button>
+            <button data-admin-tab="users" class="admin-tab-btn rounded-xl border border-royal-gold/35 bg-royal-panel px-4 py-2 text-xs font-bold text-gray-200 hover:text-royal-goldLight">إدارة الحسابات</button>
+            <button data-admin-tab="logs" class="admin-tab-btn rounded-xl border border-royal-gold/35 bg-royal-panel px-4 py-2 text-xs font-bold text-gray-200 hover:text-royal-goldLight">سجل البحث والأسئلة</button>
+            <button data-admin-tab="settings" class="admin-tab-btn rounded-xl border border-royal-gold/35 bg-royal-panel px-4 py-2 text-xs font-bold text-gray-200 hover:text-royal-goldLight">إعدادات النظام</button>
+          </div>
+
+          <!-- Overview -->
+          <div id="admin-overview" class="admin-panel grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl gold-border panel-gradient p-5 text-center">
+              <div id="statTotal" class="text-3xl font-black text-royal-goldLight">0</div>
+              <div class="text-xs text-gray-300 mt-1">إجمالي الطلاب والحسابات</div>
+            </div>
+            <div class="rounded-2xl gold-border panel-gradient p-5 text-center">
+              <div id="statPending" class="text-3xl font-black text-amber-300">0</div>
+              <div class="text-xs text-gray-300 mt-1">بانتظار الموافقة</div>
+            </div>
+            <div class="rounded-2xl gold-border panel-gradient p-5 text-center">
+              <div id="statApproved" class="text-3xl font-black text-emerald-300">0</div>
+              <div class="text-xs text-gray-300 mt-1">حسابات مقبولة</div>
+            </div>
+            <div class="rounded-2xl gold-border panel-gradient p-5 text-center">
+              <div id="statTodayQuestions" class="text-3xl font-black text-sky-300">0</div>
+              <div class="text-xs text-gray-300 mt-1">إجمالي الأسئلة اليوم</div>
+            </div>
+          </div>
+
+          <!-- Users Management -->
+          <div id="admin-users" class="admin-panel hidden-view rounded-2xl gold-border panel-gradient p-4 space-y-3">
+            <div class="flex flex-wrap gap-2 items-center justify-between">
+              <input id="adminUserSearch" type="text" placeholder="ابحث بالاسم أو البريد أو الهاتف..."
+                class="w-full sm:w-80 rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2 text-xs text-white focus:border-royal-goldLight focus:outline-none" />
+              <select id="adminUserFilter" class="rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2 text-xs text-white">
+                <option value="all">كل الحالات</option>
+                <option value="pending">بانتظار الموافقة</option>
+                <option value="approved">مقبول</option>
+                <option value="rejected">مرفوض</option>
+                <option value="suspended">موقوف</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-right border-collapse min-w-[760px]">
+                <thead>
+                  <tr class="border-b border-royal-gold/30 text-royal-goldLight bg-royal-gold/10">
+                    <th class="p-3">الطالب / الهاتف</th>
+                    <th class="p-3">البريد الإلكتروني</th>
+                    <th class="p-3">الدور</th>
+                    <th class="p-3">الحالة</th>
+                    <th class="p-3">العداد / الحد اليومي</th>
+                    <th class="p-3">إجراءات التحكم</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody" class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Search Logs -->
+          <div id="admin-logs" class="admin-panel hidden-view rounded-2xl gold-border panel-gradient p-4 space-y-3">
+            <input id="adminLogSearch" type="text" placeholder="ابحث في أسئلة الطلاب أو اسم الطالب أو المصدر..."
+              class="w-full sm:w-96 rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2 text-xs text-white focus:border-royal-goldLight focus:outline-none" />
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-right border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-royal-gold/30 text-royal-goldLight bg-royal-gold/10">
+                    <th class="p-3">التاريخ والوقت</th>
+                    <th class="p-3">الطالب</th>
+                    <th class="p-3">السؤال</th>
+                    <th class="p-3">المصدر</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLogsBody" class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- System Settings -->
+          <div id="admin-settings" class="admin-panel hidden-view rounded-2xl gold-border panel-gradient p-5 max-w-2xl space-y-4">
+            <div class="rounded-2xl border border-royal-gold/50 bg-royal-gold/10 p-4 space-y-2.5">
+              <label for="setApiKey" class="block text-sm font-black text-royal-goldLight">🔑 مفتاح Gemini API (مباشر ومرئي)</label>
+              <div class="flex flex-wrap gap-2">
+                <input id="setApiKey" type="text" dir="ltr" placeholder="AIzaSy... (اتركه فارغاً لاستخدام بنك المعرفة المحلي)"
+                  class="flex-1 min-w-[220px] rounded-xl border border-royal-gold/40 bg-black/60 px-3 py-2.5 text-xs text-white text-left focus:border-royal-goldLight focus:outline-none" />
+                <button id="toggleApiKeyVisBtn" type="button" class="rounded-xl border border-royal-gold/40 bg-royal-panel px-3 py-2 text-xs font-bold text-royal-goldLight">إخفاء</button>
+                <button id="testApiBtn" type="button" class="rounded-xl royal-gradient px-3 py-2 text-xs font-black text-black">اختبار الاتصال</button>
+              </div>
+              <p id="apiTestResult" class="text-xs font-semibold text-gray-300"></p>
             </div>
 
-            <!-- TAB 2: USERS MANAGEMENT -->
-            <div id="admview-users" class="hidden space-y-4">
-                <div class="flex flex-col sm:flex-row gap-3 justify-between">
-                    <input type="text" id="admin-user-search" oninput="renderAdminUsers()" placeholder="ابحث بالاسم أو البريد الإلكتروني..." class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/25 text-sm text-white focus:outline-none focus:border-gold-400">
-                    <select id="admin-user-filter" onchange="renderAdminUsers()" class="px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/25 text-sm text-gold-200 focus:outline-none">
-                        <option value="all">جميع الحالات</option>
-                        <option value="pending">بانتظار الموافقة</option>
-                        <option value="approved">مقبول</option>
-                        <option value="rejected">مرفوض</option>
-                        <option value="suspended">موقوف</option>
-                    </select>
-                </div>
-                <div class="overflow-x-auto rounded-2xl border border-gold-500/20 bg-obsidian-900">
-                    <table class="w-full text-right text-xs sm:text-sm min-w-[780px]">
-                        <thead class="bg-burgundy-950 text-gold-300 border-b border-gold-500/20">
-                            <tr>
-                                <th class="p-3.5">الطالب</th>
-                                <th class="p-3.5">الدور</th>
-                                <th class="p-3.5">الحالة</th>
-                                <th class="p-3.5">العداد اليومي</th>
-                                <th class="p-3.5 text-center">إجراءات التحكم</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-users-tbody" class="divide-y divide-gold-500/10"></tbody>
-                    </table>
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-royal-goldLight mb-1">الحد اليومي الافتراضي للأسئلة</label>
+                <input id="setDailyLimit" type="number" min="1" max="500"
+                  class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-goldLight mb-1">وضع الصيانة</label>
+                <select id="setMaintenance" class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2.5 text-sm text-white">
+                  <option value="false">مغلق (النظام يعمل للطلاب)</option>
+                  <option value="true">مفعل (إيقاف مؤقت للطلاب)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-goldLight mb-1">هاتف الأستاذ (أ/ علي صابر علي جبر)</label>
+                <input id="setTeacherPhone" type="text" dir="ltr"
+                  class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-goldLight mb-1">هاتف المطور (مستر محمد)</label>
+                <input id="setDevPhone" type="text" dir="ltr"
+                  class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2.5 text-sm text-white" />
+              </div>
             </div>
 
-            <!-- TAB 3: SEARCH LOGS -->
-            <div id="admview-logs" class="hidden space-y-4">
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" id="admin-log-search" oninput="renderAdminLogs()" placeholder="ابحث في الأسئلة أو اسم الطالب..." class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/25 text-sm text-white focus:outline-none focus:border-gold-400">
-                    <select id="admin-log-user-filter" onchange="renderAdminLogs()" class="px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/25 text-sm text-gold-200 focus:outline-none">
-                        <option value="all">كل الطلاب</option>
-                    </select>
-                </div>
-                <div id="admin-logs-list" class="space-y-3"></div>
+            <div>
+              <label class="block text-xs font-bold text-royal-goldLight mb-1">مقر الدرس</label>
+              <input id="setLocation" type="text"
+                class="w-full rounded-xl border border-royal-gold/35 bg-black/40 px-3 py-2.5 text-sm text-white" />
             </div>
 
-            <!-- TAB 4: SYSTEM SETTINGS -->
-            <div id="admview-settings" class="hidden max-w-2xl mx-auto space-y-5">
-                <div class="p-5 rounded-2xl bg-obsidian-900 border border-gold-500/25 space-y-5">
-                    <h3 class="text-base font-bold text-gold-300 border-b border-gold-500/20 pb-3">إعدادات المنصة العامة</h3>
-
-                    <!-- Custom Logo Uploader -->
-                    <div class="p-4 rounded-xl bg-obsidian-950/70 border border-gold-500/20 space-y-3">
-                        <div class="flex items-center justify-between gap-3">
-                            <div>
-                                <p class="text-sm font-bold text-gold-300">شعار المنصة (اللوجو)</p>
-                                <p class="text-xs text-gray-400">يعمل تلقائياً بلوجو الخديوي المدمج (SVG) ويمكنك رفع صورة خاصة بدلاً منه.</p>
-                            </div>
-                            <div class="khedawy-logo-slot w-14 h-14 rounded-full p-0.5 gold-gradient-bg shrink-0 flex items-center justify-center overflow-hidden"></div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <label class="cursor-pointer px-3 py-2 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 border border-gold-500/40 text-gold-300 text-xs font-bold transition flex items-center gap-1.5">
-                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                                <span>رفع صورة جديدة</span>
-                                <input type="file" id="setting-logo-upload" accept="image/*" class="hidden" onchange="handleAdminLogoUpload(event)">
-                            </label>
-                            <button type="button" onclick="resetAdminLogo()" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-900 border border-gray-600/40 text-gray-300 text-xs font-semibold transition flex items-center gap-1.5">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                                <span>استعادة لوجو الخديوي (SVG)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between p-4 rounded-xl bg-obsidian-950/70 border border-gold-500/20">
-                        <div>
-                            <p class="text-sm font-bold text-white">وضع الصيانة</p>
-                            <p class="text-xs text-gray-400">عند التفعيل، يتم إيقاف دخول الطلاب مؤقتاً مع بقاء الأدمن متاحاً.</p>
-                        </div>
-                        <input type="checkbox" id="setting-maintenance" class="w-5 h-5 accent-gold-500 cursor-pointer">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-200 mb-1.5">الحد اليومي الافتراضي للأسئلة (للطلاب الجدد)</label>
-                        <input type="number" id="setting-default-limit" min="1" max="200" value="20" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-gold-200 font-bold focus:outline-none">
-                    </div>
-
-                    <!-- Developer & Teacher Contact Settings -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                        <div>
-                            <label class="block text-xs font-semibold text-gold-300 mb-1.5">اسم المطور</label>
-                            <input type="text" id="setting-dev-name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-emerald-300 mb-1.5">رقم الدعم الفني والتطوير (مستر محمد)</label>
-                            <input type="tel" id="setting-dev-phone" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-emerald-500/40 text-sm text-emerald-200 font-bold text-center focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gold-300 mb-1.5">رقم الأستاذ (أ/ علي صابر علي جبر)</label>
-                        <input type="tel" id="setting-teacher-phone" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-gold-200 font-bold text-center focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gold-300 mb-1.5">مقر الدرس</label>
-                        <input type="text" id="setting-lesson-location" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-gold-200 font-semibold focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-200 mb-1.5">رسالة الترحيب في واجهة المحادثة</label>
-                        <textarea id="setting-welcome-msg" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-sm text-white focus:outline-none"></textarea>
-                    </div>
-
-                    <button onclick="saveAdminSettings()" class="w-full py-3 rounded-xl gold-gradient-bg text-obsidian-950 font-extrabold text-sm shadow-lg hover:brightness-110 transition">
-                        حفظ إعدادات النظام
-                    </button>
-                </div>
+            <div class="rounded-xl border border-royal-gold/25 bg-black/30 p-3 space-y-2">
+              <label class="block text-xs font-bold text-royal-goldLight">رفع لوجو مخصص (PNG / JPG — يُحفظ Base64)</label>
+              <input id="setLogoFile" type="file" accept="image/*" class="text-xs text-gray-300" />
+              <div class="flex flex-wrap gap-2">
+                <button id="saveSettingsBtn" type="button" class="rounded-xl royal-gradient px-5 py-2.5 text-sm font-black text-black hover:brightness-110">💾 حفظ الإعدادات</button>
+                <button id="restoreSvgLogoBtn" type="button" class="rounded-xl border border-royal-gold/40 bg-white/5 px-4 py-2.5 text-xs font-bold text-royal-goldLight hover:bg-white/10">استعادة اللوجو الملكي SVG</button>
+              </div>
             </div>
-        </main>
+          </div>
+        </section>
+      </main>
 
-        <footer class="p-3 border-t border-gold-500/15 text-center text-[11px] text-gray-400 bg-obsidian-900 space-y-1">
-            <p class="text-gold-200 font-semibold flex items-center justify-center gap-1">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
-                <span>مقر الدرس: <span class="lesson-location-text">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span></span>
-            </p>
-            <p>
-                <span class="font-semibold text-gold-300/90 dev-name-text">تطوير: مستر محمد — أسستنت مستر علي صابر جبر</span> |
-                <a href="tel:01277831441" class="dev-phone-link text-emerald-300 hover:underline font-bold">دعم فني: <span dir="ltr" class="dev-phone-text">01277831441</span></a>
-            </p>
-            <p>
-                سلسلة الخديوي — أ/ علي صابر علي جبر | للتواصل:
-                <a href="tel:01065626600" class="teacher-phone-link text-gold-400 hover:underline font-bold" dir="ltr"><span class="teacher-phone-text">01065626600</span></a>
-            </p>
-        </footer>
+      <!-- Global Footer -->
+      <footer class="border-t border-royal-gold/20 bg-black/40 px-4 py-3 text-center text-xs text-gray-300 leading-relaxed">
+        سلسلة الخديوي — <strong class="text-royal-goldLight">أ/ علي صابر علي جبر</strong>:
+        <a href="tel:01065626600" class="text-royal-goldLight font-bold hover:underline js-teacher-phone">01065626600</a> |
+        تطوير: <strong class="text-royal-goldLight">مستر محمد — أسستنت مستر علي صابر جبر</strong>:
+        <a href="tel:01277831441" class="text-royal-goldLight font-bold hover:underline js-dev-phone">01277831441</a> |
+        مقر الدرس: <span class="js-location">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span>
+      </footer>
     </div>
+  </div>
 
-    <!-- ===================== APP SCRIPT ===================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import {
-            getAuth,
-            signInWithEmailAndPassword,
-            createUserWithEmailAndPassword,
-            signOut,
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc,
-            updateDoc,
-            deleteDoc,
-            collection,
-            getDocs,
-            addDoc
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      collection,
+      getDocs,
+      addDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-        // Firebase Configuration (student-5cfd9)
-        const firebaseConfig = {
-            apiKey: "AIzaSyC4p61SsdO_xpqFf9hyOrOdLwzqm-ur6k4",
-            authDomain: "student-5cfd9.firebaseapp.com",
-            projectId: "student-5cfd9",
-            storageBucket: "student-5cfd9.firebasestorage.app",
-            messagingSenderId: "951764761148",
-            appId: "1:951764761148:web:98ef96e1bda1ebd2672139"
-        };
+    // =========================================================================
+    // مفتاح Gemini API المباشر والمرئي (ضعه هنا أو احفظه من لوحة تحكم الأدمن)
+    // =========================================================================
+    const GEMINI_API_KEY = "";
+    const GEMINI_MODEL = "gemini-2.5-flash";
 
-        let app = null, auth = null, db = null;
-        let useFirebase = true;
+    const SYSTEM_PROMPT = `أنت "مساعد الخديوي الذكي" المخصص حصرياً لطلاب الصف الثالث الإعدادي في مادة الدراسات الاجتماعية (الترم الأول 2026-2027م) من سلسلة الخديوي للأستاذ علي صابر علي جبر.
+التزم بالقواعد التالية:
+- أجب بأسلوب تعليمي منظم، واضح، ومشجع باللغة العربية الفصحى السهلة.
+- استخدم عناوين ونقاطاً وعبارات عريضة (**...**) لتسهيل المذاكرة والحفظ.
+- التزم بمنهج الدراسات الاجتماعية للصف الثالث الإعدادي الترم الأول 2026-2027م (الوحدة 1: قارات العالم الجديد والمايا والإنكا والكشوف الجغرافية، الوحدة 2: محمد علي وخلفائه، الوحدة 3: النظم البيئية الكبرى، الوحدة 4: الثورة العرابية والاحتلال البريطاني).`;
 
+    // Firebase Configuration (student-5cfd9)
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4p61SsdO_xpqFf9hyOrOdLwzqm-ur6k4",
+      authDomain: "student-5cfd9.firebaseapp.com",
+      projectId: "student-5cfd9",
+      storageBucket: "student-5cfd9.firebasestorage.app",
+      messagingSenderId: "951764761148",
+      appId: "1:951764761148:web:98ef96e1bda1ebd2672139"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Local Storage Keys
+    const LS_USERS = "khedawy_v3_users";
+    const LS_LOGS = "khedawy_v3_logs";
+    const LS_SETTINGS = "khedawy_v3_settings";
+    const LS_FAVS = "khedawy_v3_favorites";
+    const LS_SESSION = "khedawy_v3_local_session";
+
+    const DEFAULT_SETTINGS = {
+      apiKey: GEMINI_API_KEY,
+      dailyLimit: 20,
+      maintenanceMode: false,
+      teacherPhone: "01065626600",
+      devPhone: "01277831441",
+      location: "منوف - أرض الشوربجي - أمام سنترال أبو شنب",
+      customLogo: ""
+    };
+
+    // Embedded Royal SVG Logo
+    const ROYAL_LOGO_SVG = `
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="لوجو الخديوي">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F5D76E"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#A67C1A"/>
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="110" r="105" fill="#0B0B0F" stroke="url(#goldGrad)" stroke-width="6"/>
+        <circle cx="110" cy="110" r="93" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="110" cy="110" r="85" fill="#161018" stroke="#5C161E" stroke-width="4"/>
+        <polygon points="40,145 96,74 152,145" fill="#D4AF37" opacity="0.22"/>
+        <polygon points="98,145 144,88 184,145" fill="#F5D76E" opacity="0.30"/>
+        <path d="M78 52 L91 70 L110 44 L129 70 L142 52 L135 78 L85 78 Z" fill="url(#goldGrad)"/>
+        <circle cx="110" cy="40" r="4" fill="#F5D76E"/>
+        <text x="110" y="114" text-anchor="middle" fill="#F5D76E" font-family="Cairo,sans-serif" font-size="31" font-weight="900">الخديوي</text>
+        <text x="110" y="140" text-anchor="middle" fill="#F6F2EA" font-family="Cairo,sans-serif" font-size="13" font-weight="700">تالتة إعدادي • دراسات</text>
+        <text x="110" y="168" text-anchor="middle" fill="#D4AF37" font-family="Cairo,sans-serif" font-size="11.5" font-weight="800">أ/ علي صابر علي جبر</text>
+      </svg>
+    `;
+
+    // Offline Smart Knowledge Base (All 4 Units)
+    const KNOWLEDGE_BASE = [
+      {
+        keys: ["المايا", "الإنكا", "العالم الجديد", "الكشوف الجغرافية", "كولومبوس", "أمريكا", "ماجلان"],
+        title: "الوحدة الأولى: قارات العالم الجديد وحضاراتها",
+        answer: `### 🌍 الوحدة الأولى: قارات العالم الجديد والكشوف الجغرافية
+- **دوافع الكشوف الجغرافية:** البحث عن طرق تجارية جديدة بعيداً عن الدولة العثمانية، ونشر الثقافة الأوروبية، واكتشاف ثروات جديدة.
+- **رحلة كريستوفر كولومبوس (1492م):** وصل إلى جزر البهاما معتقداً أنه وصل إلى الهند، وكانت بداية اكتشاف الأمريكتين.
+- **حضارة المايا:** نشأت في **أمريكا الوسطى (شبه جزيرة يوكاتان)**، وتميزت بالمعابد الهرمية، والتقويم الفلكي الدقيق، والكتابة الهيروغليفية، وزراعة الذرة.
+- **حضارة الإنكا:** قامت في **جبال الأنديز بأمريكا الجنوبية**، واشتهرت بمدنها الجبلية (مثل ماتشو بيتشو)، والمدرجات الزراعية، وشبكة الطرق المنظمة.`
+      },
+      {
+        keys: ["محمد علي", "خلفائه", "الاحتكار", "اللائحة السعيدية", "إسماعيل", "صندوق الدين", "المراقبة الثنائية", "قناة السويس"],
+        title: "الوحدة الثانية: محمد علي وخلفائه",
+        answer: `### 🏛️ الوحدة الثانية: محمد علي وخلفائه
+- **نظام الاحتكار:** فرضه محمد علي ليضمن السيطرة على الزراعة والصناعة والتجارة والدخول في سوق التجارة الدولية منافساً لغيره.
+- **بناء الدولة الحديثة:** طوّر الجيش على النظم الحديثة، أنشأ المدارس العليا، وأرسل البعثات العلمية إلى أوروبا، وأسس المطبعة الأميرية ببولاق.
+- **اللائحة السعيدية (1858م):** صدرت في عهد سعيد باشا، وأعطت الفلاح حق توريث الأرض الزراعية مما حسّن أوضاع الفلاحين.
+- **الخديوي إسماعيل والتدخل الأجنبي:** رغم النهضة العمرانية والتوسع، تزايدت الديون فأنشأت الدول الأوروبية **صندوق الدين** ثم **المراقبة الثنائية**.`
+      },
+      {
+        keys: ["النظم البيئية", "الأمازون", "السافانا", "الصحاري", "التندرا", "البيئة", "الغابات الاستوائية", "المناخ"],
+        title: "الوحدة الثالثة: النظم البيئية الكبرى",
+        answer: `### 🌿 الوحدة الثالثة: النظم البيئية الكبرى
+- **الغابات الاستوائية (مثل حوض الأمازون):** حرارة مرتفعة وأمطار غزيرة طوال العام، وأشجار كثيفة دائمة الخضرة (الماهوجني والمطاط).
+- **حشائش السافانا:** تنمو في المناطق المدارية ذات **الأمطار الصيفية**، وتعد حديقة حيوان طبيعية لأنها تضم آكلات العشب وآكلات اللحوم.
+- **الأقاليم الصحراوية:** تتميز بندرة الأمطار ومدى حراري يومي وفصلي كبير، وتنمو بها نباتات متكيفة مع الجفاف مثل الصبار والتين الشوكي.
+- **إقليم التندرا:** شديد البرودة في المناطق القطبية، وتنمو به طحالب سريعة النمو في فصل الصيف القصير.`
+      },
+      {
+        keys: ["العرابية", "عرابي", "الاحتلال", "التل الكبير", "قصر النيل", "عابدين", "البريطاني", "رياض باشا"],
+        title: "الوحدة الرابعة: الثورة العرابية والاحتلال البريطاني",
+        answer: `### ⚔️ الوحدة الرابعة: الثورة العرابية والاحتلال البريطاني
+- **أسباب الثورة العرابية:** ازدياد التدخل الأجنبي، سوء الأحوال الاقتصادية، اضطهاد الضباط المصريين، والمطالبة بمجلس نواب وعزل وزارة رياض باشا.
+- **حادثة قصر النيل (يناير 1881م):** تحرك الضباط لإطلاق سراح زملائهم وتم عزل عثمان رفقي.
+- **مظاهرة عابدين السلمية (9 سبتمبر 1881م):** قادها أحمد عرابي أمام قصر عابدين لتقديم مطالب الأمة والجيش للخديوي توفيق.
+- **معركة التل الكبير (1882م):** انتهت بهزيمة الجيش المصري ودخول القوات البريطانية القاهرة وبدء الاحتلال البريطاني لمصر.`
+      }
+    ];
+
+    // Interactive Quiz Bank (12 Questions)
+    const QUIZ_BANK = [
+      { unit: "الوحدة 1", q: "نشأت حضارة المايا في قارة أمريكا الوسطى وتحديداً في:", opts: ["جبال الأنديز", "شبه جزيرة يوكاتان", "حوض الأمازون", "هضبة التبت"], ans: 1, exp: "ازدهرت حضارة المايا في أمريكا الوسطى وشبه جزيرة يوكاتان واشتهرت بالتقويم الفلكي الدقيق." },
+      { unit: "الوحدة 1", q: "اشتهرت حضارة الإنكا ببناء شبكة طرق جبلية ومدرجات زراعية في:", opts: ["جبال الألب", "جبال الأنديز", "جبال الهيمالايا", "جبال أطلس"], ans: 1, exp: "قامت حضارة الإنكا في مرتفعات جبال الأنديز بأمريكا الجنوبية." },
+      { unit: "الوحدة 1", q: "الرحالة الذي أبحر عام 1492م واكتشف جزر البهاما هو:", opts: ["فاسكو دا جاما", "كريستوفر كولومبوس", "ماجلان", "بارثولوميو دياز"], ans: 1, exp: "وصل كولومبوس عام 1492م إلى جزر البهاما وهو يظن أنه وصل إلى الهند." },
+      { unit: "الوحدة 2", q: "النظام الاقتصادي الذي طبقه محمد علي للسيطرة على الزراعة والصناعة والتجارة هو:", opts: ["نظام الالتزام", "نظام الاحتكار", "الخصخصة", "النظام الإقطاعي"], ans: 1, exp: "طبّق محمد علي نظام الاحتكار لضمان المنافسة في السوق الدولية." },
+      { unit: "الوحدة 2", q: "صدرت اللائحة السعيدية عام 1858م في عهد:", opts: ["عباس الأول", "سعيد باشا", "الخديوي إسماعيل", "الخديوي توفيق"], ans: 1, exp: "أعطت اللائحة السعيدية الفلاح حق توريث الأرض الزراعية." },
+      { unit: "الوحدة 2", q: "تم إنشاء صندوق الدين ليكون بمثابة خزانة فرعية للخزانة المصرية في عهد:", opts: ["محمد علي", "سعيد باشا", "الخديوي إسماعيل", "السلطان حسين كامل"], ans: 2, exp: "تزايدت الديون في عهد إسماعيل فتم فرض صندوق الدين والمراقبة الثنائية." },
+      { unit: "الوحدة 3", q: "تتميز الغابات الاستوائية مثل حوض الأمازون بأنها:", opts: ["ممطرة شتاءً فقط", "شديدة البرودة", "ممطرة وحارة طوال العام", "تخلو من الأشجار"], ans: 2, exp: "الإقليم الاستوائي يتسم بارتفاع الحرارة والأمطار الغزيرة طوال العام." },
+      { unit: "الوحدة 3", q: "تُعرف حشائش السافانا بأنها حديقة حيوان طبيعية وتنمو مع:", opts: ["الأمطار الصيفية", "الأمطار الشتوية", "الجليد الدائم", "ندرة المياه"], ans: 0, exp: "تنمو السافانا في المناطق المدارية ذات المطر الصيفي." },
+      { unit: "الوحدة 3", q: "النباتات التي تتكيف مع ندرة المياه والجفاف مثل الصبار تنتمي إلى:", opts: ["إقليم التندرا", "الإقليم الصحراوي", "الغابات النفضية", "السهوب المعتدلة"], ans: 1, exp: "الإقليم الصحراوي قليل الأمطار وتنمو فيه نباتات شوكية مقاومة للجفاف." },
+      { unit: "الوحدة 4", q: "قاد أحمد عرابي مظاهرة عابدين السلمية في يوم:", opts: ["9 سبتمبر 1881م", "1 يناير 1881م", "14 سبتمبر 1882م", "23 يوليو 1952م"], ans: 0, exp: "كانت مظاهرة عابدين في 9 سبتمبر 1881م لتقديم مطالب الجيش والأمة." },
+      { unit: "الوحدة 4", q: "انتهت معركة التل الكبير عام 1882م بـ:", opts: ["انسحاب بريطانيا", "هزيمة الجيش المصري والاحتلال البريطاني", "استقلال مصر التام", "توقيع معاهدة لندن"], ans: 1, exp: "عقب هزيمة التل الكبير دخلت القوات البريطانية القاهرة عام 1882م." },
+      { unit: "الوحدة 4", q: "تحرك الضباط في حادثة قصر النيل عام 1881م للمطالبة بعزل وزير الحربية:", opts: ["رياض باشا", "عثمان رفقي", "شريف باشا", "نوبار باشا"], ans: 1, exp: "طالب الضباط بعزل عثمان رفقي بسبب اضطهاده للضباط المصريين." }
+    ];
+
+    // Summaries Cards
+    const SUMMARIES_DATA = [
+      {
+        unit: "الوحدة الأولى",
+        title: "قارات العالم الجديد والكشوف الجغرافية",
+        points: [
+          "أبرز الحضارات: **المايا** (أمريكا الوسطى) و**الإنكا** (جبال الأنديز).",
+          "الكشوف الجغرافية عام **1492م**: رحلة كولومبوس وبداية اكتشاف الأمريكتين.",
+          "بم تفسر: بحث الأوروبيون عن طريق بحري جديد؟ بسبب سيطرة العثمانيين على الطرق البرية."
+        ],
+        ask: "أعطني ملخصاً شاملاً مع أسئلة بما تفسر للوحدة الأولى (قارات العالم الجديد والكشوف الجغرافية)"
+      },
+      {
+        unit: "الوحدة الثانية",
+        title: "محمد علي وخلفائه وبناء الدولة الحديثة",
+        points: [
+          "**نظام الاحتكار**: أساس الاقتصاد القوي في عهد محمد علي.",
+          "**اللائحة السعيدية (1858م)**: أعطت الفلاح حق توريث الأرض.",
+          "**نتائج الديون**: إنشاء صندوق الدين والمراقبة الثنائية وتزايد التدخل الأجنبي."
+        ],
+        ask: "اعمل لي مقارنة بين إصلاحات محمد علي وسياسة خلفائه مع أهم التواريخ"
+      },
+      {
+        unit: "الوحدة الثالثة",
+        title: "النظم البيئية الكبرى وتكيف الكائنات",
+        points: [
+          "**الغابات الاستوائية**: حرارة وأمطار طوال العام (حوض الأمازون).",
+          "**حشائش السافانا**: مطر صيفي وتضم حيوانات آكلة العشب واللحوم.",
+          "**الأقاليم الصحراوية**: ندرة الأمطار ونباتات متكيفة مثل الصبار."
+        ],
+        ask: "لخص الفرق بين الغابات الاستوائية والسافانا والأقاليم الصحراوية في جدول مبسط"
+      },
+      {
+        unit: "الوحدة الرابعة",
+        title: "الثورة العرابية والاحتلال البريطاني لمصر",
+        points: [
+          "**حادثة قصر النيل (يناير 1881م)**: عزل عثمان رفقي.",
+          "**مظاهرة عابدين (9 سبتمبر 1881م)**: مطالب الأمة والجيش أمام الخديوي توفيق.",
+          "**معركة التل الكبير (1882م)**: دخول البريطانيين القاهرة وبدء الاحتلال."
+        ],
+        ask: "رتب أحداث الثورة العرابية زمنياً واذكر أهم أسباب فشلها"
+      }
+    ];
+
+    // App State
+    let currentUser = null;
+    let currentProfile = null;
+    let chatHistory = [];
+    let quizAnswers = {};
+    let adminUsersCache = [];
+    let adminLogsCache = [];
+    let confirmCallback = null;
+
+    // Helpers
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+    const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function formatMarkdown(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+      safe = safe.replace(/^## (.+)$/gm, "<h3>$1</h3>");
+      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/^- (.+)$/gm, "<li>$1</li>");
+      safe = safe.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
+      safe = safe.replace(/\n/g, "<br>");
+      return safe;
+    }
+
+    function toast(msg, duration = 2600) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden-view");
+      box.classList.add("toast-enter");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => box.classList.add("hidden-view"), duration);
+    }
+
+    function askConfirm(title, message, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onOk;
+      document.getElementById("confirmModal").classList.remove("hidden-view");
+      document.getElementById("confirmModal").classList.add("flex");
+    }
+
+    function closeConfirm() {
+      document.getElementById("confirmModal").classList.add("hidden-view");
+      document.getElementById("confirmModal").classList.remove("flex");
+      confirmCallback = null;
+    }
+
+    document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirm();
+    });
+
+    // LocalStorage Helpers
+    function getSettings() {
+      try {
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}") };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveLocalSettings(next) {
+      const merged = { ...DEFAULT_SETTINGS, ...next };
+      localStorage.setItem(LS_SETTINGS, JSON.stringify(merged));
+      return merged;
+    }
+
+    function getLocalUsers() {
+      try {
+        const users = JSON.parse(localStorage.getItem(LS_USERS) || "{}");
+        // Ensure built-in demo admin always exists locally
+        if (!users["demo-admin"]) {
+          users["demo-admin"] = {
+            uid: "demo-admin",
+            email: "admin@khedawy.com",
+            password: "Admin@1234",
+            name: "مستر محمد (الأدمن)",
+            phone: "01277831441",
+            role: "admin",
+            status: "approved",
+            dailyLimit: 999,
+            quotaDate: todayKey(),
+            quotaCount: 0
+          };
+          localStorage.setItem(LS_USERS, JSON.stringify(users));
+        }
+        return users;
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalUsers(map) {
+      localStorage.setItem(LS_USERS, JSON.stringify(map));
+    }
+
+    function getLocalLogs() {
+      try { return JSON.parse(localStorage.getItem(LS_LOGS) || "[]"); } catch { return []; }
+    }
+
+    function saveLocalLogs(logs) {
+      localStorage.setItem(LS_LOGS, JSON.stringify(logs.slice(0, 600)));
+    }
+
+    function getFavorites() {
+      try { return JSON.parse(localStorage.getItem(LS_FAVS) || "[]"); } catch { return []; }
+    }
+
+    function saveFavorites(list) {
+      localStorage.setItem(LS_FAVS, JSON.stringify(list));
+      document.getElementById("favCountBadge").textContent = list.length;
+    }
+
+    function normalizeQuota(profile) {
+      const t = todayKey();
+      if (profile.quotaDate !== t) {
+        return { ...profile, quotaDate: t, quotaCount: 0 };
+      }
+      return profile;
+    }
+
+    function renderBranding() {
+      const s = getSettings();
+      const logoMarkup = s.customLogo
+        ? `<img src="${s.customLogo}" alt="لوجو الخديوي" class="w-full h-full object-cover" />`
+        : ROYAL_LOGO_SVG;
+
+      ["authLogoSlot", "statusLogoSlot", "sidebarLogoSlot"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoMarkup;
+      });
+
+      document.querySelectorAll(".js-location").forEach((el) => { el.textContent = s.location; });
+      document.querySelectorAll(".js-teacher-phone").forEach((el) => {
+        el.textContent = s.teacherPhone;
+        if (el.tagName === "A") el.href = `tel:${s.teacherPhone}`;
+      });
+      document.querySelectorAll(".js-dev-phone").forEach((el) => {
+        el.textContent = s.devPhone;
+        if (el.tagName === "A") el.href = `tel:${s.devPhone}`;
+      });
+
+      document.getElementById("setApiKey").value = s.apiKey || "";
+      document.getElementById("setDailyLimit").value = s.dailyLimit;
+      document.getElementById("setMaintenance").value = String(Boolean(s.maintenanceMode));
+      document.getElementById("setTeacherPhone").value = s.teacherPhone;
+      document.getElementById("setDevPhone").value = s.devPhone;
+      document.getElementById("setLocation").value = s.location;
+    }
+
+    function showView(view) {
+      document.getElementById("authView").classList.toggle("hidden-view", view !== "auth");
+      const statusEl = document.getElementById("statusView");
+      statusEl.classList.toggle("hidden-view", view !== "status");
+      statusEl.classList.toggle("flex", view === "status");
+      document.getElementById("appView").classList.toggle("hidden-view", view !== "app");
+    }
+
+    function setAuthAlert(msg, isError = false) {
+      const el = document.getElementById("authAlert");
+      el.textContent = msg;
+      el.className = `mb-4 rounded-xl border px-4 py-3 text-sm font-semibold ${
+        isError ? "border-red-500/50 bg-red-500/15 text-red-200" : "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
+      }`;
+      el.classList.remove("hidden-view");
+    }
+
+    function switchWorkspaceTab(tabName) {
+      const titles = {
+        chat: "المحادثة الذكية",
+        quiz: "الاختبارات التفاعلية",
+        summaries: "ملخصات الخديوي",
+        favorites: "الإجابات المفضلة",
+        admin: "لوحة تحكم الأدمن"
+      };
+      document.getElementById("pageTitle").textContent = titles[tabName] || "مساعد الخديوي الذكي";
+      document.querySelectorAll(".workspace-panel").forEach((p) => p.classList.add("hidden-view"));
+      document.getElementById(`panel-${tabName}`).classList.remove("hidden-view");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const active = btn.dataset.nav === tabName;
+        btn.classList.toggle("bg-royal-gold/20", active);
+        btn.classList.toggle("text-royal-goldLight", active);
+        btn.classList.toggle("border-royal-gold/40", active);
+        btn.classList.toggle("text-gray-300", !active);
+        btn.classList.toggle("border-transparent", !active);
+      });
+
+      closeMobileSidebar();
+      if (tabName === "favorites") renderFavorites();
+      if (tabName === "admin") loadAdminData();
+    }
+
+    function openMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.remove("hidden-view");
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.add("translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.add("hidden-view");
+    }
+
+    document.getElementById("openSidebarBtn").addEventListener("click", openMobileSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeMobileSidebar);
+    document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchWorkspaceTab(btn.dataset.nav));
+    });
+
+    // Auth Tabs Switch
+    document.getElementById("tabLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginForm").classList.remove("hidden-view");
+      document.getElementById("registerForm").classList.add("hidden-view");
+      document.getElementById("authAlert").classList.add("hidden-view");
+      document.getElementById("tabLoginBtn").className = "rounded-xl py-2.5 text-sm font-extrabold royal-gradient text-black transition";
+      document.getElementById("tabRegisterBtn").className = "rounded-xl py-2.5 text-sm font-bold text-gray-300 hover:text-royal-goldLight transition";
+    });
+
+    document.getElementById("tabRegisterBtn").addEventListener("click", () => {
+      document.getElementById("registerForm").classList.remove("hidden-view");
+      document.getElementById("loginForm").classList.add("hidden-view");
+      document.getElementById("authAlert").classList.add("hidden-view");
+      document.getElementById("tabRegisterBtn").className = "rounded-xl py-2.5 text-sm font-extrabold royal-gradient text-black transition";
+      document.getElementById("tabLoginBtn").className = "rounded-xl py-2.5 text-sm font-bold text-gray-300 hover:text-royal-goldLight transition";
+    });
+
+    // Profile Persistence (Firestore + localStorage fallback)
+    async function loadProfile(uid, fallbackEmail = "") {
+      const users = getLocalUsers();
+      let prof = users[uid] || {
+        uid,
+        email: fallbackEmail,
+        name: fallbackEmail ? fallbackEmail.split("@")[0] : "طالب الخديوي",
+        phone: "",
+        role: "student",
+        status: "pending",
+        dailyLimit: getSettings().dailyLimit,
+        quotaDate: todayKey(),
+        quotaCount: 0
+      };
+
+      if (uid !== "demo-admin") {
         try {
-            app = initializeApp(firebaseConfig);
-            auth = getAuth(app);
-            db = getFirestore(app);
+          const snap = await getDoc(doc(db, "users", uid));
+          if (snap.exists()) {
+            prof = { ...prof, ...snap.data(), uid };
+          } else {
+            await setDoc(doc(db, "users", uid), prof, { merge: true });
+          }
         } catch (err) {
-            console.error("Firebase init error:", err);
-            useFirebase = false;
+          console.warn("Firestore read fallback:", err);
         }
+      }
 
-        // LocalStorage Keys (Fallback)
-        const LS_USERS = 'khedawy_users_db';
-        const LS_LOGS = 'khedawy_search_logs_db';
-        const LS_SETTINGS = 'khedawy_system_settings';
-        const LS_SESSION = 'khedawy_current_session_uid';
+      prof = normalizeQuota(prof);
+      users[uid] = prof;
+      saveLocalUsers(users);
+      return prof;
+    }
 
-        // Built-in Royal Khedawy SVG Logo (Zero external images)
-        const DEFAULT_KHEDAWY_SVG = `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full rounded-full">
-                <defs>
-                    <linearGradient id="khBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#4A0E17"/>
-                        <stop offset="55%" stop-color="#1F0408"/>
-                        <stop offset="100%" stop-color="#09090B"/>
-                    </linearGradient>
-                    <linearGradient id="khGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FDE68A"/>
-                        <stop offset="50%" stop-color="#D4AF37"/>
-                        <stop offset="100%" stop-color="#8C6B14"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="100" cy="100" r="98" fill="url(#khBg)" stroke="url(#khGold)" stroke-width="5"/>
-                <circle cx="100" cy="100" r="88" fill="none" stroke="url(#khGold)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
-                <path d="M68 62 L76 42 L90 54 L100 36 L110 54 L124 42 L132 62 Z" fill="url(#khGold)" stroke="#09090B" stroke-width="1.2"/>
-                <rect x="70" y="64" width="60" height="6" rx="3" fill="url(#khGold)"/>
-                <path d="M46 112 L78 78 L108 112 Z" fill="url(#khGold)" opacity="0.9"/>
-                <path d="M90 112 L116 84 L144 112 Z" fill="url(#khGold)" opacity="0.72"/>
-                <path d="M126 112 L143 94 L158 112 Z" fill="url(#khGold)" opacity="0.55"/>
-                <line x1="38" y1="114" x2="162" y2="114" stroke="url(#khGold)" stroke-width="2" stroke-linecap="round"/>
-                <text x="100" y="140" text-anchor="middle" fill="#FDE68A" font-family="Cairo, Amiri, sans-serif" font-size="25" font-weight="800">الخديوي</text>
-                <text x="100" y="160" text-anchor="middle" fill="#D4AF37" font-family="Cairo, sans-serif" font-size="11.5" font-weight="700">أ/ علي صابر علي جبر</text>
-                <text x="100" y="176" text-anchor="middle" fill="#FDE68A" font-family="Cairo, sans-serif" font-size="8" opacity="0.8">الدراسات الاجتماعية</text>
-            </svg>
-        `;
-
-        // Strict System Prompt for Gemini
-        const SYSTEM_PROMPT = `أنت "مساعد الخديوي الذكي"، مساعد تعليمي حصري لطلاب الصف الثالث الإعدادي في مادة الدراسات الاجتماعية (الترم الأول 2026-2027م) من سلسلة الخديوي للأستاذ علي صابر علي جبر.
-قواعدك الصارمة:
-1. أجب باللغة العربية الفصحى المبسطة والمنظمة بأسلوب مستر علي صابر علي جبر (ودود، واضح، بنقاط وجداول Markdown عند الحاجة).
-2. أجب حصرياً من منهج الدراسات الاجتماعية للصف الثالث الإعدادي الترم الأول 2026-2027م:
-   - الوحدة الأولى: قارات العالم الجديد، الحضارات القديمة (المايا والإنكا)، الكشوف الجغرافية.
-   - الوحدة الثانية: مصر في عصر محمد علي وخلفائه.
-   - الوحدة الثالثة: النظم البيئية في قارات العالم الجديد والتغير المناخي.
-   - الوحدة الرابعة: الثورة العرابية والاحتلال البريطاني.
-3. إذا سألك الطالب عن موضوع خارج هذا المنهج، اعتذر بلطف واطلب منه طرح سؤال داخل المنهج.`;
-
-        // Offline Smart Knowledge Base (Fallback so the student ALWAYS gets an accurate curriculum answer)
-        const OFFLINE_KB = [
-            {
-                keywords: ['تضاريس', 'امريكا الشمالية', 'أمريكا الشمالية', 'امريكا الجنوبية', 'أمريكا الجنوبية', 'استراليا', 'أستراليا', 'العالم الجديد', 'قارات'],
-                answer: `### تضاريس قارات العالم الجديد (من سلسلة الخديوي)
-
-* **أمريكا الشمالية:**
-  * **الجبال:** جبال **الروكي** غرباً (أعلى جبال القارة)، وجبال **الأبالاش** شرقاً.
-  * **الهضاب:** هضبة **لبرادور** في الشمال الشرقي، وهضبة **المكسيك** في الجنوب.
-  * **السهول:** السهول الوسطى الممتدة من المحيط القطبي الشمالي حتى خليج المكسيك (يجري بها نهر **المسيسبي**).
-
-* **أمريكا الجنوبية:**
-  * **الجبال:** جبال **الأنديز** الممتدة على الساحل الغربي.
-  * **الهضاب:** هضبة **غيانا** (شمالاً)، هضبة **البرازيل** (الأكبر والأكثر ارتفاعاً)، وهضبة **بتاجونيا** (الأصغر جنوباً).
-  * **السهول الفيضية:** سهول حوض نهر **الأمازون** (أوسع سهول فيضية في العالم)، وسهول **لابلاتا (البمباس)**.
-
-* **أستراليا (الأوقيانوسية):**
-  * **الجبال:** جبال **الحاجز الكبير** شرقاً.
-  * **الهضاب:** **الهضبة الغربية** وتشغل نحو نصف مساحة القارة.
-  * **السهول:** سهول نهري **مرّي ودارلنج** الخصبة جنوب شرق القارة.`
-            },
-            {
-                keywords: ['مايا', 'إنكا', 'انكا', 'حضار', 'مقارن'],
-                answer: `### مقارنة بين حضارة المايا وحضارة الإنكا
-
-| وجه المقارنة | حضارة المايا | حضارة الإنكا |
-| :--- | :--- | :--- |
-| **الموقع** | أمريكا الوسطى (المكسيك وجواتيمالا) | أمريكا الجنوبية (جبال الأنديز - بيرو) |
-| **أهم الإنجازات** | برعوا في **الفلك والرياضيات**، وبناء **الأهرامات المدرجة**، ونظام **كتابة هيروغليفية** متطور | أقاموا إمبراطورية قوية، وبنوا **شبكة طرق جبلية** متطورة، ومدينة **ماتشو بيتشو**، ومارسوا **الزراعة على المدرجات** |`
-            },
-            {
-                keywords: ['كشوف', 'كشوف الجغرافية', 'البرتغال', 'فاسكو دا جاما', 'رأس الرجاء', 'المماليك', 'عثمانيين', 'الإسلامي'],
-                answer: `### نتائج الكشوف الجغرافية على العالم الإسلامي ومصر
-
-1. **تدهور التجارة في العالم الإسلامي ومصر:** بسبب تحول طريق التجارة بين الشرق والغرب إلى **طريق رأس الرجاء الصالح** الذي اكتشفه البرتغاليون عام 1498م.
-2. **ضعف دولة المماليك اقتصادياً وعسكرياً:** نتيجة فقدان عوائد المرور التجاري عبر الأراضي المصرية.
-3. **إضعاف السيطرة الإسلامية على البحار:** وتصاعد النفوذ الأوروبي البحري في المحيط الهندي.`
-            },
-            {
-                keywords: ['محمد علي', 'محمد على', 'الزراعة', 'الصناعة', 'التجارة', 'الاحتكار', 'انجازات', 'إنجازات'],
-                answer: `### أهم إنجازات محمد علي الاقتصادية (نظام الاحتكار)
-
-* **في الزراعة:**
-  * إلغاء نظام **الالتزام** وتوزيع الأراضي على الفلاحين.
-  * شق الترع (مثل ترعة **المحمودية**) وإنشاء **القناطر الخيرية**.
-  * إدخال محاصيل جديدة مثل **القطن المصري طويل التيلة**.
-
-* **في الصناعة:**
-  * إنشاء **مصانع حكومية** (الغزل والنسيج، الورق، السكر، والأسلحة).
-  * الاستعانة بالخبراء الأجانب وإرسال البعثات العلمية.
-
-* **في التجارة:**
-  * تسويق جميع الحاصلات الزراعية والمنتجات الصناعية عبر الدولة.
-  * تنشيط التجارة الداخلية والخارجية وإنشاء **أسطول تجاري**.`
-            },
-            {
-                keywords: ['خلفاء', 'سعيد', 'إسماعيل', 'اسماعيل', 'عباس', 'التدخل الأجنبي', 'تدهور', 'ديون'],
-                answer: `### أسباب تدهور أوضاع مصر في عهد خلفاء محمد علي
-
-1. **ضعف كفاءة بعض الحكام** مقارنةً بمحمد علي (باستثناء بعض مشروعات الخديوي إسماعيل العمرانية).
-2. **سياسة الاستدانة من البنوك الأجنبية:** مما أدى إلى تفاقم **الأزمة المالية** والديون.
-3. **الامتيازات الأجنبية:** وتزايد نفوذ الدول الأوروبية في شؤون مصر الداخلية.
-4. **مشروع قناة السويس:** وما صاحبه من شروط مجحفة وزيادة للتدخل الأجنبي.`
-            },
-            {
-                keywords: ['نظام بيئي', 'نظم بيئية', 'النظم البيئية', 'تغير مناخي', 'غابات', 'حشائش', 'صحار'],
-                answer: `### النظم البيئية في قارات العالم الجديد
-
-**مفهوم النظام البيئي:** هو مساحة طبيعية تتفاعل فيها الكائنات الحية (إنسان، نبات، حيوان) مع العناصر غير الحية (ماء، هواء، تربة، مناخ).
-
-**أهم أنواع النظم البيئية:**
-1. **الغابات الاستوائية:** مثل غابات **الأمازون**، تتميز بغزارة الأمطار وتنوع الحياة البرية.
-2. **الحشائش (السافانا والاستبس):** مثل سهول **البراري** بأمريكا الشمالية و**البمباس** بأمريكا الجنوبية، وتُعد مراعي طبيعية هامة.
-3. **النظم الصحراوية:** مثل صحراء **أتاكاما** والصحراء الكبرى بأستراليا، تتميز بندرة الأمطار.
-4. **أثر التغير المناخي:** يؤدي ارتفاع درجات الحرارة إلى ذوبان الجليد، وتغير مواعيد الأمطار، وزيادة مخاطر الجفاف والتصحر وحرائق الغابات.`
-            },
-            {
-                keywords: ['عرابي', 'العرابية', 'الثورة العرابية', 'التل الكبير', 'الاحتلال البريطاني', 'بريطانيا', '1882', 'انجليز'],
-                answer: `### الثورة العرابية والاحتلال البريطاني لمصر (1881 - 1882م)
-
-* **أسباب الثورة العرابية:**
-  1. ازدياد **التدخل الأجنبي** في شؤون مصر (المراقبة الثنائية وامتيازات الأجانب).
-  2. سوء الأحوال **الاقتصادية والاجتماعية** وفرض الضرائب الباهظة.
-  3. اضطهاد الضباط المصريين وترقية الضباط الشراكسة على حسابهم.
-
-* **أهم الأحداث:**
-  * مظاهرة **عابدين** (9 سبتمبر 1881م) بقيادة **أحمد عرابي**.
-  * معركة **التل الكبير** (سبتمبر 1882م) التي هُزم فيها الجيش المصري بسبب الخيانة وتواطؤ شركة قناة السويس.
-  * دخول القوات البريطانية القاهرة وبدء **الاحتلال البريطاني لمصر** عام 1882م.`
-            }
-        ];
-
-        function getSmartOfflineAnswer(question) {
-            const q = (question || '').toLowerCase();
-            for (const entry of OFFLINE_KB) {
-                if (entry.keywords.some(k => q.includes(k.toLowerCase()))) {
-                    return entry.answer;
-                }
-            }
-            return `### أهلاً بك يا بطل في مساعد الخديوي الذكي!
-
-بخصوص سؤالك: **"${question.replace(/</g, '&lt;')}"**
-
-يرجى تحديد اسم الدرس أو الكلمة المفتاحية من **منهج الصف الثالث الإعدادي (الترم الأول 2026-2027م)** حتى أعطيك الشرح الدقيق من مذكرة سلسلة الخديوي:
-* **الوحدة الأولى:** قارات العالم الجديد، تضاريس أمريكا الشمالية والجنوبية وأستراليا، حضارة المايا والإنكا، الكشوف الجغرافية.
-* **الوحدة الثانية:** إنجازات محمد علي (الاحتكار)، وخلفاء محمد علي والتدخل الأجنبي.
-* **الوحدة الثالثة:** النظم البيئية (الغابات، الحشائش، الصحاري) والتغير المناخي.
-* **الوحدة الرابعة:** الثورة العرابية والاحتلال البريطاني لمصر.`;
+    async function saveProfile(prof) {
+      const users = getLocalUsers();
+      users[prof.uid] = prof;
+      saveLocalUsers(users);
+      if (prof.uid !== "demo-admin") {
+        try {
+          await setDoc(doc(db, "users", prof.uid), prof, { merge: true });
+        } catch (err) {
+          console.warn("Firestore write fallback:", err);
         }
+      }
+    }
 
-        // Global State & Default Settings
-        let currentUser = null;
-        let systemSettings = {
-            maintenanceMode: false,
-            defaultDailyLimit: 20,
-            developerName: 'مستر محمد — أسستنت مستر علي صابر جبر',
-            developerPhone: '01277831441',
-            teacherPhone: '01065626600',
-            lessonLocation: 'منوف - أرض الشوربجي - أمام سنترال أبو شنب',
-            welcomeMessage: 'اسألني أي سؤال في منهج الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م) وسأجيبك بدقة من سلسلة الخديوي للأستاذ علي صابر علي جبر.',
-            customLogoBase64: ''
-        };
-        let adminUsersCache = [];
-        let adminLogsCache = [];
-        let editingLimitUid = null;
-        let confirmCallback = null;
+    function updateSidebarUserUI() {
+      if (!currentProfile) return;
+      const limitVal = Number(currentProfile.dailyLimit || getSettings().dailyLimit || 20);
+      const used = Number(currentProfile.quotaCount || 0);
+      const remaining = Math.max(0, limitVal - used);
 
-        // Helper: LocalStorage JSON
-        const getLS = (key, fallback) => {
-            try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
-        };
-        const setLS = (key, val) => {
-            try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-        };
-        const todayStr = () => new Date().toISOString().split('T')[0];
+      document.getElementById("sidebarUserName").textContent = currentProfile.name || "طالب الخديوي";
+      document.getElementById("sidebarUserEmail").textContent = currentProfile.email || "";
+      document.getElementById("sidebarRoleBadge").textContent = currentProfile.role === "admin" ? "أدمن" : "طالب";
+      document.getElementById("adminNavBtn").classList.toggle("hidden-view", currentProfile.role !== "admin");
 
-        // Seed Default Admin in LocalStorage
-        function ensureLocalAdmin() {
-            const users = getLS(LS_USERS, {});
-            if (!users['local-admin-khedawy']) {
-                users['local-admin-khedawy'] = {
-                    uid: 'local-admin-khedawy',
-                    name: 'مستر محمد (الأدمن)',
-                    email: 'admin@khedawy.com',
-                    password: 'Admin@1234',
-                    role: 'admin',
-                    status: 'approved',
-                    dailyLimit: 999,
-                    todayCount: 0,
-                    lastResetDate: todayStr(),
-                    createdAt: new Date().toISOString()
-                };
-                setLS(LS_USERS, users);
-            }
+      if (currentProfile.role === "admin") {
+        document.getElementById("sidebarQuotaText").textContent = `غير محدود (${used} اليوم)`;
+        document.getElementById("sidebarQuotaBar").style.width = "100%";
+      } else {
+        document.getElementById("sidebarQuotaText").textContent = `${remaining} / ${limitVal}`;
+        document.getElementById("sidebarQuotaBar").style.width = `${Math.min(100, (used / limitVal) * 100)}%`;
+      }
+    }
+
+    function evaluateAccess() {
+      if (!currentProfile) {
+        showView("auth");
+        return;
+      }
+
+      const s = getSettings();
+      if (s.maintenanceMode && currentProfile.role !== "admin") {
+        document.getElementById("statusBadge").textContent = "وضع الصيانة";
+        document.getElementById("statusTitle").textContent = "المنصة قيد التحديث حالياً";
+        document.getElementById("statusDesc").textContent = "يقوم فريق الخديوي بتطوير المنصة لخدمتكم بشكل أفضل. يرجى المحاولة لاحقاً.";
+        showView("status");
+        return;
+      }
+
+      if (currentProfile.role !== "admin" && currentProfile.status !== "approved") {
+        const map = {
+          pending: { badge: "بانتظار الموافقة", title: "حسابك قيد المراجعة", desc: "تم استلام طلبك بنجاح! يرجى انتظار موافقة الأدمن لتفعيل الحساب والبدء في المذاكرة." },
+          rejected: { badge: "طلب مرفوض", title: "تم رفض تفعيل الحساب", desc: "نعتذر، لم تتم الموافقة على هذا الحساب. يرجى التواصل مع الأستاذ أو الدعم الفني." },
+          suspended: { badge: "حساب موقوف", title: "تم إيقاف الحساب مؤقتاً", desc: "تم إيقاف هذا الحساب من قبل إدارة المنصة. يرجى التواصل مع الدعم الفني لمراجعة الحالة." }
+        };
+        const info = map[currentProfile.status] || map.pending;
+        document.getElementById("statusBadge").textContent = info.badge;
+        document.getElementById("statusTitle").textContent = info.title;
+        document.getElementById("statusDesc").textContent = info.desc;
+        showView("status");
+        return;
+      }
+
+      updateSidebarUserUI();
+      saveFavorites(getFavorites());
+      if (chatHistory.length === 0) {
+        appendChatMessage(
+          "bot",
+          `أهلاً بك يا بطل في **مساعد الخديوي الذكي**! 👑\nأنا هنا لمساعدتك في منهج **الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)** من سلسلة الخديوي للأستاذ علي صابر علي جبر.\nاسألني أي سؤال أو اختر وحدة من الأزرار السريعة بالأعلى.`,
+          "مساعد الخديوي",
+          ""
+        );
+      }
+      showView("app");
+    }
+
+    // Login Handler (Firebase + Demo Admin + Local Fallback)
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      // Built-in demo admin check
+      if (email === "admin@khedawy.com" && password === "Admin@1234") {
+        localStorage.setItem(LS_SESSION, "demo-admin");
+        currentUser = { uid: "demo-admin", email };
+        currentProfile = await loadProfile("demo-admin", email);
+        currentProfile.role = "admin";
+        currentProfile.status = "approved";
+        await saveProfile(currentProfile);
+        evaluateAccess();
+        toast("أهلاً بك يا أدمن الخديوي 👑");
+        return;
+      }
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        localStorage.removeItem(LS_SESSION);
+        currentUser = cred.user;
+        currentProfile = await loadProfile(cred.user.uid, cred.user.email);
+        evaluateAccess();
+      } catch (err) {
+        // Local fallback check
+        const localUsers = Object.values(getLocalUsers());
+        const match = localUsers.find((u) => String(u.email || "").toLowerCase() === email && u.password === password);
+        if (match) {
+          localStorage.setItem(LS_SESSION, match.uid);
+          currentUser = { uid: match.uid, email: match.email };
+          currentProfile = normalizeQuota(match);
+          evaluateAccess();
+          return;
         }
-        ensureLocalAdmin();
+        setAuthAlert(`تعذر تسجيل الدخول: تأكد من البريد الإلكتروني وكلمة المرور (${err.code || err.message})`, true);
+      }
+    });
 
-        // Logo & Contact Info Helpers
-        function getActiveLogoHtml(cls = 'w-full h-full object-cover rounded-full') {
-            if (systemSettings && systemSettings.customLogoBase64) {
-                return `<img src="${systemSettings.customLogoBase64}" alt="شعار الخديوي" class="${cls}">`;
-            }
-            return DEFAULT_KHEDAWY_SVG;
+    // Register Handler (Firebase + Local Fallback)
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const prof = {
+          uid: cred.user.uid,
+          name,
+          phone,
+          email,
+          role: "student",
+          status: "pending",
+          dailyLimit: getSettings().dailyLimit,
+          quotaDate: todayKey(),
+          quotaCount: 0
+        };
+        await saveProfile(prof);
+        currentUser = cred.user;
+        currentProfile = prof;
+        setAuthAlert("تم إرسال طلب التسجيل بنجاح! بانتظار موافقة الأدمن.");
+        evaluateAccess();
+      } catch (err) {
+        // Fallback local registration if Firebase is blocked/offline
+        const uid = "local-" + Date.now();
+        const prof = {
+          uid, name, phone, email, password,
+          role: "student", status: "pending",
+          dailyLimit: getSettings().dailyLimit,
+          quotaDate: todayKey(), quotaCount: 0
+        };
+        await saveProfile(prof);
+        localStorage.setItem(LS_SESSION, uid);
+        currentUser = { uid, email };
+        currentProfile = prof;
+        setAuthAlert("تم تسجيل الطلب محلياً بنجاح (بانتظار موافقة الأدمن).");
+        evaluateAccess();
+      }
+    });
+
+    // Logout
+    const doLogout = async () => {
+      localStorage.removeItem(LS_SESSION);
+      try { await signOut(auth); } catch {}
+      currentUser = null;
+      currentProfile = null;
+      chatHistory = [];
+      document.getElementById("chatMessages").innerHTML = "";
+      showView("auth");
+      toast("تم تسجيل الخروج بنجاح");
+    };
+
+    document.getElementById("logoutBtn").addEventListener("click", doLogout);
+    document.getElementById("statusLogoutBtn").addEventListener("click", doLogout);
+    document.getElementById("refreshStatusBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      currentProfile = await loadProfile(currentUser.uid, currentUser.email);
+      evaluateAccess();
+      toast("تم تحديث حالة الحساب");
+    });
+
+    // AI Answer Engine
+    function getLocalSmartAnswer(question) {
+      const q = question.toLowerCase();
+      let best = null;
+      let maxScore = 0;
+      for (const item of KNOWLEDGE_BASE) {
+        const score = item.keys.reduce((acc, k) => acc + (q.includes(k.toLowerCase()) ? 1 : 0), 0);
+        if (score > maxScore) {
+          maxScore = score;
+          best = item;
         }
-        function applyLogoEverywhere() {
-            const html = getActiveLogoHtml();
-            document.querySelectorAll('.khedawy-logo-slot').forEach(el => el.innerHTML = html);
-        }
-        function applyBrandingEverywhere() {
-            const devName = systemSettings.developerName || 'مستر محمد — أسستنت مستر علي صابر جبر';
-            const devPhone = systemSettings.developerPhone || '01277831441';
-            const teacherPhone = systemSettings.teacherPhone || '01065626600';
-            const lessonLocation = systemSettings.lessonLocation || 'منوف - أرض الشوربجي - أمام سنترال أبو شنب';
+      }
+      if (best) return best.answer;
+      return `### 💡 إرشاد من مساعد الخديوي\nسؤالك رائع في منهج **الدراسات الاجتماعية للصف الثالث الإعدادي (الترم الأول 2026-2027م)**.\nللحصول على إجابة فورية ومفصلة من بنك المعرفة المحلي، جرّب ذكر كلمة مفتاحية مثل:\n- **المايا / الإنكا / الكشوف الجغرافية**\n- **محمد علي / اللائحة السعيدية / صندوق الدين**\n- **الأمازون / السافانا / الصحاري / التندرا**\n- **الثورة العرابية / عابدين / التل الكبير**`;
+    }
 
-            document.querySelectorAll('.dev-name-text').forEach(el => el.textContent = `تطوير: ${devName}`);
-            document.querySelectorAll('.dev-phone-text').forEach(el => el.textContent = devPhone);
-            document.querySelectorAll('.dev-phone-link').forEach(el => el.setAttribute('href', `tel:${devPhone}`));
-            document.querySelectorAll('.teacher-phone-text').forEach(el => el.textContent = teacherPhone);
-            document.querySelectorAll('.teacher-phone-link').forEach(el => el.setAttribute('href', `tel:${teacherPhone}`));
-            document.querySelectorAll('.lesson-location-text').forEach(el => el.textContent = lessonLocation);
-            applyLogoEverywhere();
-        }
+    async function askAI(question) {
+      const apiKey = (getSettings().apiKey || GEMINI_API_KEY || "").trim();
+      if (!apiKey) {
+        return { text: getLocalSmartAnswer(question), source: "بنك المعرفة المحلي" };
+      }
 
-        // Toast Notification
-        window.showToast = function(msg, type = 'info') {
-            const box = document.getElementById('toast-container');
-            const colors = {
-                success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
-                error: 'bg-red-950/95 border-red-500/60 text-red-200',
-                info: 'bg-obsidian-900/95 border-gold-500/60 text-gold-200'
-            };
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold text-center ${colors[type] || colors.info}`;
-            el.textContent = msg;
-            box.appendChild(el);
-            setTimeout(() => { el.remove(); }, 3500);
-        };
-
-        // Confirm Modal
-        function openConfirmModal(title, message, onConfirm) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-            confirmCallback = onConfirm;
-            const m = document.getElementById('confirm-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        document.getElementById('confirm-cancel-btn').onclick = () => {
-            const m = document.getElementById('confirm-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            confirmCallback = null;
-        };
-        document.getElementById('confirm-ok-btn').onclick = () => {
-            const m = document.getElementById('confirm-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            if (confirmCallback) confirmCallback();
-            confirmCallback = null;
-        };
-
-        // Screen Router
-        function showScreen(name) {
-            ['screen-auth', 'screen-status', 'screen-chat', 'screen-admin'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(`screen-${name}`).classList.remove('hidden');
-            lucide.createIcons();
-            applyBrandingEverywhere();
-        }
-
-        // Load Settings
-        async function loadSystemSettings() {
-            const local = getLS(LS_SETTINGS, null);
-            if (local) systemSettings = { ...systemSettings, ...local };
-            if (useFirebase && db) {
-                try {
-                    const snap = await getDoc(doc(db, 'system', 'settings'));
-                    if (snap.exists()) {
-                        systemSettings = { ...systemSettings, ...snap.data() };
-                        setLS(LS_SETTINGS, systemSettings);
-                    }
-                } catch {}
-            }
-            const sub = document.getElementById('chat-welcome-subtitle');
-            if (sub && systemSettings.welcomeMessage) sub.textContent = systemSettings.welcomeMessage;
-            applyBrandingEverywhere();
-        }
-
-        // Route User by Role & Status
-        function routeUser(user) {
-            currentUser = user;
-            if (!user) { showScreen('auth'); return; }
-
-            if (user.lastResetDate !== todayStr()) {
-                user.todayCount = 0;
-                user.lastResetDate = todayStr();
-                persistUserUpdate(user.uid, { todayCount: 0, lastResetDate: todayStr() });
-            }
-
-            if (user.role === 'admin') {
-                document.getElementById('btn-go-admin').classList.remove('hidden');
-                openAdminPanel();
-                return;
-            }
-
-            document.getElementById('btn-go-admin').classList.add('hidden');
-
-            if (systemSettings.maintenanceMode) {
-                showStatusGate('wrench', 'المنصة في وضع الصيانة', 'يجري حالياً تحديث وتطوير مساعد الخديوي الذكي. يرجى المحاولة لاحقاً.');
-                return;
-            }
-            if (user.status === 'pending') {
-                showStatusGate('clock', 'حسابك قيد المراجعة', 'تم تسجيل حسابك بنجاح، وهو الآن بانتظار موافقة إدارة سلسلة الخديوي لتفعيله.');
-                return;
-            }
-            if (user.status === 'rejected') {
-                showStatusGate('x-circle', 'تم رفض الحساب', `نعتذر، لم يتم قبول هذا الحساب. للتواصل مع الإدارة: ${systemSettings.teacherPhone || '01065626600'} أو الدعم الفني: ${systemSettings.developerPhone || '01277831441'}`);
-                return;
-            }
-            if (user.status === 'suspended') {
-                showStatusGate('shield-alert', 'تم إيقاف الحساب مؤقتاً', `تم إيقاف حسابك من قِبل الإدارة. للاستفسار تواصل مع الإدارة: ${systemSettings.teacherPhone || '01065626600'} أو الدعم الفني: ${systemSettings.developerPhone || '01277831441'}`);
-                return;
-            }
-
-            updateChatSidebarInfo();
-            showScreen('chat');
-        }
-
-        function showStatusGate(iconName, title, message) {
-            document.getElementById('status-icon-box').innerHTML = `<i data-lucide="${iconName}" class="w-7 h-7"></i>`;
-            document.getElementById('status-title').textContent = title;
-            document.getElementById('status-message').textContent = message;
-            showScreen('status');
-        }
-
-        function updateChatSidebarInfo() {
-            if (!currentUser) return;
-            const name = currentUser.name || 'طالب الخديوي';
-            document.getElementById('student-name-display').textContent = name;
-            document.getElementById('student-email-display').textContent = currentUser.email || '';
-            document.getElementById('student-avatar-initial').textContent = name.charAt(0);
-            const limit = Number(currentUser.dailyLimit || systemSettings.defaultDailyLimit || 20);
-            const count = Number(currentUser.todayCount || 0);
-            const pct = Math.min(100, Math.round((count / limit) * 100));
-            document.getElementById('quota-text').textContent = `${count} / ${limit}`;
-            document.getElementById('quota-bar').style.width = `${pct}%`;
-            document.getElementById('quota-remaining').textContent = `متبقي ${Math.max(0, limit - count)} سؤالاً اليوم`;
-        }
-
-        // Persist User Helper
-        async function persistUserUpdate(uid, data) {
-            const users = getLS(LS_USERS, {});
-            if (users[uid]) {
-                users[uid] = { ...users[uid], ...data };
-                setLS(LS_USERS, users);
-            }
-            if (useFirebase && db && !uid.startsWith('local-')) {
-                try { await updateDoc(doc(db, 'users', uid), data); } catch {}
-            }
-        }
-
-        // Auth Tabs
-        window.switchAuthTab = function(tab) {
-            const isLogin = tab === 'login';
-            document.getElementById('form-login').classList.toggle('hidden', !isLogin);
-            document.getElementById('form-register').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-tab-login').className = isLogin
-                ? 'py-2 rounded-xl text-sm font-bold gold-gradient-bg text-obsidian-950 transition'
-                : 'py-2 rounded-xl text-sm font-bold text-gray-300 hover:text-gold-300 transition';
-            document.getElementById('auth-tab-register').className = !isLogin
-                ? 'py-2 rounded-xl text-sm font-bold gold-gradient-bg text-obsidian-950 transition'
-                : 'py-2 rounded-xl text-sm font-bold text-gray-300 hover:text-gold-300 transition';
-        };
-
-        // Login Handler
-        window.handleLogin = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-            const btn = document.getElementById('btn-login-submit');
-            btn.disabled = true; btn.textContent = 'جاري التحقق...';
-
-            try {
-                const localUsers = getLS(LS_USERS, {});
-                const localMatch = Object.values(localUsers).find(u => u.email?.toLowerCase() === email && u.password === password);
-                if (localMatch && email === 'admin@khedawy.com') {
-                    localStorage.setItem(LS_SESSION, localMatch.uid);
-                    routeUser(localMatch);
-                    showToast('تم تسجيل الدخول كأدمن بنجاح', 'success');
-                    return;
-                }
-
-                if (useFirebase && auth) {
-                    const cred = await signInWithEmailAndPassword(auth, email, password);
-                    let profile = null;
-                    try {
-                        const snap = await getDoc(doc(db, 'users', cred.user.uid));
-                        if (snap.exists()) profile = { uid: cred.user.uid, ...snap.data() };
-                    } catch {}
-                    if (!profile) {
-                        profile = {
-                            uid: cred.user.uid,
-                            name: email.split('@')[0],
-                            email,
-                            role: 'student',
-                            status: 'pending',
-                            dailyLimit: systemSettings.defaultDailyLimit || 20,
-                            todayCount: 0,
-                            lastResetDate: todayStr(),
-                            createdAt: new Date().toISOString()
-                        };
-                        try { await setDoc(doc(db, 'users', cred.user.uid), profile, { merge: true }); } catch {}
-                    }
-                    localUsers[cred.user.uid] = profile;
-                    setLS(LS_USERS, localUsers);
-                    localStorage.setItem(LS_SESSION, cred.user.uid);
-                    routeUser(profile);
-                    showToast('مرحباً بك في مساعد الخديوي الذكي', 'success');
-                } else if (localMatch) {
-                    localStorage.setItem(LS_SESSION, localMatch.uid);
-                    routeUser(localMatch);
-                } else {
-                    showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
-                }
-            } catch (err) {
-                console.error("Login error:", err);
-                const localUsers = getLS(LS_USERS, {});
-                const localMatch = Object.values(localUsers).find(u => u.email?.toLowerCase() === email && u.password === password);
-                if (localMatch) {
-                    localStorage.setItem(LS_SESSION, localMatch.uid);
-                    routeUser(localMatch);
-                    showToast('تم الدخول عبر الوضع المحلي الاحتياطي', 'info');
-                } else {
-                    showToast('فشل تسجيل الدخول: تأكد من صحة البيانات', 'error');
-                }
-            } finally {
-                btn.disabled = false; btn.textContent = 'دخول إلى المنصة';
-            }
-        };
-
-        // Register Handler
-        window.handleRegister = async function(e) {
-            e.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const password = document.getElementById('reg-password').value;
-            const btn = document.getElementById('btn-reg-submit');
-            btn.disabled = true; btn.textContent = 'جاري إنشاء الحساب...';
-
-            try {
-                let uid = 'local-' + Date.now();
-                if (useFirebase && auth) {
-                    const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    uid = cred.user.uid;
-                }
-                const profile = {
-                    uid, name, email,
-                    role: 'student',
-                    status: 'pending',
-                    dailyLimit: Number(systemSettings.defaultDailyLimit || 20),
-                    todayCount: 0,
-                    lastResetDate: todayStr(),
-                    createdAt: new Date().toISOString()
-                };
-                const users = getLS(LS_USERS, {});
-                users[uid] = { ...profile, password };
-                setLS(LS_USERS, users);
-                if (useFirebase && db && !uid.startsWith('local-')) {
-                    try { await setDoc(doc(db, 'users', uid), profile, { merge: true }); } catch {}
-                }
-                localStorage.setItem(LS_SESSION, uid);
-                routeUser(profile);
-                showToast('تم إنشاء الحساب بنجاح، بانتظار موافقة الإدارة', 'success');
-            } catch (err) {
-                console.error("Register error:", err);
-                showToast('تعذر إنشاء الحساب: ربما البريد مستخدم بالفعل', 'error');
-            } finally {
-                btn.disabled = false; btn.textContent = 'إنشاء حساب جديد';
-            }
-        };
-
-        window.handleLogout = async function() {
-            try { if (auth) await signOut(auth); } catch {}
-            localStorage.removeItem(LS_SESSION);
-            currentUser = null;
-            showScreen('auth');
-            showToast('تم تسجيل الخروج بنجاح', 'info');
-        };
-
-        window.refreshCurrentUserStatus = async function() {
-            if (!currentUser) return;
-            if (useFirebase && db && !currentUser.uid.startsWith('local-')) {
-                try {
-                    const snap = await getDoc(doc(db, 'users', currentUser.uid));
-                    if (snap.exists()) {
-                        routeUser({ uid: currentUser.uid, ...snap.data() });
-                        showToast('تم تحديث الحالة', 'info');
-                        return;
-                    }
-                } catch {}
-            }
-            const users = getLS(LS_USERS, {});
-            if (users[currentUser.uid]) routeUser(users[currentUser.uid]);
-            showToast('تم تحديث الحالة', 'info');
-        };
-
-        // Chat Sidebar Toggle
-        window.toggleSidebar = function() {
-            const sb = document.getElementById('chat-sidebar');
-            const bd = document.getElementById('sidebar-backdrop');
-            sb.classList.toggle('translate-x-full');
-            bd.classList.toggle('hidden');
-        };
-
-        window.handleInputKeydown = function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSendMessage(e);
-            }
-        };
-
-        window.sendQuickPrompt = function(text) {
-            document.getElementById('chat-input').value = text;
-            if (window.innerWidth < 1024) toggleSidebar();
-            handleSendMessage(new Event('submit'));
-        };
-
-        window.clearChatMessages = function() {
-            const box = document.getElementById('chat-messages');
-            box.innerHTML = `
-                <div id="welcome-state" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center py-10 space-y-3">
-                    <div class="khedawy-logo-slot w-20 h-20 rounded-full p-1 gold-gradient-bg shadow-lg shadow-gold-500/20 flex items-center justify-center overflow-hidden">${getActiveLogoHtml()}</div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold gold-gradient-text font-amiri">أهلاً بك يا بطل في مساعد الخديوي الذكي!</h2>
-                    <p class="text-xs sm:text-sm text-gray-300 max-w-lg leading-relaxed">${systemSettings.welcomeMessage}</p>
-                </div>
-            `;
-        };
-
-        // Copy Answer Fallback
-        window.copyText = function(encodedText) {
-            const text = decodeURIComponent(encodedText);
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); showToast('تم نسخ الإجابة بنجاح', 'success'); }
-            catch { showToast('تعذر النسخ', 'error'); }
-            ta.remove();
-        };
-
-        function appendMessage(role, content) {
-            const welcome = document.getElementById('welcome-state');
-            if (welcome) welcome.remove();
-            const container = document.getElementById('chat-messages');
-            const wrapper = document.createElement('div');
-            wrapper.className = role === 'user'
-                ? 'max-w-3xl mx-auto flex justify-end'
-                : 'max-w-3xl mx-auto flex gap-3 items-start';
-
-            if (role === 'user') {
-                const safe = content.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                wrapper.innerHTML = `<div class="bg-burgundy-900 border border-gold-500/35 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-[85%] shadow-md">${safe}</div>`;
-            } else {
-                const parsedHtml = window.marked ? marked.parse(content) : content;
-                const encoded = encodeURIComponent(content);
-                wrapper.innerHTML = `
-                    <div class="khedawy-logo-slot w-8 h-8 rounded-full p-0.5 gold-gradient-bg shrink-0 mt-1 flex items-center justify-center overflow-hidden">${getActiveLogoHtml()}</div>
-                    <div class="bg-obsidian-900 border border-gold-500/25 text-gray-100 rounded-2xl rounded-tl-sm px-4 py-3.5 text-sm max-w-[88%] shadow-md space-y-2">
-                        <div class="markdown-body">${parsedHtml}</div>
-                        <div class="pt-2 border-t border-gold-500/15 flex justify-end">
-                            <button onclick="copyText('${encoded}')" class="text-[11px] text-gold-300 hover:text-gold-200 flex items-center gap-1">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>نسخ الإجابة</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }
-            container.appendChild(wrapper);
-            lucide.createIcons();
-            container.scrollTop = container.scrollHeight;
-        }
-
-        function appendTypingIndicator() {
-            const container = document.getElementById('chat-messages');
-            const div = document.createElement('div');
-            div.id = 'typing-indicator';
-            div.className = 'max-w-3xl mx-auto flex gap-3 items-start';
-            div.innerHTML = `
-                <div class="khedawy-logo-slot w-8 h-8 rounded-full p-0.5 gold-gradient-bg shrink-0 mt-1 flex items-center justify-center overflow-hidden">${getActiveLogoHtml()}</div>
-                <div class="bg-obsidian-900 border border-gold-500/25 rounded-2xl rounded-tl-sm px-5 py-4 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-gold-400 dot-1"></span>
-                    <span class="w-2 h-2 rounded-full bg-gold-400 dot-2"></span>
-                    <span class="w-2 h-2 rounded-full bg-gold-400 dot-3"></span>
-                </div>
-            `;
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-        }
-
-        // Send Message + Gemini API (gemini-2.5-flash) + Smart Offline Fallback
-        window.handleSendMessage = async function(e) {
-            if (e && e.preventDefault) e.preventDefault();
-            if (!currentUser) return;
-            const input = document.getElementById('chat-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const limit = Number(currentUser.dailyLimit || systemSettings.defaultDailyLimit || 20);
-            const count = Number(currentUser.todayCount || 0);
-            if (currentUser.role !== 'admin' && count >= limit) {
-                showToast('لقد استهلكت الحد اليومي المسموح من الأسئلة. عد غداً!', 'error');
-                return;
-            }
-
-            input.value = '';
-            appendMessage('user', text);
-            appendTypingIndicator();
-
-            currentUser.todayCount = count + 1;
-            updateChatSidebarInfo();
-            await persistUserUpdate(currentUser.uid, { todayCount: currentUser.todayCount, lastResetDate: todayStr() });
-
-            // Save Search Log
-            const logEntry = {
-                id: 'log-' + Date.now(),
-                uid: currentUser.uid,
-                userName: currentUser.name || 'طالب',
-                userEmail: currentUser.email || '',
-                question: text,
-                createdAt: new Date().toISOString()
-            };
-            const localLogs = getLS(LS_LOGS, []);
-            localLogs.unshift(logEntry);
-            setLS(LS_LOGS, localLogs.slice(0, 300));
-            if (useFirebase && db && !currentUser.uid.startsWith('local-')) {
-                try { await addDoc(collection(db, 'search_logs'), logEntry); } catch {}
-            }
-
-            // Call Gemini API with safe JSON parsing + Smart Offline Knowledge Base fallback
-            let finalReply = '';
-            try {
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-                const resp = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ role: 'user', parts: [{ text }] }],
-                        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] }
-                    })
-                });
-                const data = await resp.json().catch(() => ({}));
-                if (resp.ok) {
-                    finalReply = (data?.candidates?.[0]?.content?.parts || [])
-                        .map(p => p.text || '')
-                        .join('')
-                        .trim();
-                } else {
-                    console.error('Gemini API HTTP error:', resp.status, data);
-                }
-            } catch (err) {
-                console.error('Gemini API request failed:', err);
-            }
-
-            // Fallback to Offline Smart Knowledge Base if API returned empty or failed
-            if (!finalReply) {
-                finalReply = getSmartOfflineAnswer(text);
-            }
-
-            document.getElementById('typing-indicator')?.remove();
-            appendMessage('ai', finalReply);
-        };
-
-        // ===================== ADMIN PANEL =====================
-        window.openAdminPanel = async function() {
-            showScreen('admin');
-            await refreshAdminData();
-            switchAdminTab('overview');
-        };
-
-        window.openStudentChatFromAdmin = function() {
-            updateChatSidebarInfo();
-            showScreen('chat');
-        };
-
-        window.switchAdminTab = function(tab) {
-            ['overview', 'users', 'logs', 'settings'].forEach(t => {
-                document.getElementById(`admview-${t}`).classList.toggle('hidden', t !== tab);
-                document.getElementById(`admtab-${t}`).className = t === tab
-                    ? 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap gold-gradient-bg text-obsidian-950'
-                    : 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold whitespace-nowrap text-gray-300 hover:text-gold-300 bg-obsidian-900 border border-b-0 border-gold-500/20';
-            });
-            if (tab === 'settings') {
-                document.getElementById('setting-maintenance').checked = !!systemSettings.maintenanceMode;
-                document.getElementById('setting-default-limit').value = systemSettings.defaultDailyLimit || 20;
-                document.getElementById('setting-dev-name').value = systemSettings.developerName || 'مستر محمد — أسستنت مستر علي صابر جبر';
-                document.getElementById('setting-dev-phone').value = systemSettings.developerPhone || '01277831441';
-                document.getElementById('setting-teacher-phone').value = systemSettings.teacherPhone || '01065626600';
-                document.getElementById('setting-lesson-location').value = systemSettings.lessonLocation || 'منوف - أرض الشوربجي - أمام سنترال أبو شنب';
-                document.getElementById('setting-welcome-msg').value = systemSettings.welcomeMessage || '';
-                applyLogoEverywhere();
-            }
-        };
-
-        window.refreshAdminData = async function() {
-            const localUsersMap = getLS(LS_USERS, {});
-            let usersList = Object.values(localUsersMap);
-            let logsList = getLS(LS_LOGS, []);
-            let dbStatusText = 'يعمل عبر التخزين المحلي الاحتياطي (localStorage)';
-
-            if (useFirebase && db) {
-                try {
-                    const uSnap = await getDocs(collection(db, 'users'));
-                    const remoteUsers = [];
-                    uSnap.forEach(d => remoteUsers.push({ uid: d.id, ...d.data() }));
-                    if (remoteUsers.length > 0) {
-                        const merged = { ...localUsersMap };
-                        remoteUsers.forEach(u => merged[u.uid] = u);
-                        usersList = Object.values(merged);
-                    }
-                    const lSnap = await getDocs(collection(db, 'search_logs'));
-                    const remoteLogs = [];
-                    lSnap.forEach(d => remoteLogs.push({ id: d.id, ...d.data() }));
-                    if (remoteLogs.length > 0) logsList = remoteLogs;
-                    dbStatusText = 'متصل بنجاح بقاعدة بيانات Firebase Firestore (مشروع student-5cfd9)';
-                } catch {
-                    dbStatusText = 'تنبيه: تعذر الوصول لـ Firestore (يتم العرض من الذاكرة المحلية الاحتياطية)';
-                }
-            }
-
-            adminUsersCache = usersList;
-            adminLogsCache = logsList.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-
-            document.getElementById('stat-total-users').textContent = adminUsersCache.length;
-            document.getElementById('stat-pending-users').textContent = adminUsersCache.filter(u => u.status === 'pending').length;
-            document.getElementById('stat-approved-users').textContent = adminUsersCache.filter(u => u.status === 'approved').length;
-            document.getElementById('stat-total-logs').textContent = adminLogsCache.length;
-            document.getElementById('admin-db-status').textContent = dbStatusText;
-
-            renderAdminUsers();
-            populateLogUserFilter();
-            renderAdminLogs();
-        };
-
-        window.renderAdminUsers = function() {
-            const q = (document.getElementById('admin-user-search').value || '').trim().toLowerCase();
-            const f = document.getElementById('admin-user-filter').value;
-            const tbody = document.getElementById('admin-users-tbody');
-            const filtered = adminUsersCache.filter(u => {
-                const matchText = !q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q);
-                const matchStatus = f === 'all' || u.status === f;
-                return matchText && matchStatus;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">لا توجد حسابات مطابقة.</td></tr>`;
-                return;
-            }
-
-            const statusBadge = {
-                approved: '<span class="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs">مقبول</span>',
-                pending: '<span class="px-2 py-0.5 rounded-full bg-amber-950 border border-amber-500/40 text-amber-300 text-xs">انتظار</span>',
-                rejected: '<span class="px-2 py-0.5 rounded-full bg-red-950 border border-red-500/40 text-red-300 text-xs">مرفوض</span>',
-                suspended: '<span class="px-2 py-0.5 rounded-full bg-gray-800 border border-gray-500/40 text-gray-300 text-xs">موقوف</span>'
-            };
-
-            tbody.innerHTML = filtered.map(u => `
-                <tr class="hover:bg-obsidian-800/40">
-                    <td class="p-3.5">
-                        <p class="font-bold text-white">${u.name || 'بدون اسم'}</p>
-                        <p class="text-[11px] text-gray-400">${u.email || ''}</p>
-                    </td>
-                    <td class="p-3.5">${u.role === 'admin' ? '<span class="text-gold-300 font-bold">أدمن</span>' : 'طالب'}</td>
-                    <td class="p-3.5">${statusBadge[u.status] || statusBadge.pending}</td>
-                    <td class="p-3.5 font-semibold text-gold-200">${u.todayCount || 0} / ${u.dailyLimit || 20}</td>
-                    <td class="p-3.5">
-                        <div class="flex flex-wrap items-center justify-center gap-1.5">
-                            ${u.status !== 'approved' ? `<button onclick="setUserStatus('${u.uid}','approved')" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[11px] font-bold">قبول</button>` : ''}
-                            ${u.status !== 'rejected' && u.role !== 'admin' ? `<button onclick="setUserStatus('${u.uid}','rejected')" class="px-2.5 py-1 rounded-lg bg-red-800 hover:bg-red-700 text-white text-[11px] font-bold">رفض</button>` : ''}
-                            ${u.status === 'approved' && u.role !== 'admin' ? `<button onclick="setUserStatus('${u.uid}','suspended')" class="px-2.5 py-1 rounded-lg bg-amber-800 hover:bg-amber-700 text-white text-[11px] font-bold">إيقاف</button>` : ''}
-                            <button onclick="openLimitModal('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-obsidian-800 border border-gold-500/30 text-gold-300 text-[11px] font-bold">تعديل الحد</button>
-                            <button onclick="resetUserQuota('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-obsidian-800 border border-gray-600 text-gray-200 text-[11px]">تصفير</button>
-                            ${u.role !== 'admin' ? `<button onclick="deleteUserAccount('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-red-950 border border-red-500/40 text-red-300 text-[11px]">حذف</button>` : ''}
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
-        };
-
-        window.setUserStatus = async function(uid, status) {
-            await persistUserUpdate(uid, { status });
-            await refreshAdminData();
-            showToast('تم تحديث حالة الحساب بنجاح', 'success');
-        };
-
-        window.resetUserQuota = async function(uid) {
-            await persistUserUpdate(uid, { todayCount: 0, lastResetDate: todayStr() });
-            await refreshAdminData();
-            showToast('تم تصفير عداد اليوم للطالب', 'success');
-        };
-
-        window.openLimitModal = function(uid) {
-            const u = adminUsersCache.find(x => x.uid === uid);
-            if (!u) return;
-            editingLimitUid = uid;
-            document.getElementById('limit-modal-user').textContent = `${u.name || ''} (${u.email || ''})`;
-            document.getElementById('limit-modal-input').value = u.dailyLimit || 20;
-            const m = document.getElementById('limit-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        };
-        window.closeLimitModal = function() {
-            const m = document.getElementById('limit-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            editingLimitUid = null;
-        };
-        window.saveLimitModal = async function() {
-            if (!editingLimitUid) return;
-            const val = Math.max(1, Number(document.getElementById('limit-modal-input').value || 20));
-            await persistUserUpdate(editingLimitUid, { dailyLimit: val });
-            closeLimitModal();
-            await refreshAdminData();
-            showToast('تم تحديث الحد اليومي بنجاح', 'success');
-        };
-
-        window.deleteUserAccount = function(uid) {
-            openConfirmModal('حذف الحساب', 'هل أنت متأكد من حذف هذا الحساب نهائياً؟', async () => {
-                const users = getLS(LS_USERS, {});
-                delete users[uid];
-                setLS(LS_USERS, users);
-                if (useFirebase && db && !uid.startsWith('local-')) {
-                    try { await deleteDoc(doc(db, 'users', uid)); } catch {}
-                }
-                await refreshAdminData();
-                showToast('تم حذف الحساب', 'info');
-            });
-        };
-
-        function populateLogUserFilter() {
-            const sel = document.getElementById('admin-log-user-filter');
-            const current = sel.value;
-            const unique = new Map();
-            adminLogsCache.forEach(l => {
-                if (l.userEmail) unique.set(l.userEmail, l.userName || l.userEmail);
-            });
-            sel.innerHTML = `<option value="all">كل الطلاب</option>` +
-                Array.from(unique.entries()).map(([email, name]) => `<option value="${email}">${name} (${email})</option>`).join('');
-            sel.value = current || 'all';
-        }
-
-        window.renderAdminLogs = function() {
-            const q = (document.getElementById('admin-log-search').value || '').trim().toLowerCase();
-            const userF = document.getElementById('admin-log-user-filter').value;
-            const box = document.getElementById('admin-logs-list');
-            const filtered = adminLogsCache.filter(l => {
-                const matchText = !q || (l.question || '').toLowerCase().includes(q) || (l.userName || '').toLowerCase().includes(q);
-                const matchUser = userF === 'all' || l.userEmail === userF;
-                return matchText && matchUser;
-            });
-
-            if (filtered.length === 0) {
-                box.innerHTML = `<div class="p-6 text-center rounded-2xl bg-obsidian-900 border border-gold-500/20 text-gray-400 text-sm">لا توجد سجلات بحث حالياً.</div>`;
-                return;
-            }
-            box.innerHTML = filtered.map(l => `
-                <div class="p-4 rounded-2xl bg-obsidian-900 border border-gold-500/20 space-y-1.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span class="font-bold text-gold-300">${l.userName || 'طالب'} <span class="text-gray-400 font-normal">(${l.userEmail || ''})</span></span>
-                        <span class="text-gray-500">${l.createdAt ? new Date(l.createdAt).toLocaleString('ar-EG') : ''}</span>
-                    </div>
-                    <p class="text-sm text-gray-100 leading-relaxed">${(l.question || '').replace(/</g, '&lt;')}</p>
-                </div>
-            `).join('');
-        };
-
-        // Custom Logo Upload & Reset
-        window.handleAdminLogoUpload = function(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            if (file.size > 1024 * 1024) {
-                showToast('حجم الصورة كبير، يرجى اختيار صورة أصغر من 1 ميجابايت', 'error');
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = async () => {
-                systemSettings.customLogoBase64 = reader.result;
-                setLS(LS_SETTINGS, systemSettings);
-                applyLogoEverywhere();
-                if (useFirebase && db) {
-                    try { await setDoc(doc(db, 'system', 'settings'), { customLogoBase64: reader.result }, { merge: true }); } catch {}
-                }
-                showToast('تم تحديث شعار المنصة بنجاح!', 'success');
-            };
-            reader.readAsDataURL(file);
-        };
-
-        window.resetAdminLogo = async function() {
-            systemSettings.customLogoBase64 = '';
-            setLS(LS_SETTINGS, systemSettings);
-            applyLogoEverywhere();
-            if (useFirebase && db) {
-                try { await setDoc(doc(db, 'system', 'settings'), { customLogoBase64: '' }, { merge: true }); } catch {}
-            }
-            showToast('تمت استعادة لوجو الخديوي المدمج (SVG)', 'info');
-        };
-
-        window.saveAdminSettings = async function() {
-            systemSettings.maintenanceMode = document.getElementById('setting-maintenance').checked;
-            systemSettings.defaultDailyLimit = Math.max(1, Number(document.getElementById('setting-default-limit').value || 20));
-            systemSettings.developerName = document.getElementById('setting-dev-name').value.trim() || 'مستر محمد — أسستنت مستر علي صابر جبر';
-            systemSettings.developerPhone = document.getElementById('setting-dev-phone').value.trim() || '01277831441';
-            systemSettings.teacherPhone = document.getElementById('setting-teacher-phone').value.trim() || '01065626600';
-            systemSettings.lessonLocation = document.getElementById('setting-lesson-location').value.trim() || 'منوف - أرض الشوربجي - أمام سنترال أبو شنب';
-            systemSettings.welcomeMessage = document.getElementById('setting-welcome-msg').value.trim();
-
-            setLS(LS_SETTINGS, systemSettings);
-            if (useFirebase && db) {
-                try { await setDoc(doc(db, 'system', 'settings'), systemSettings, { merge: true }); } catch {}
-            }
-            const sub = document.getElementById('chat-welcome-subtitle');
-            if (sub) sub.textContent = systemSettings.welcomeMessage;
-            applyBrandingEverywhere();
-            showToast('تم حفظ إعدادات النظام بنجاح', 'success');
-        };
-
-        // App Initialization
-        window.addEventListener('load', async () => {
-            await loadSystemSettings();
-            applyBrandingEverywhere();
-            lucide.createIcons();
-
-            const savedUid = localStorage.getItem(LS_SESSION);
-            const localUsers = getLS(LS_USERS, {});
-            if (savedUid && localUsers[savedUid]) {
-                routeUser(localUsers[savedUid]);
-            } else if (useFirebase && auth) {
-                onAuthStateChanged(auth, async (fbUser) => {
-                    if (fbUser) {
-                        let profile = null;
-                        try {
-                            const snap = await getDoc(doc(db, 'users', fbUser.uid));
-                            if (snap.exists()) profile = { uid: fbUser.uid, ...snap.data() };
-                        } catch {}
-                        if (profile) routeUser(profile);
-                    }
-                });
-            }
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents: [{ role: "user", parts: [{ text: question }] }]
+          })
         });
-    </script>
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
+        if (!text) throw new Error("Empty response");
+        return { text, source: "Gemini المباشر" };
+      } catch (err) {
+        console.warn("Gemini fallback to offline KB:", err);
+        return { text: getLocalSmartAnswer(question), source: "بنك المعرفة المحلي (بديل تلقائي)" };
+      }
+    }
+
+    function speakArabic(text) {
+      if (!("speechSynthesis" in window)) {
+        toast("متصفحك لا يدعم القراءة الصوتية");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/[#*`]/g, "");
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "ar-EG";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+      toast("🔊 جاري قراءة الإجابة صوتياً...");
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast("تم نسخ الإجابة بنجاح ✅");
+    }
+
+    function appendChatMessage(role, text, source = "", questionRef = "") {
+      chatHistory.push({ role, text, source, time: new Date().toLocaleTimeString("ar-EG") });
+      const box = document.getElementById("chatMessages");
+      const wrap = document.createElement("div");
+      wrap.className = `flex ${role === "user" ? "justify-start" : "justify-end"}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = role === "user"
+        ? "max-w-[86%] rounded-2xl rounded-tr-sm border border-royal-gold/40 bg-royal-crimson/65 px-4 py-3 text-sm leading-relaxed text-white shadow-md"
+        : "max-w-[92%] rounded-2xl rounded-tl-sm border border-royal-gold/35 bg-black/50 px-4 py-3 text-sm leading-relaxed text-gray-100 shadow-lg";
+
+      const content = document.createElement("div");
+      content.className = "msg-content";
+      content.innerHTML = role === "user" ? escapeHtml(text) : formatMarkdown(text);
+      bubble.appendChild(content);
+
+      if (role === "bot") {
+        const bar = document.createElement("div");
+        bar.className = "mt-3 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]";
+        bar.innerHTML = `<span class="text-royal-gold/90 font-semibold">${escapeHtml(source || "مساعد الخديوي")}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap gap-1.5";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "rounded-lg border border-royal-gold/30 bg-white/5 px-2.5 py-1 text-gray-200 hover:text-royal-goldLight";
+        copyBtn.textContent = "📋 نسخ";
+        copyBtn.onclick = () => copyText(text);
+
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "rounded-lg border border-royal-gold/30 bg-white/5 px-2.5 py-1 text-gray-200 hover:text-royal-goldLight";
+        speakBtn.textContent = "🔊 استماع";
+        speakBtn.onclick = () => speakArabic(text);
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "rounded-lg border border-royal-gold/30 bg-royal-gold/10 px-2.5 py-1 text-royal-goldLight hover:bg-royal-gold/25";
+        favBtn.textContent = "⭐ حفظ";
+        favBtn.onclick = () => {
+          const favs = getFavorites();
+          favs.unshift({
+            id: Date.now(),
+            q: questionRef || "إجابة محفوظة",
+            a: text,
+            date: new Date().toLocaleDateString("ar-EG")
+          });
+          saveFavorites(favs);
+          toast("تم حفظ الإجابة في المفضلة ⭐");
+        };
+
+        actions.append(copyBtn, speakBtn, favBtn);
+        bar.appendChild(actions);
+        bubble.appendChild(bar);
+      }
+
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function recordLog(question, source) {
+      const entry = {
+        uid: currentProfile?.uid || "guest",
+        userName: currentProfile?.name || "طالب",
+        email: currentProfile?.email || "",
+        question,
+        source,
+        createdAt: new Date().toISOString()
+      };
+      const logs = getLocalLogs();
+      logs.unshift(entry);
+      saveLocalLogs(logs);
+      try { await addDoc(collection(db, "search_logs"), entry); } catch {}
+    }
+
+    async function submitQuestion(question) {
+      if (!currentProfile) return;
+      currentProfile = normalizeQuota(currentProfile);
+      const limit = Number(currentProfile.dailyLimit || getSettings().dailyLimit || 20);
+      if (currentProfile.role !== "admin" && currentProfile.quotaCount >= limit) {
+        toast(`وصلت للحد اليومي (${limit} سؤال). يُعاد ضبط العداد غداً.`);
+        return;
+      }
+
+      switchWorkspaceTab("chat");
+      appendChatMessage("user", question);
+      const sendBtn = document.getElementById("sendChatBtn");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "جاري الإجابة...";
+
+      const { text, source } = await askAI(question);
+      appendChatMessage("bot", text, source, question);
+
+      currentProfile.quotaCount = Number(currentProfile.quotaCount || 0) + 1;
+      await saveProfile(currentProfile);
+      await recordLog(question, source);
+      updateSidebarUserUI();
+
+      sendBtn.disabled = false;
+      sendBtn.textContent = "إرسال السؤال";
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      submitQuestion(q);
+    });
+
+    document.querySelectorAll(".quick-q").forEach((btn) => {
+      btn.addEventListener("click", () => submitQuestion(btn.dataset.q));
+    });
+
+    // Export Chat to .txt
+    document.getElementById("exportChatBtn").addEventListener("click", () => {
+      if (chatHistory.length === 0) {
+        toast("لا توجد محادثة لتصديرها بعد");
+        return;
+      }
+      const lines = [
+        "=== مساعد الخديوي الذكي — سلسلة الخديوي (أ/ علي صابر علي جبر) ===",
+        "الصف الثالث الإعدادي — الدراسات الاجتماعية — الترم الأول 2026-2027م",
+        "---------------------------------------------------------------",
+        ""
+      ];
+      chatHistory.forEach((m) => {
+        lines.push(`[${m.role === "user" ? "الطالب" : "مساعد الخديوي"} - ${m.time}]`);
+        lines.push(m.text.replace(/[#*]/g, ""));
+        lines.push("");
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `محادثة-الخديوي-${todayKey()}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("تم تصدير المحادثة كملف نصي ✅");
+    });
+
+    // Render Interactive Quiz
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      document.getElementById("quizTotal").textContent = QUIZ_BANK.length;
+      const score = QUIZ_BANK.reduce((acc, item, i) => acc + (quizAnswers[i] === item.ans ? 1 : 0), 0);
+      document.getElementById("quizScore").textContent = score;
+
+      container.innerHTML = QUIZ_BANK.map((item, idx) => {
+        const picked = quizAnswers[idx];
+        const answered = picked !== undefined;
+        return `
+          <div class="rounded-2xl gold-border panel-gradient p-4 space-y-3">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="rounded-full bg-royal-crimson/50 border border-royal-gold/30 px-2.5 py-0.5 text-royal-goldLight font-bold">${item.unit}</span>
+              <span class="text-gray-400">سؤال ${idx + 1}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-white leading-relaxed">${item.q}</h3>
+            <div class="space-y-2">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = "border-royal-gold/25 bg-black/35 text-gray-200 hover:border-royal-gold";
+                if (answered) {
+                  if (oIdx === item.ans) cls = "border-emerald-400 bg-emerald-500/20 text-emerald-200";
+                  else if (oIdx === picked) cls = "border-red-400 bg-red-500/20 text-red-200";
+                }
+                return `<button type="button" ${answered ? "disabled" : ""} data-qidx="${idx}" data-oidx="${oIdx}"
+                  class="quiz-opt w-full text-right rounded-xl border px-3 py-2 text-xs font-semibold transition ${cls}">${opt}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `<div class="rounded-xl bg-black/45 border border-royal-gold/25 p-2.5 text-xs text-royal-goldLight leading-relaxed">💡 <strong>التوضيح:</strong> ${item.exp}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          quizAnswers[Number(btn.dataset.qidx)] = Number(btn.dataset.oidx);
+          renderQuiz();
+        });
+      });
+    }
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizAnswers = {};
+      renderQuiz();
+      toast("تم إعادة ضبط الاختبار 🔄");
+    });
+
+    // Render Summaries
+    function renderSummaries() {
+      const container = document.getElementById("summariesContainer");
+      container.innerHTML = SUMMARIES_DATA.map((s) => `
+        <div class="rounded-2xl gold-border panel-gradient p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <span class="inline-block rounded-full bg-royal-gold/15 border border-royal-gold/40 px-3 py-0.5 text-[11px] font-bold text-royal-goldLight">${s.unit}</span>
+            <h3 class="text-lg font-black text-white">${s.title}</h3>
+            <ul class="space-y-2 text-xs text-gray-200 leading-relaxed list-disc pr-5">
+              ${s.points.map((p) => `<li>${formatMarkdown(p)}</li>`).join("")}
+            </ul>
+          </div>
+          <button type="button" data-ask="${escapeHtml(s.ask)}" class="summary-ask-btn w-full rounded-xl royal-gradient py-2.5 text-xs font-black text-black hover:brightness-110">
+            🤖 اسأل الذكاء الاصطناعي عنها
+          </button>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".summary-ask-btn").forEach((btn) => {
+        btn.addEventListener("click", () => submitQuestion(btn.dataset.ask));
+      });
+    }
+
+    // Render Favorites
+    function renderFavorites() {
+      const favs = getFavorites();
+      document.getElementById("favCountBadge").textContent = favs.length;
+      const box = document.getElementById("favoritesContainer");
+      if (favs.length === 0) {
+        box.innerHTML = `<div class="rounded-2xl gold-border panel-gradient p-8 text-center text-sm text-gray-400">لا توجد إجابات محفوظة بعد. اضغط على زر <strong>⭐ حفظ</strong> أسفل أي إجابة في المحادثة الذكية.</div>`;
+        return;
+      }
+      box.innerHTML = favs.map((f) => `
+        <div class="rounded-2xl gold-border panel-gradient p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="text-sm font-black text-royal-goldLight">س: ${escapeHtml(f.q)}</h4>
+            <button type="button" data-fid="${f.id}" class="del-fav-btn rounded-lg border border-red-500/40 bg-red-500/15 px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-500/25">حذف</button>
+          </div>
+          <div class="msg-content text-xs text-gray-200 leading-relaxed border-t border-white/10 pt-2">${formatMarkdown(f.a)}</div>
+          <div class="text-[10px] text-gray-500">تاريخ الحفظ: ${escapeHtml(f.date || "")}</div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".del-fav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = getFavorites().filter((x) => String(x.id) !== btn.dataset.fid);
+          saveFavorites(next);
+          renderFavorites();
+          toast("تم حذف العنصر من المفضلة");
+        });
+      });
+    }
+
+    document.getElementById("clearFavsBtn").addEventListener("click", () => {
+      if (getFavorites().length === 0) return;
+      askConfirm("مسح المفضلة", "هل أنت متأكد من حذف جميع الإجابات المفضلة؟", () => {
+        saveFavorites([]);
+        renderFavorites();
+        toast("تم مسح المفضلة");
+      });
+    });
+
+    // Admin Dashboard
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-panel").forEach((p) => p.classList.add("hidden-view"));
+        document.getElementById(`admin-${target}`).classList.remove("hidden-view");
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          b.className = "admin-tab-btn rounded-xl border border-royal-gold/35 bg-royal-panel px-4 py-2 text-xs font-bold text-gray-200 hover:text-royal-goldLight";
+        });
+        btn.className = "admin-tab-btn rounded-xl royal-gradient px-4 py-2 text-xs font-black text-black";
+      });
+    });
+
+    async function loadAdminData() {
+      const localMap = getLocalUsers();
+      let usersList = Object.values(localMap);
+      let logsList = getLocalLogs();
+
+      try {
+        const snap = await getDocs(collection(db, "users"));
+        const remote = {};
+        snap.forEach((d) => { remote[d.id] = { uid: d.id, ...d.data() }; });
+        if (Object.keys(remote).length > 0) {
+          const merged = { ...localMap, ...remote };
+          saveLocalUsers(merged);
+          usersList = Object.values(merged);
+        }
+      } catch {}
+
+      try {
+        const lSnap = await getDocs(collection(db, "search_logs"));
+        const rLogs = [];
+        lSnap.forEach((d) => rLogs.push({ id: d.id, ...d.data() }));
+        if (rLogs.length > 0) {
+          logsList = [...rLogs, ...logsList]
+            .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+            .slice(0, 400);
+        }
+      } catch {}
+
+      adminUsersCache = usersList;
+      adminLogsCache = logsList;
+
+      const t = todayKey();
+      document.getElementById("statTotal").textContent = usersList.length;
+      document.getElementById("statPending").textContent = usersList.filter((u) => u.status === "pending").length;
+      document.getElementById("statApproved").textContent = usersList.filter((u) => u.status === "approved").length;
+      document.getElementById("statTodayQuestions").textContent = logsList.filter((l) => String(l.createdAt || "").startsWith(t)).length;
+
+      renderAdminUsers();
+      renderAdminLogs();
+    }
+
+    function renderAdminUsers() {
+      const q = (document.getElementById("adminUserSearch").value || "").trim().toLowerCase();
+      const flt = document.getElementById("adminUserFilter").value;
+      const body = document.getElementById("adminUsersBody");
+
+      const list = adminUsersCache.filter((u) => {
+        const okStatus = flt === "all" || u.status === flt;
+        const okSearch = [u.name, u.email, u.phone].some((v) => String(v || "").toLowerCase().includes(q));
+        return okStatus && okSearch;
+      });
+
+      const badgeMap = {
+        approved: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        pending: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        rejected: "bg-red-500/20 text-red-300 border-red-500/40",
+        suspended: "bg-gray-500/20 text-gray-300 border-gray-500/40"
+      };
+
+      body.innerHTML = list.map((u) => `
+        <tr class="hover:bg-white/5">
+          <td class="p-3"><div class="font-bold text-white">${escapeHtml(u.name || "طالب")}</div><div class="text-[11px] text-gray-400">${escapeHtml(u.phone || "-")}</div></td>
+          <td class="p-3 text-gray-300">${escapeHtml(u.email || "-")}</td>
+          <td class="p-3">
+            <select data-uid="${escapeHtml(u.uid)}" class="admin-role-sel rounded-lg border border-royal-gold/30 bg-black/50 px-2 py-1 text-[11px] text-white">
+              <option value="student" ${u.role === "student" ? "selected" : ""}>student</option>
+              <option value="admin" ${u.role === "admin" ? "selected" : ""}>admin</option>
+            </select>
+          </td>
+          <td class="p-3"><span class="inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeMap[u.status] || badgeMap.pending}">${escapeHtml(u.status || "pending")}</span></td>
+          <td class="p-3">
+            <div class="flex items-center gap-1.5">
+              <span>${Number(u.quotaCount || 0)} /</span>
+              <input data-uid="${escapeHtml(u.uid)}" type="number" min="1" max="999" value="${Number(u.dailyLimit || getSettings().dailyLimit || 20)}"
+                class="admin-limit-inp w-16 rounded-lg border border-royal-gold/30 bg-black/50 px-2 py-1 text-[11px] text-white text-center" />
+            </div>
+          </td>
+          <td class="p-3">
+            <div class="flex flex-wrap gap-1">
+              <button data-uid="${escapeHtml(u.uid)}" data-act="approve" class="admin-u-btn rounded-lg bg-emerald-600/30 border border-emerald-500/40 px-2 py-1 text-[10px] font-bold text-emerald-200">قبول</button>
+              <button data-uid="${escapeHtml(u.uid)}" data-act="reject" class="admin-u-btn rounded-lg bg-red-600/30 border border-red-500/40 px-2 py-1 text-[10px] font-bold text-red-200">رفض</button>
+              <button data-uid="${escapeHtml(u.uid)}" data-act="suspend" class="admin-u-btn rounded-lg bg-amber-600/30 border border-amber-500/40 px-2 py-1 text-[10px] font-bold text-amber-200">إيقاف</button>
+              <button data-uid="${escapeHtml(u.uid)}" data-act="reset" class="admin-u-btn rounded-lg bg-sky-600/30 border border-sky-500/40 px-2 py-1 text-[10px] font-bold text-sky-200">تصفير</button>
+              <button data-uid="${escapeHtml(u.uid)}" data-act="delete" class="admin-u-btn rounded-lg bg-red-900/50 border border-red-500/50 px-2 py-1 text-[10px] font-bold text-red-100">حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="p-6 text-center text-gray-400">لا توجد حسابات مطابقة</td></tr>`;
+    }
+
+    function renderAdminLogs() {
+      const q = (document.getElementById("adminLogSearch").value || "").trim().toLowerCase();
+      const body = document.getElementById("adminLogsBody");
+      const list = adminLogsCache.filter((l) => [l.userName, l.email, l.question, l.source].some((v) => String(v || "").toLowerCase().includes(q)));
+
+      body.innerHTML = list.slice(0, 150).map((l) => `
+        <tr class="hover:bg-white/5">
+          <td class="p-3 whitespace-nowrap text-gray-400">${escapeHtml((l.createdAt || "").replace("T", " ").slice(0, 16))}</td>
+          <td class="p-3 font-bold text-royal-goldLight">${escapeHtml(l.userName || l.email || "طالب")}</td>
+          <td class="p-3 text-gray-200">${escapeHtml(l.question || "")}</td>
+          <td class="p-3 text-[11px] text-gray-400">${escapeHtml(l.source || "-")}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="p-6 text-center text-gray-400">لا توجد أسئلة مسجلة حتى الآن</td></tr>`;
+    }
+
+    document.getElementById("refreshAdminBtn").addEventListener("click", () => { loadAdminData(); toast("تم تحديث البيانات"); });
+    document.getElementById("adminUserSearch").addEventListener("input", renderAdminUsers);
+    document.getElementById("adminUserFilter").addEventListener("change", renderAdminUsers);
+    document.getElementById("adminLogSearch").addEventListener("input", renderAdminLogs);
+
+    document.getElementById("adminUsersBody").addEventListener("change", async (e) => {
+      const roleSel = e.target.closest(".admin-role-sel");
+      if (roleSel) {
+        const u = adminUsersCache.find((x) => x.uid === roleSel.dataset.uid);
+        if (u) { u.role = roleSel.value; await saveProfile(u); toast("تم تحديث الصلاحية"); }
+      }
+      const limInp = e.target.closest(".admin-limit-inp");
+      if (limInp) {
+        const u = adminUsersCache.find((x) => x.uid === limInp.dataset.uid);
+        if (u) { u.dailyLimit = Math.max(1, Number(limInp.value || 20)); await saveProfile(u); toast("تم تحديث الحد اليومي للطالب"); }
+      }
+    });
+
+    document.getElementById("adminUsersBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".admin-u-btn");
+      if (!btn) return;
+      const uid = btn.dataset.uid;
+      const act = btn.dataset.act;
+      const u = adminUsersCache.find((x) => x.uid === uid);
+      if (!u) return;
+
+      if (act === "approve") { u.status = "approved"; await saveProfile(u); toast("تم قبول الحساب ✅"); loadAdminData(); }
+      else if (act === "reject") { u.status = "rejected"; await saveProfile(u); toast("تم رفض الحساب"); loadAdminData(); }
+      else if (act === "suspend") { u.status = "suspended"; await saveProfile(u); toast("تم إيقاف الحساب"); loadAdminData(); }
+      else if (act === "reset") { u.quotaCount = 0; u.quotaDate = todayKey(); await saveProfile(u); toast("تم تصفير العداد اليومي"); loadAdminData(); }
+      else if (act === "delete") {
+        askConfirm("حذف الحساب", `هل تريد حذف حساب (${u.name || u.email}) نهائياً؟`, async () => {
+          const users = getLocalUsers();
+          delete users[uid];
+          saveLocalUsers(users);
+          try { await deleteDoc(doc(db, "users", uid)); } catch {}
+          toast("تم حذف الحساب");
+          loadAdminData();
+        });
+      }
+    });
+
+    // Settings Handlers
+    document.getElementById("toggleApiKeyVisBtn").addEventListener("click", () => {
+      const inp = document.getElementById("setApiKey");
+      const btn = document.getElementById("toggleApiKeyVisBtn");
+      if (inp.type === "text") { inp.type = "password"; btn.textContent = "إظهار"; }
+      else { inp.type = "text"; btn.textContent = "إخفاء"; }
+    });
+
+    document.getElementById("testApiBtn").addEventListener("click", async () => {
+      const key = document.getElementById("setApiKey").value.trim();
+      const resEl = document.getElementById("apiTestResult");
+      if (!key) {
+        resEl.textContent = "أدخل مفتاح Gemini API أولاً لاختبار الاتصال.";
+        resEl.className = "text-xs font-semibold text-amber-300";
+        return;
+      }
+      resEl.textContent = "جاري اختبار الاتصال بـ Gemini...";
+      resEl.className = "text-xs font-semibold text-royal-goldLight";
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "اكتب: متصل بنجاح" }] }] })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data?.error?.message || `HTTP ${r.status}`);
+        resEl.textContent = "✅ الاتصال ناجح! مفتاح Gemini يعمل بكفاءة.";
+        resEl.className = "text-xs font-semibold text-emerald-300";
+      } catch (err) {
+        resEl.textContent = `❌ فشل الاتصال: ${err.message}`;
+        resEl.className = "text-xs font-semibold text-red-300";
+      }
+    });
+
+    document.getElementById("setLogoFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        saveLocalSettings({ ...getSettings(), customLogo: String(reader.result || "") });
+        renderBranding();
+        toast("تم رفع اللوجو المخصص بنجاح ✅");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("restoreSvgLogoBtn").addEventListener("click", () => {
+      saveLocalSettings({ ...getSettings(), customLogo: "" });
+      renderBranding();
+      toast("تمت استعادة اللوجو الملكي SVG");
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const next = saveLocalSettings({
+        ...getSettings(),
+        apiKey: document.getElementById("setApiKey").value.trim(),
+        dailyLimit: Math.max(1, Number(document.getElementById("setDailyLimit").value || 20)),
+        maintenanceMode: document.getElementById("setMaintenance").value === "true",
+        teacherPhone: document.getElementById("setTeacherPhone").value.trim() || "01065626600",
+        devPhone: document.getElementById("setDevPhone").value.trim() || "01277831441",
+        location: document.getElementById("setLocation").value.trim() || DEFAULT_SETTINGS.location
+      });
+      try {
+        await setDoc(doc(db, "settings", "global"), {
+          dailyLimit: next.dailyLimit,
+          maintenanceMode: next.maintenanceMode,
+          teacherPhone: next.teacherPhone,
+          devPhone: next.devPhone,
+          location: next.location
+        }, { merge: true });
+      } catch {}
+      renderBranding();
+      updateSidebarUserUI();
+      toast("تم حفظ إعدادات النظام بنجاح ✅");
+    });
+
+    // Boot
+    renderBranding();
+    renderQuiz();
+    renderSummaries();
+    saveFavorites(getFavorites());
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        localStorage.removeItem(LS_SESSION);
+        currentUser = user;
+        currentProfile = await loadProfile(user.uid, user.email || "");
+        evaluateAccess();
+        return;
+      }
+      const savedLocalUid = localStorage.getItem(LS_SESSION);
+      if (savedLocalUid) {
+        const u = getLocalUsers()[savedLocalUid];
+        if (u) {
+          currentUser = { uid: u.uid, email: u.email };
+          currentProfile = normalizeQuota(u);
+          evaluateAccess();
+          return;
+        }
+      }
+      currentUser = null;
+      currentProfile = null;
+      showView("auth");
+    });
+  </script>
 </body>
 </html>
