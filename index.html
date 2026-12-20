@@ -50,7 +50,7 @@
             --kh-line: #e9e1cf;
             --kh-card: #ffffff;
             --kh-ink: #2b1a1d;
-            --kh-shadow: 0 1px 2px rgba(42,6,12,.06), 0 10px 28px -14px rgba(42,6,12,.25);
+            --kh-shadow: 0 1px 2px rgba(42,6,12,.06), 0 12px 30px -14px rgba(42,6,12,.22);
         }
 
         * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
@@ -107,12 +107,11 @@
         html:not(.is-admin) #nav-admin-btn,
         html:not(.is-admin) #admin-quick-stats,
         html:not(.is-admin) #admin-homework-creator,
-        html:not(.is-admin) #admin-chat-clear-btn,
-        html:not(.is-admin) #admin-edit-schedule-btn {
+        html:not(.is-admin) #admin-edit-schedule-btn,
+        html:not(.is-admin) #posts-review-filter-bar {
             display: none !important;
         }
 
-        /* شريط التبويبات */
         .tabs-bar {
             position: sticky;
             top: var(--hdr-h, 66px);
@@ -122,17 +121,20 @@
             box-shadow: var(--kh-shadow);
         }
 
-        /* الكروت والعناصر */
         .card-surface {
             background: var(--kh-card);
             border: 1px solid var(--kh-line);
-            border-radius: 1.15rem;
+            border-radius: 1.2rem;
             box-shadow: var(--kh-shadow);
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .card-surface:hover {
+            border-color: rgba(212,175,55,.45);
         }
 
         .kpi {
             position: relative; overflow: hidden; border-radius: 1.1rem;
-            padding: .85rem .9rem; background: var(--kh-card);
+            padding: .85rem .95rem; background: var(--kh-card);
             border: 1px solid var(--kh-line); box-shadow: var(--kh-shadow);
             display: flex; align-items: center; gap: .7rem;
         }
@@ -146,14 +148,14 @@
             font-size: .95rem; color: #fff; background: var(--kpi, #d4af37); flex-shrink: 0;
         }
         .kpi-num { font-size: 1.3rem; font-weight: 900; line-height: 1; color: var(--kh-ink); }
-        .kpi-lbl { font-size: .68rem; font-weight: 800; color: #7a6a63; margin-top: .2rem; }
+        .kpi-lbl { font-size: .68rem; font-weight: 800; color: #7a6a63; margin-top: .22rem; }
 
         .door-card {
             border: 1px solid var(--kh-line);
             background: var(--kh-card);
-            border-radius: 1.05rem;
-            padding: .85rem;
-            display: flex; flex-direction: column; gap: .6rem;
+            border-radius: 1.1rem;
+            padding: .9rem;
+            display: flex; flex-direction: column; gap: .65rem;
         }
         .door-card.is-present { border-right: 4px solid #059669; }
         .door-card.is-absent { border-right: 4px solid #e11d48; }
@@ -170,7 +172,7 @@
             background: #10b981; border: 2px solid #fff;
         }
 
-        .chip { display: inline-flex; align-items: center; gap: .25rem; padding: .12rem .55rem; border-radius: 999px; font-size: .64rem; font-weight: 800; }
+        .chip { display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .6rem; border-radius: 999px; font-size: .65rem; font-weight: 800; letter-spacing: .01em; }
         .chip.ok { background: #d1fae5; color: #065f46; }
         .chip.bad { background: #ffe4e6; color: #9f1239; }
         .chip.warn { background: #fef3c7; color: #92400e; }
@@ -179,7 +181,7 @@
 
         .dbtn {
             display: inline-flex; align-items: center; gap: .3rem;
-            padding: .34rem .68rem; border-radius: .7rem;
+            padding: .36rem .7rem; border-radius: .72rem;
             font-weight: 800; font-size: .7rem; color: #fff;
             cursor: pointer; white-space: nowrap; border: 0;
         }
@@ -194,7 +196,7 @@
         .dbtn.sky { background: #0369a1; }
 
         .dchip {
-            white-space: nowrap; padding: .35rem .8rem; border-radius: 999px;
+            white-space: nowrap; padding: .36rem .82rem; border-radius: 999px;
             font-size: .7rem; font-weight: 800; background: #f3ecd6;
             border: 1px solid #e0d3a6; color: #4a0e17; cursor: pointer;
         }
@@ -217,15 +219,28 @@
         }
 
         #announcement-banner {
-            border-radius: 1.1rem; border: 1px solid rgba(212,175,55,.55);
+            border-radius: 1.15rem; border: 1px solid rgba(212,175,55,.55);
             background: linear-gradient(135deg,#fff8e1,#fdf0c4); color: #4a0e17;
-            padding: .8rem 1rem; display: flex; gap: .7rem; align-items: flex-start;
+            padding: .85rem 1.05rem; display: flex; gap: .75rem; align-items: flex-start;
         }
 
-        #posts-feed-container article { border-right: 4px solid var(--kh-gold); }
-        #posts-feed-container article.is-pinned { background: #fffaf0; border-color: rgba(212,175,55,.6); }
+        #posts-feed-container article {
+            border-right: 4px solid var(--kh-gold);
+            padding: 1.05rem 1.15rem;
+        }
+        #posts-feed-container article.is-pinned { background: #fffaf0; border-color: rgba(212,175,55,.65); }
+        #posts-feed-container article.is-pending { border-right-color: #d97706; }
+        #posts-feed-container article.is-rejected { border-right-color: #e11d48; opacity: .92; }
 
-        .mnav-btn { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .3rem .5rem; border-radius: .75rem; color: #e8d9c8; min-width: 3.4rem; }
+        .admin-reply-box {
+            background: #fbf6e6;
+            border: 1px solid rgba(212,175,55,.45);
+            border-right: 3px solid var(--kh-burgundy);
+            border-radius: .9rem;
+            padding: .7rem .85rem;
+        }
+
+        .mnav-btn { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .32rem .55rem; border-radius: .75rem; color: #e8d9c8; min-width: 3.4rem; }
         .mnav-btn.active { color: #f4dc87; background: rgba(212,175,55,.16); box-shadow: inset 0 0 0 1px rgba(212,175,55,.4); }
 
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -237,12 +252,12 @@
             --kh-line: #3a2329;
             --kh-card: #1d0f13;
             --kh-ink: #f3e9df;
-            --kh-shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.65);
+            --kh-shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.65);
         }
         html.dark body { background-color: #12070a; background-image: none; color: #eadfd6; }
         html.dark .bg-white, html.dark .card-surface, html.dark .kpi, html.dark .door-card, html.dark .tabs-bar { background: #1d0f13 !important; border-color: #3a2329 !important; }
         html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-khedive-surface { background: #27141a !important; }
-        html.dark .bg-amber-50, html.dark .bg-amber-50\/70, html.dark .bg-amber-50\/80 { background: #2c1b12 !important; }
+        html.dark .bg-amber-50, html.dark .bg-amber-50\/70, html.dark .bg-amber-50\/80, html.dark .admin-reply-box { background: #2c1b12 !important; }
         html.dark .bg-emerald-50 { background: #0f2a22 !important; }
         html.dark .bg-rose-50 { background: #2d1218 !important; }
         html.dark .bg-orange-50 { background: #2e1c0e !important; }
@@ -517,30 +532,37 @@
                     <button type="button" id="day10-view-btn" class="px-3.5 py-2 rounded-xl gold-gradient text-khedive-burgundyDark font-black text-xs cursor-pointer">عرض القائمة</button>
                 </div>
 
-                <div class="tabs-bar rounded-2xl p-1.5 grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <div class="tabs-bar rounded-2xl p-1.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                     <button type="button" id="tab-feed-btn" data-tab="feed" class="py-2.5 px-2 rounded-xl text-xs font-black royal-gradient text-khedive-gold cursor-pointer"><i class="fa-regular fa-newspaper ml-1"></i>المنشورات</button>
                     <button type="button" id="tab-schedules-btn" data-tab="schedules" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-regular fa-calendar-days ml-1"></i>المواعيد</button>
                     <button type="button" id="tab-door-btn" data-tab="door" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-solid fa-door-open ml-1"></i>الباب والتقارير</button>
                     <button type="button" id="tab-homework-btn" data-tab="homework" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-solid fa-book-open ml-1"></i>الواجبات</button>
-                    <button type="button" id="tab-chat-btn" data-tab="chat" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-regular fa-comments ml-1"></i>الشات <span id="tab-chat-count" class="px-1.5 rounded-full bg-amber-100 text-khedive-burgundy text-[10px]">0</span></button>
                 </div>
 
                 <!-- 1. المنشورات -->
                 <div id="feed-section" class="space-y-4">
                     <div class="card-surface p-4">
                         <form id="create-post-form" class="space-y-3">
-                            <textarea id="post-content-input" rows="3" maxlength="2000" required placeholder="اكتب منشوراً أو سؤالاً... (يُحفظ حتى لو مفيش نت)" class="w-full bg-khedive-surface rounded-2xl p-3 text-sm border border-transparent focus:border-khedive-gold outline-none resize-none"></textarea>
+                            <textarea id="post-content-input" rows="3" maxlength="2000" required placeholder="اكتب منشوراً أو سؤالاً... (يُحفظ حتى لو مفيش نت، ومنشور الطالب يُعرض بعد موافقة الأدمن)" class="w-full bg-khedive-surface rounded-2xl p-3.5 text-sm border border-transparent focus:border-khedive-gold outline-none resize-none"></textarea>
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <select id="post-grade-select" class="bg-gray-100 text-xs font-bold px-3 py-2 rounded-xl border outline-none">
                                     <option value="عام للجميع">عام للجميع</option>
                                 </select>
-                                <button type="submit" class="px-5 py-2 rounded-xl royal-gradient text-khedive-gold font-black text-xs cursor-pointer"><i class="fa-regular fa-paper-plane ml-1"></i>نشر البوست</button>
+                                <button type="submit" class="px-5 py-2.5 rounded-xl royal-gradient text-khedive-gold font-black text-xs cursor-pointer"><i class="fa-regular fa-paper-plane ml-1"></i>نشر البوست</button>
                             </div>
                         </form>
                     </div>
+
+                    <div id="posts-review-filter-bar" class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" class="dchip on" data-post-filter="all">الكل</button>
+                        <button type="button" class="dchip" data-post-filter="pending">بانتظار الموافقة</button>
+                        <button type="button" class="dchip" data-post-filter="approved">معتمد</button>
+                        <button type="button" class="dchip" data-post-filter="rejected">مرفوض</button>
+                    </div>
+
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-khedive-goldDark text-xs"></i>
-                        <input id="posts-search" type="search" placeholder="ابحث في المنشورات..." class="w-full pr-9 pl-4 py-2 rounded-full border border-khedive-gold/45 bg-white text-xs font-bold outline-none">
+                        <input id="posts-search" type="search" placeholder="ابحث في المنشورات..." class="w-full pr-9 pl-4 py-2.5 rounded-full border border-khedive-gold/45 bg-white text-xs font-bold outline-none">
                     </div>
                     <div id="posts-feed-container" class="space-y-3"></div>
                 </div>
@@ -569,7 +591,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <h3 class="text-sm font-black text-khedive-burgundy">متابعة الباب والحضور والمصاريف والمتصلين</h3>
-                                <p class="text-[11px] text-gray-500">يظهر هنا الطلاب المعتمدون فقط.</p>
+                                <p class="text-[11px] text-gray-500">يظهر هنا الطلاب المعتمدون فقط. <span id="door-last-updated" class="font-bold text-khedive-burgundy"></span></p>
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" id="open-add-student-btn" class="px-3 py-1.5 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer"><i class="fa-solid fa-user-plus ml-1"></i>إضافة طالب</button>
@@ -660,19 +682,6 @@
                     </div>
                     <div id="homework-list-container" class="space-y-3"></div>
                 </div>
-
-                <!-- 5. الشات -->
-                <div id="chat-section" class="hidden card-surface overflow-hidden flex flex-col min-h-[480px] max-h-[72vh]">
-                    <div class="royal-gradient text-white px-4 py-3 flex justify-between items-center">
-                        <h3 class="text-sm font-black text-khedive-gold">شات الخديوي اليومي (24 ساعة)</h3>
-                        <button type="button" id="admin-chat-clear-btn" class="px-2.5 py-1 rounded-xl bg-red-600 text-white text-xs font-bold cursor-pointer">مسح الكل</button>
-                    </div>
-                    <div id="chat-messages-list" class="flex-1 p-4 overflow-y-auto space-y-2.5 bg-gray-50 custom-scrollbar"></div>
-                    <form id="chat-form" class="p-3 bg-white border-t flex gap-2">
-                        <input type="text" id="chat-input" required placeholder="اكتب رسالتك..." class="flex-1 bg-khedive-surface rounded-full px-4 py-2 text-xs outline-none">
-                        <button type="submit" class="px-4 py-2 rounded-full royal-gradient text-khedive-gold text-xs font-black cursor-pointer">إرسال</button>
-                    </form>
-                </div>
             </section>
 
             <!-- العمود الأيسر -->
@@ -694,7 +703,6 @@
             <button type="button" data-tab="schedules" class="mnav-btn cursor-pointer"><i class="fa-regular fa-calendar-days"></i>المواعيد</button>
             <button type="button" data-tab="door" id="mobile-door-btn" class="mnav-btn cursor-pointer"><i class="fa-solid fa-door-open"></i>الباب</button>
             <button type="button" data-tab="homework" class="mnav-btn cursor-pointer"><i class="fa-solid fa-book-open"></i>الواجبات</button>
-            <button type="button" data-tab="chat" class="mnav-btn cursor-pointer"><i class="fa-regular fa-comments"></i>الشات</button>
         </nav>
     </div>
 
@@ -836,7 +844,9 @@
             updateProfile
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getFirestore,
+            initializeFirestore,
+            persistentLocalCache,
+            persistentMultipleTabManager,
             collection,
             doc,
             getDoc,
@@ -844,6 +854,7 @@
             deleteDoc,
             query,
             orderBy,
+            limit,
             onSnapshot,
             serverTimestamp,
             writeBatch,
@@ -861,11 +872,14 @@
         };
 
         const POST_TTL_MS = 48 * 60 * 60 * 1000;
-        const CHAT_TTL_MS = 24 * 60 * 60 * 1000;
         const STRIKE_EXTRA_THRESHOLD = 4;
-        const ONLINE_WINDOW_MS = 2 * 60 * 1000;
+        const PRESENCE_INTERVAL_MS = 5 * 60 * 1000;
+        const ONLINE_WINDOW_MS = 7 * 60 * 1000;
+        const MAX_BATCH_OPS = 450;
+
         const QUEUE_KEY = "khedive_offline_queue_v2";
         const USERS_CACHE_KEY = "khedive_users_cache_v2";
+        const SCHEDULE_CACHE_KEY = "khedive_schedule_cache_v1";
 
         const DEFAULT_GRADES_CONFIG = {
             "أولى إعدادي": {
@@ -966,18 +980,21 @@
         /* ==================== تهيئة Firebase ==================== */
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        const db = initializeFirestore(app, {
+            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+        });
 
         /* ==================== حالة التطبيق ==================== */
         const state = {
             authUser: null,
             profile: null,
             activeTab: "feed",
+            postFilter: "all",
             usersMap: new Map(),
+            usersLoadedAt: 0,
             serverPosts: [],
-            serverChat: [],
             serverAssignments: [],
-            schedulesConfig: structuredClone(DEFAULT_GRADES_CONFIG),
+            schedulesConfig: loadScheduleCache(),
             announcementText: "",
             flushing: false,
             presenceTimer: null,
@@ -988,7 +1005,6 @@
                 userDoc: null,
                 users: null,
                 posts: null,
-                chat: null,
                 assignments: null,
                 schedule: null,
                 ann: null
@@ -1091,6 +1107,13 @@
             }
         }
 
+        function detachUsersListener() {
+            if (typeof state.unsubs.users === "function") {
+                try { state.unsubs.users(); } catch {}
+                state.unsubs.users = null;
+            }
+        }
+
         function clearUsersCache() {
             try { localStorage.removeItem(USERS_CACHE_KEY); } catch {}
         }
@@ -1103,18 +1126,60 @@
             try {
                 const obj = {};
                 state.usersMap.forEach((v, k) => { obj[k] = v; });
-                localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(obj));
+                localStorage.setItem(USERS_CACHE_KEY, JSON.stringify({ ts: state.usersLoadedAt || Date.now(), data: obj }));
             } catch {}
         }
 
         function loadUsersCache() {
             if (!isAdmin()) return;
             try {
-                const obj = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || "{}");
-                Object.entries(obj).forEach(([k, v]) => {
+                const raw = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || "null");
+                if (!raw) return;
+                const data = raw.data || raw;
+                if (raw.ts) state.usersLoadedAt = raw.ts;
+                Object.entries(data).forEach(([k, v]) => {
                     if (!state.usersMap.has(k)) state.usersMap.set(k, v);
                 });
+                updateLastUpdatedLabel();
             } catch {}
+        }
+
+        function loadScheduleCache() {
+            try {
+                const cached = JSON.parse(localStorage.getItem(SCHEDULE_CACHE_KEY) || "null");
+                if (cached && typeof cached === "object") return mergeSchedulesSafe(cached);
+            } catch {}
+            return structuredClone(DEFAULT_GRADES_CONFIG);
+        }
+
+        function saveScheduleCache(cfg) {
+            try { localStorage.setItem(SCHEDULE_CACHE_KEY, JSON.stringify(cfg)); } catch {}
+        }
+
+        function updateLastUpdatedLabel() {
+            const el = $("door-last-updated");
+            if (!el) return;
+            if (!state.usersLoadedAt) { el.textContent = ""; return; }
+            try {
+                const t = new Date(state.usersLoadedAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+                el.textContent = `• آخر تحديث: ${t}`;
+            } catch {
+                el.textContent = "";
+            }
+        }
+
+        async function commitBatchedUpdates(entries) {
+            let committed = 0;
+            for (let i = 0; i < entries.length; i += MAX_BATCH_OPS) {
+                const chunk = entries.slice(i, i + MAX_BATCH_OPS);
+                const batch = writeBatch(db);
+                chunk.forEach(({ docId, data }) => {
+                    batch.set(doc(db, "users", docId), { ...data, updatedAt: serverTimestamp() }, { merge: true });
+                });
+                await batch.commit();
+                committed += chunk.length;
+            }
+            return committed;
         }
 
         /* ==================== طابور الأوفلاين ومنع التكرار ==================== */
@@ -1181,10 +1246,11 @@
                         await setDoc(doc(db, "schedule_config", "announcement"), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
                     } else if (item.type === "addPost") {
                         await setDoc(doc(db, "posts", item.docId), { ...item.data, createdAt: serverTimestamp() });
+                    } else if (item.type === "moderatePost") {
+                        if (!isAdmin()) { remaining.push(item); continue; }
+                        await setDoc(doc(db, "posts", item.docId), { ...item.data }, { merge: true });
                     } else if (item.type === "addAssignment") {
                         await setDoc(doc(db, "assignments", item.docId), { ...item.data, createdAt: serverTimestamp() });
-                    } else if (item.type === "addChat") {
-                        await setDoc(doc(db, "chat_messages", item.docId), { ...item.data, createdAt: serverTimestamp() });
                     }
                     synced++;
                 } catch {
@@ -1197,7 +1263,6 @@
             if (synced > 0) {
                 renderPosts();
                 renderHomework();
-                renderChat();
                 if (showFeedback) showToast(`تمت مزامنة ${synced} عملية بنجاح.`, "success");
             }
         }
@@ -1227,15 +1292,17 @@
             return merged;
         }
 
+        function sendPresencePing(uid, online = true) {
+            if (!navigator.onLine || !uid || state.authUser?.uid !== uid) return;
+            setDoc(doc(db, "users", uid), { isOnline: online, lastSeenMs: Date.now() }, { merge: true }).catch(() => {});
+        }
+
         function startPresenceHeartbeat(uid) {
             if (state.presenceTimer) clearInterval(state.presenceTimer);
-            const ping = () => {
-                if (navigator.onLine && state.authUser?.uid === uid) {
-                    setDoc(doc(db, "users", uid), { isOnline: true, lastSeenMs: Date.now() }, { merge: true }).catch(() => {});
-                }
-            };
-            ping();
-            state.presenceTimer = setInterval(ping, 30000);
+            if (!document.hidden) sendPresencePing(uid, true);
+            state.presenceTimer = setInterval(() => {
+                if (!document.hidden) sendPresencePing(uid, true);
+            }, PRESENCE_INTERVAL_MS);
         }
 
         function startAuthorizedListeners() {
@@ -1243,6 +1310,7 @@
                 state.unsubs.schedule = onSnapshot(doc(db, "schedule_config", "main"), (snap) => {
                     if (snap.exists() && snap.data().grades) {
                         state.schedulesConfig = mergeSchedulesSafe(snap.data().grades);
+                        saveScheduleCache(state.schedulesConfig);
                     }
                     populateGradeSelects();
                     renderSchedules();
@@ -1258,45 +1326,46 @@
             }
 
             if (!state.unsubs.posts) {
-                state.unsubs.posts = onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
+                state.unsubs.posts = onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(40)), (snap) => {
                     state.serverPosts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
                     renderPosts();
                 }, () => {});
             }
 
-            if (!state.unsubs.chat) {
-                state.unsubs.chat = onSnapshot(query(collection(db, "chat_messages"), orderBy("createdAt", "asc")), (snap) => {
-                    state.serverChat = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                    renderChat();
-                }, () => {});
-            }
-
             if (!state.unsubs.assignments) {
-                state.unsubs.assignments = onSnapshot(query(collection(db, "assignments"), orderBy("createdAt", "desc")), (snap) => {
+                state.unsubs.assignments = onSnapshot(query(collection(db, "assignments"), orderBy("createdAt", "desc"), limit(40)), (snap) => {
                     state.serverAssignments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
                     renderHomework();
                 }, () => {});
             }
 
-            if (isAdmin() && !state.unsubs.users) {
+            if (isAdmin()) {
                 loadUsersCache();
-                state.unsubs.users = onSnapshot(collection(db, "users"), (snap) => {
-                    const next = new Map();
-                    snap.forEach((d) => next.set(d.id, { id: d.id, ...d.data() }));
-                    state.usersMap = next;
-                    saveUsersCache();
-                    populateDoorGroupFilter();
-                    updateStatsAndDay10Banner();
-                    renderDoorWorkspace();
-                    renderAdminApprovals();
-                    renderAdminAccounts();
-                    renderPosts();
-                    renderChat();
-                }, () => {});
+                if (!state.usersLoadedAt && navigator.onLine) {
+                    forceRefreshUsers(false);
+                }
             }
         }
 
-        async function forceRefreshUsers() {
+        function ensureAdminUsersListener() {
+            if (!isAdmin() || state.unsubs.users) return;
+            state.unsubs.users = onSnapshot(collection(db, "users"), (snap) => {
+                const next = new Map();
+                snap.forEach((d) => next.set(d.id, { id: d.id, ...d.data() }));
+                state.usersMap = next;
+                state.usersLoadedAt = Date.now();
+                saveUsersCache();
+                updateLastUpdatedLabel();
+                populateDoorGroupFilter();
+                updateStatsAndDay10Banner();
+                renderDoorWorkspace();
+                renderAdminApprovals();
+                renderAdminAccounts();
+                renderPosts();
+            }, () => {});
+        }
+
+        async function forceRefreshUsers(showToastMsg = true) {
             if (!isAdmin()) return;
             loadUsersCache();
             if (navigator.onLine) {
@@ -1305,10 +1374,12 @@
                     const next = new Map();
                     snap.forEach((d) => next.set(d.id, { id: d.id, ...d.data() }));
                     state.usersMap = next;
+                    state.usersLoadedAt = Date.now();
                     saveUsersCache();
-                    showToast("تم تحديث قائمة الطلاب.", "success");
+                    updateLastUpdatedLabel();
+                    if (showToastMsg) showToast("تم تحديث قائمة الطلاب.", "success");
                 } catch {
-                    showToast("تعذر التحديث من السيرفر.", "error");
+                    if (showToastMsg) showToast("تعذر التحديث من السيرفر.", "error");
                 }
             }
             populateDoorGroupFilter();
@@ -1321,8 +1392,8 @@
         onAuthStateChanged(auth, async (user) => {
             clearAllListeners();
             state.usersMap.clear();
+            state.usersLoadedAt = 0;
             state.serverPosts = [];
-            state.serverChat = [];
             state.serverAssignments = [];
             state.profile = null;
             state.authUser = user;
@@ -1363,10 +1434,7 @@
                     if (!isAdmin()) {
                         state.usersMap.clear();
                         clearUsersCache();
-                        if (state.unsubs.users) {
-                            state.unsubs.users();
-                            state.unsubs.users = null;
-                        }
+                        detachUsersListener();
                     }
                     syncUI();
                     if (isApproved() && !isBanned()) {
@@ -1385,7 +1453,7 @@
             }
         });
 
-        /* ==================== المصادقة (بدون ترقية admin من العميل) ==================== */
+        /* ==================== المصادقة (بدون منح صلاحية admin في العميل) ==================== */
         async function handleLogin(e) {
             e.preventDefault();
             const btn = $("login-submit-btn");
@@ -1613,7 +1681,6 @@
             renderSchedules();
             renderPosts();
             renderHomework();
-            renderChat();
             if (admin) {
                 updateStatsAndDay10Banner();
                 renderDoorWorkspace();
@@ -1627,10 +1694,10 @@
             if (tab === "door" && !isAdmin()) tab = "feed";
             state.activeTab = tab;
 
-            const sections = { feed: "feed-section", schedules: "schedules-section", door: "door-section", homework: "homework-section", chat: "chat-section" };
+            const sections = { feed: "feed-section", schedules: "schedules-section", door: "door-section", homework: "homework-section" };
             Object.entries(sections).forEach(([k, id]) => $(id).classList.toggle("hidden", k !== tab));
 
-            const btns = { feed: "tab-feed-btn", schedules: "tab-schedules-btn", door: "tab-door-btn", homework: "tab-homework-btn", chat: "tab-chat-btn" };
+            const btns = { feed: "tab-feed-btn", schedules: "tab-schedules-btn", door: "tab-door-btn", homework: "tab-homework-btn" };
             Object.entries(btns).forEach(([k, id]) => {
                 const b = $(id);
                 if (!b) return;
@@ -1641,10 +1708,11 @@
                 b.classList.toggle("active", b.dataset.tab === tab);
             });
 
-            if (tab === "door" && isAdmin()) renderDoorWorkspace();
-            if (tab === "chat") {
-                const box = $("chat-messages-list");
-                box.scrollTop = box.scrollHeight;
+            if (tab === "door" && isAdmin()) {
+                ensureAdminUsersListener();
+                renderDoorWorkspace();
+            } else {
+                detachUsersListener();
             }
         }
 
@@ -1780,8 +1848,7 @@
             }
         }
 
-        function renderDoorWorkspace() {
-            if (!isAdmin()) return;
+        function getFilteredDoorStudents() {
             const gf = $("door-grade-filter")?.value || "";
             const grp = $("door-group-filter")?.value || "";
             const firstQ = ($("door-first-name-search")?.value || "").trim().toLowerCase();
@@ -1811,6 +1878,12 @@
                 return String(a.name || "").localeCompare(String(b.name || ""), "ar");
             });
 
+            return { active, filtered };
+        }
+
+        function renderDoorWorkspace() {
+            if (!isAdmin()) return;
+            const { active, filtered } = getFilteredDoorStudents();
             $("door-count").textContent = `عرض ${filtered.length} من ${active.length} طالب`;
 
             const listHtml = filtered.length ? filtered.map((u) => {
@@ -1953,7 +2026,21 @@
             $("at-approve-all-btn")?.addEventListener("click", () => {
                 if (!pend.length) return showToast("لا توجد طلبات معلقة.", "info");
                 openConfirm("اعتماد الكل", `اعتماد ${pend.length} حساب؟`, "اعتماد", async () => {
-                    for (const u of pend) await enqueueOrRun({ type: "setUser", docId: u.id, data: { status: "approved", banReason: "" } });
+                    const entries = pend.map((u) => {
+                        u.status = "approved";
+                        u.banReason = "";
+                        return { docId: u.id, data: { status: "approved", banReason: "" } };
+                    });
+                    saveUsersCache();
+                    if (navigator.onLine) {
+                        await commitBatchedUpdates(entries);
+                    } else {
+                        for (const en of entries) await enqueueOrRun({ type: "setUser", docId: en.docId, data: en.data });
+                    }
+                    updateStatsAndDay10Banner();
+                    renderAdminApprovals();
+                    renderAdminAccounts();
+                    renderDoorWorkspace();
                     showToast("تم اعتماد الكل.", "success");
                     $("admin-tools-modal").classList.add("hidden");
                 });
@@ -1990,40 +2077,88 @@
             showToast("تم تصدير CSV.", "success");
         }
 
-        /* ==================== المنشورات، الواجبات، الشات ==================== */
+        /* ==================== المنشورات (موافقة/رفض + رد الأدمن فقط) + الواجبات ==================== */
+        function getApprovalBadge(status) {
+            if (status === "pending") return '<span class="chip warn"><i class="fa-regular fa-clock"></i>بانتظار الموافقة</span>';
+            if (status === "rejected") return '<span class="chip bad"><i class="fa-solid fa-ban"></i>مرفوض</span>';
+            return '<span class="chip ok"><i class="fa-solid fa-check"></i>معتمد</span>';
+        }
+
         function renderPosts() {
             const box = $("posts-feed-container");
             if (!box) return;
+            const admin = isAdmin();
             const now = Date.now();
             const q = ($("posts-search")?.value || "").trim().toLowerCase();
+
             const merged = mergeById(state.serverPosts, "addPost")
                 .filter((p) => !p.expiresAtMs || p.expiresAtMs > now)
-                .filter((p) => isAdmin() || !p.grade || p.grade === "عام للجميع" || p.grade === state.profile?.grade || p.authorId === state.authUser?.uid)
-                .filter((p) => !q || String(p.content || "").toLowerCase().includes(q) || String(p.authorName || "").toLowerCase().includes(q))
+                .filter((p) => {
+                    const status = p.approvalStatus || (p.authorRole === "admin" ? "approved" : "pending");
+                    const mine = p.authorId === state.authUser?.uid;
+                    if (!admin) {
+                        if (status !== "approved" && !mine) return false;
+                        return !p.grade || p.grade === "عام للجميع" || p.grade === state.profile?.grade || mine;
+                    }
+                    if (state.postFilter !== "all" && status !== state.postFilter) return false;
+                    return true;
+                })
+                .filter((p) => !q || String(p.content || "").toLowerCase().includes(q) || String(p.authorName || "").toLowerCase().includes(q) || String(p.adminReply || "").toLowerCase().includes(q))
                 .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
 
             const html = merged.length ? merged.map((p) => {
+                const status = p.approvalStatus || (p.authorRole === "admin" ? "approved" : "pending");
                 const adminAuthor = p.authorRole === "admin";
                 const mine = p.authorId === state.authUser?.uid;
-                const name = (isAdmin() || mine || adminAuthor) ? (state.usersMap.get(p.authorId)?.name || p.authorName || "مستخدم") : "طالب";
-                const canDel = (isAdmin() || mine) && !p._pending;
+                const name = (admin || mine || adminAuthor) ? (state.usersMap.get(p.authorId)?.name || p.authorName || "مستخدم") : "طالب";
+                const canDel = (admin || mine) && !p._pending;
+                const statusCls = status === "pending" ? "is-pending" : status === "rejected" ? "is-rejected" : "";
+
+                const replyHtml = p.adminReply ? `
+                    <div class="admin-reply-box space-y-1">
+                        <div class="flex items-center justify-between text-[11px] font-black text-khedive-burgundy">
+                            <span><i class="fa-solid fa-reply ml-1"></i>رد م/ علي صابر علي جبر</span>
+                            ${p.adminReplyAtMs ? `<span class="text-[10px] text-gray-500 font-semibold">${new Date(p.adminReplyAtMs).toLocaleDateString("ar-EG")}</span>` : ""}
+                        </div>
+                        <p class="text-xs leading-relaxed whitespace-pre-line text-gray-800">${escapeHtml(p.adminReply)}</p>
+                    </div>` : "";
+
+                const adminControlsHtml = admin && !p._pending ? `
+                    <div class="pt-2 border-t border-gray-100 space-y-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${status !== "approved" ? `<button type="button" data-post-action="approve" class="dbtn ok"><i class="fa-solid fa-check"></i>موافقة</button>` : ""}
+                            ${status !== "rejected" ? `<button type="button" data-post-action="reject" class="dbtn wine"><i class="fa-solid fa-xmark"></i>رفض</button>` : ""}
+                            <button type="button" data-post-action="toggle-reply" class="dbtn gold"><i class="fa-solid fa-reply"></i>${p.adminReply ? "تعديل الرد" : "رد الأدمن"}</button>
+                        </div>
+                        <form data-reply-form class="hidden flex flex-col sm:flex-row gap-2">
+                            <input type="text" data-reply-input maxlength="800" value="${escapeHtml(p.adminReply || "")}" placeholder="اكتب رد الأدمن على المنشور..." class="flex-1 px-3 py-2 rounded-xl border text-xs outline-none">
+                            <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer">حفظ الرد</button>
+                        </form>
+                    </div>` : "";
+
                 return `
-                <article class="card-surface p-4 space-y-2 ${p.isPinned ? "is-pinned" : ""}" data-post-id="${escapeHtml(p.id)}">
-                    <div class="flex justify-between items-center gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
+                <article class="card-surface space-y-2.5 ${p.isPinned ? "is-pinned" : ""} ${statusCls}" data-post-id="${escapeHtml(p.id)}">
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-9 h-9 shrink-0 rounded-full royal-gradient text-khedive-gold font-black text-xs flex items-center justify-center">${escapeHtml(getInitials(name))}</span>
                             <div class="min-w-0">
-                                <strong class="text-sm truncate block">${escapeHtml(name)} ${adminAuthor ? '<i class="fa-solid fa-circle-check text-khedive-gold text-[11px]"></i>' : ""} ${p._pending ? '<span class="chip warn">معلق</span>' : ""}</strong>
-                                ${p.isPinned ? '<span class="chip gold"><i class="fa-solid fa-thumbtack"></i>مثبّت</span>' : ""}
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <strong class="text-sm truncate">${escapeHtml(name)} ${adminAuthor ? '<i class="fa-solid fa-circle-check text-khedive-gold text-[11px]"></i>' : ""}</strong>
+                                    ${(admin || mine) ? getApprovalBadge(status) : ""}
+                                    ${p._pending ? '<span class="chip warn">معلق</span>' : ""}
+                                    ${p.isPinned ? '<span class="chip gold"><i class="fa-solid fa-thumbtack"></i>مثبّت</span>' : ""}
+                                </div>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-[10px] bg-amber-50 text-khedive-burgundy px-2 py-0.5 rounded-full font-bold">${escapeHtml(p.grade || "عام")}</span>
-                            ${isAdmin() && !p._pending ? `<button type="button" data-post-action="pin" data-pinned="${p.isPinned ? "1" : "0"}" class="text-khedive-goldDark text-xs cursor-pointer"><i class="fa-solid fa-thumbtack"></i></button>` : ""}
+                            <span class="text-[10px] bg-amber-50 text-khedive-burgundy px-2.5 py-0.5 rounded-full font-bold">${escapeHtml(p.grade || "عام")}</span>
+                            ${admin && !p._pending ? `<button type="button" data-post-action="pin" data-pinned="${p.isPinned ? "1" : "0"}" class="text-khedive-goldDark text-xs cursor-pointer" title="تثبيت"><i class="fa-solid fa-thumbtack"></i></button>` : ""}
                             ${canDel ? `<button type="button" data-post-action="delete" class="text-red-600 text-xs font-bold cursor-pointer">حذف</button>` : ""}
                         </div>
                     </div>
                     <p class="text-sm whitespace-pre-line leading-relaxed">${escapeHtml(p.content)}</p>
+                    ${replyHtml}
+                    ${adminControlsHtml}
                 </article>`;
             }).join("") : `<div class="card-surface p-8 text-center text-gray-400 text-xs">لا توجد منشورات بعد.</div>`;
             setHtmlIfChanged(box, html);
@@ -2051,26 +2186,8 @@
             setHtmlIfChanged(box, html);
         }
 
-        function renderChat() {
-            const box = $("chat-messages-list");
-            if (!box) return;
-            const now = Date.now();
-            const list = mergeById(state.serverChat, "addChat")
-                .filter((m) => !m.expiresAtMs || m.expiresAtMs > now);
-            $("tab-chat-count").textContent = list.length;
-            const html = list.map((m) => {
-                const mine = m.senderId === state.authUser?.uid;
-                const name = (isAdmin() || mine || m.senderRole === "admin") ? m.senderName : "طالب";
-                return `<div class="${mine ? "bg-amber-50 border-khedive-gold/50 mr-8" : "bg-white ml-8"} border rounded-xl p-2.5 text-xs"><strong class="${m.senderRole === "admin" ? "text-khedive-burgundy" : ""}">${escapeHtml(name)}${m.senderRole === "admin" ? " 👑" : ""}:</strong> ${escapeHtml(m.text)} ${m._pending ? '<span class="chip warn">معلق</span>' : ""}</div>`;
-            }).join("");
-            const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-            setHtmlIfChanged(box, html);
-            if (atBottom) box.scrollTop = box.scrollHeight;
-        }
-
-        /* ==================== ربط الأحداث (Event Delegation نظيف) ==================== */
+        /* ==================== ربط الأحداث ==================== */
         function bindEvents() {
-            // حفظ ارتفاع الهيدر لتثبيت شريط التبويبات
             const hdr = $("app-header");
             if (hdr && window.ResizeObserver) {
                 new ResizeObserver(() => {
@@ -2078,7 +2195,14 @@
                 }).observe(hdr);
             }
 
-            // الوضع الليلي / النهاري
+            document.addEventListener("visibilitychange", () => {
+                const uid = state.authUser?.uid;
+                if (!uid || !isApproved() || isBanned()) return;
+                if (!document.hidden) {
+                    sendPresencePing(uid, true);
+                }
+            });
+
             const syncThemeIcon = () => {
                 const ic = $("theme-toggle-btn").querySelector("i");
                 ic.className = document.documentElement.classList.contains("dark") ? "fa-solid fa-sun" : "fa-solid fa-moon";
@@ -2090,7 +2214,6 @@
                 syncThemeIcon();
             });
 
-            // إظهار / إخفاء كلمة المرور
             document.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
                 btn.addEventListener("click", () => {
                     const inp = $(btn.dataset.togglePass);
@@ -2100,7 +2223,6 @@
                 });
             });
 
-            // تبويبات شاشة الدخول
             $("auth-tab-login").addEventListener("click", () => {
                 $("login-form").classList.remove("hidden");
                 $("signup-form").classList.add("hidden");
@@ -2119,18 +2241,15 @@
             $("signup-grade").addEventListener("change", populateSignupGroups);
             $("ns-grade").addEventListener("change", populateNewStudentGroups);
 
-            // تسجيل الخروج
             $("header-logout-btn").addEventListener("click", handleLogout);
             document.querySelectorAll(".js-logout").forEach((b) => b.addEventListener("click", handleLogout));
 
-            // المزامنة
             $("sync-status-btn").addEventListener("click", () => flushOfflineQueue(true));
             $("door-sync-btn").addEventListener("click", () => flushOfflineQueue(true));
-            $("door-refresh-btn").addEventListener("click", forceRefreshUsers);
+            $("door-refresh-btn").addEventListener("click", () => { ensureAdminUsersListener(); forceRefreshUsers(true); });
             window.addEventListener("online", () => { updateSyncBadge(); flushOfflineQueue(true); });
             window.addEventListener("offline", () => { updateSyncBadge(); showToast("انقطع الاتصال — العمل مستمر أوفلاين.", "info"); });
 
-            // التبويبات
             document.querySelectorAll("[data-tab]").forEach((btn) => {
                 btn.addEventListener("click", () => switchTab(btn.dataset.tab));
             });
@@ -2140,7 +2259,6 @@
                 $("eod-unpaid-card")?.scrollIntoView({ behavior: "smooth" });
             });
 
-            // إغلاق النوافذ
             document.querySelectorAll("[data-close]").forEach((b) => {
                 b.addEventListener("click", () => $(b.dataset.close)?.classList.add("hidden"));
             });
@@ -2157,7 +2275,6 @@
                 if (cb) await cb();
             });
 
-            // زر التراجع السريع Undo
             $("undo-btn").addEventListener("click", async () => {
                 const fn = state.undoAction;
                 state.undoAction = null;
@@ -2166,7 +2283,6 @@
                 if (fn) await fn();
             });
 
-            // تعديل الاسم
             $("open-name-btn").addEventListener("click", () => {
                 $("edit-name-input").value = state.profile?.name || "";
                 $("edit-name-modal").classList.remove("hidden");
@@ -2181,7 +2297,6 @@
                 showToast("تم تحديث الاسم.", "success");
             });
 
-            // الإعلان
             $("announcement-edit-btn").addEventListener("click", () => {
                 if (!isAdmin()) return;
                 $("announce-input").value = state.announcementText;
@@ -2197,7 +2312,6 @@
                 showToast(state.announcementText ? "تم نشر الإعلان." : "تم إخفاء الإعلان.", "success");
             });
 
-            // المواعيد
             $("admin-edit-schedule-btn").addEventListener("click", () => {
                 if (!isAdmin()) return;
                 const ed = $("admin-schedule-editor");
@@ -2207,6 +2321,7 @@
             $("save-schedule-inline-btn").addEventListener("click", async () => {
                 if (!isAdmin()) return;
                 state.schedulesConfig = collectScheduleEditor("schedule-editor-rows");
+                saveScheduleCache(state.schedulesConfig);
                 renderSchedules();
                 await enqueueOrRun({ type: "setSchedule", data: state.schedulesConfig });
                 $("admin-schedule-editor").classList.add("hidden");
@@ -2215,14 +2330,15 @@
             $("save-schedule-modal-btn").addEventListener("click", async () => {
                 if (!isAdmin()) return;
                 state.schedulesConfig = collectScheduleEditor("modal-schedule-editor-rows");
+                saveScheduleCache(state.schedulesConfig);
                 renderSchedules();
                 await enqueueOrRun({ type: "setSchedule", data: state.schedulesConfig });
                 showToast("تم حفظ المواعيد.", "success");
             });
 
-            // إدارة الحسابات وأدوات الأدمن
-            $("nav-admin-btn").addEventListener("click", () => {
+            $("nav-admin-btn").addEventListener("click", async () => {
                 if (!isAdmin()) return;
+                await forceRefreshUsers(false);
                 $("admin-modal").classList.remove("hidden");
                 renderAdminApprovals();
             });
@@ -2241,7 +2357,6 @@
             });
             $("admin-account-search").addEventListener("input", renderAdminAccounts);
 
-            // إضافة طالب
             $("open-add-student-btn").addEventListener("click", () => {
                 if (!isAdmin()) return;
                 const grades = Object.keys(state.schedulesConfig);
@@ -2289,7 +2404,6 @@
                 showToast("تمت إضافة الطالب.", "success");
             });
 
-            // فلاتر الباب
             $("door-grade-filter").addEventListener("change", () => { populateDoorGroupFilter(); renderDoorWorkspace(); });
             $("door-group-filter").addEventListener("change", renderDoorWorkspace);
             $("door-first-name-search").addEventListener("input", renderDoorWorkspace);
@@ -2317,39 +2431,51 @@
                 renderDoorWorkspace();
             });
             $("export-csv-btn").addEventListener("click", exportStudentsCSV);
+
             $("reset-day-btn").addEventListener("click", () => {
                 if (!isAdmin()) return;
-                openConfirm("بدء يوم جديد", "مسح حضور وغياب اليوم لكل الطلاب؟", "تأكيد", async () => {
-                    for (const [id, u] of state.usersMap.entries()) {
-                        if (isActiveStudent(u) && u.attendanceStatus && u.attendanceStatus !== "unset") {
-                            u.attendanceStatus = "unset";
-                            await enqueueOrRun({ type: "setUser", docId: id, data: { attendanceStatus: "unset" } });
-                        }
-                    }
+                const { filtered } = getFilteredDoorStudents();
+                const targets = filtered.filter((u) => u.attendanceStatus && u.attendanceStatus !== "unset");
+                if (!targets.length) return showToast("لا يوجد طلاب بحالة حضور/غياب ضمن الفلتر الحالي.", "info");
+                openConfirm("بدء يوم جديد", `مسح حضور وغياب اليوم لعدد (${targets.length}) طالب مطابقين للفلتر الحالي؟`, "تأكيد", async () => {
+                    const entries = targets.map((u) => {
+                        u.attendanceStatus = "unset";
+                        return { docId: u.id, data: { attendanceStatus: "unset" } };
+                    });
                     saveUsersCache();
+                    if (navigator.onLine) {
+                        await commitBatchedUpdates(entries);
+                    } else {
+                        for (const en of entries) await enqueueOrRun({ type: "setUser", docId: en.docId, data: en.data });
+                    }
                     updateStatsAndDay10Banner();
                     renderDoorWorkspace();
-                    showToast("تم بدء يوم جديد.", "success");
-                });
-            });
-            $("reset-month-fees-btn").addEventListener("click", () => {
-                if (!isAdmin()) return;
-                openConfirm("بدء شهر جديد", "تعيين كل الطلاب المعتمدين كـ (لم يدفع)؟", "تأكيد", async () => {
-                    for (const [id, u] of state.usersMap.entries()) {
-                        if (isActiveStudent(u)) {
-                            u.feesStatus = "unpaid";
-                            u.feesPaid = 0;
-                            await enqueueOrRun({ type: "setUser", docId: id, data: { feesStatus: "unpaid", feesPaid: 0 } });
-                        }
-                    }
-                    saveUsersCache();
-                    updateStatsAndDay10Banner();
-                    renderDoorWorkspace();
-                    showToast("تم بدء شهر جديد.", "success");
+                    showToast(`تم تصفير اليوم لـ ${targets.length} طالب.`, "success");
                 });
             });
 
-            // إجراءات الباب والموافقات (Delegation)
+            $("reset-month-fees-btn").addEventListener("click", () => {
+                if (!isAdmin()) return;
+                const { filtered } = getFilteredDoorStudents();
+                if (!filtered.length) return showToast("لا يوجد طلاب ضمن الفلتر الحالي.", "info");
+                openConfirm("بدء شهر جديد", `تعيين (${filtered.length}) طالب مطابقين للفلتر الحالي كـ (لم يدفع) وتصفير المدفوع؟`, "تأكيد", async () => {
+                    const entries = filtered.map((u) => {
+                        u.feesStatus = "unpaid";
+                        u.feesPaid = 0;
+                        return { docId: u.id, data: { feesStatus: "unpaid", feesPaid: 0 } };
+                    });
+                    saveUsersCache();
+                    if (navigator.onLine) {
+                        await commitBatchedUpdates(entries);
+                    } else {
+                        for (const en of entries) await enqueueOrRun({ type: "setUser", docId: en.docId, data: en.data });
+                    }
+                    updateStatsAndDay10Banner();
+                    renderDoorWorkspace();
+                    showToast(`تم بدء شهر جديد لـ ${filtered.length} طالب.`, "success");
+                });
+            });
+
             const handleUserAction = async (e) => {
                 const btn = e.target.closest("[data-action]");
                 const card = e.target.closest("[data-uid]");
@@ -2442,7 +2568,6 @@
             $("admin-panel-approvals").addEventListener("click", handleUserAction);
             $("admin-accounts-list").addEventListener("click", handleUserAction);
 
-            // نسخ التقارير
             document.querySelectorAll("[data-copy]").forEach((btn) => {
                 btn.addEventListener("click", () => {
                     if (!isAdmin()) return;
@@ -2458,7 +2583,6 @@
                 });
             });
 
-            // دفعة المصاريف
             $("fees-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 if (!isAdmin()) return;
@@ -2473,43 +2597,95 @@
                 showToast("تم تسجيل المصاريف.", "success");
             });
 
-            // المنشورات
+            $("posts-review-filter-bar").addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-post-filter]");
+                if (!btn || !isAdmin()) return;
+                state.postFilter = btn.dataset.postFilter;
+                document.querySelectorAll("#posts-review-filter-bar .dchip").forEach((c) => c.classList.toggle("on", c === btn));
+                renderPosts();
+            });
+
             $("create-post-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 const content = $("post-content-input").value.trim();
                 if (!content) return;
+                const admin = isAdmin();
                 const docId = makeClientId("post");
                 const data = {
                     content,
                     grade: $("post-grade-select").value,
                     authorId: state.authUser.uid,
                     authorName: state.profile.name,
-                    authorRole: isAdmin() ? "admin" : "student",
+                    authorRole: admin ? "admin" : "student",
                     isPinned: false,
+                    approvalStatus: admin ? "approved" : "pending",
+                    adminReply: "",
+                    adminReplyAtMs: null,
                     expiresAtMs: Date.now() + POST_TTL_MS
                 };
                 $("post-content-input").value = "";
                 await enqueueOrRun({ type: "addPost", docId, data });
                 renderPosts();
-                showToast("تم نشر البوست.", "success");
+                showToast(admin ? "تم نشر البوست." : "تم إرسال منشورك وبانتظار موافقة الأدمن.", "success");
             });
+
             $("posts-search").addEventListener("input", renderPosts);
+
             $("posts-feed-container").addEventListener("click", async (e) => {
                 const btn = e.target.closest("[data-post-action]");
                 const art = e.target.closest("[data-post-id]");
                 if (!btn || !art) return;
                 const id = art.dataset.postId;
-                if (btn.dataset.postAction === "pin" && isAdmin()) {
+                const action = btn.dataset.postAction;
+
+                if (action === "toggle-reply") {
+                    if (!isAdmin()) return;
+                    const form = art.querySelector("[data-reply-form]");
+                    if (form) {
+                        form.classList.toggle("hidden");
+                        form.querySelector("[data-reply-input]")?.focus();
+                    }
+                } else if (action === "approve" && isAdmin()) {
+                    await enqueueOrRun({ type: "moderatePost", docId: id, data: { approvalStatus: "approved" } });
+                    const p = state.serverPosts.find((x) => x.id === id);
+                    if (p) p.approvalStatus = "approved";
+                    renderPosts();
+                    showToast("تمت الموافقة على المنشور.", "success");
+                } else if (action === "reject" && isAdmin()) {
+                    await enqueueOrRun({ type: "moderatePost", docId: id, data: { approvalStatus: "rejected" } });
+                    const p = state.serverPosts.find((x) => x.id === id);
+                    if (p) p.approvalStatus = "rejected";
+                    renderPosts();
+                    showToast("تم رفض المنشور.", "info");
+                } else if (action === "pin" && isAdmin()) {
                     const next = btn.dataset.pinned !== "1";
-                    await setDoc(doc(db, "posts", id), { isPinned: next }, { merge: true }).catch(() => showToast("تعذر التثبيت.", "error"));
-                } else if (btn.dataset.postAction === "delete") {
+                    await enqueueOrRun({ type: "moderatePost", docId: id, data: { isPinned: next } });
+                    const p = state.serverPosts.find((x) => x.id === id);
+                    if (p) p.isPinned = next;
+                    renderPosts();
+                } else if (action === "delete") {
                     openConfirm("حذف المنشور", "هل أنت متأكد من الحذف؟", "حذف", async () => {
                         await deleteDoc(doc(db, "posts", id)).catch(() => showToast("تعذر الحذف.", "error"));
                     });
                 }
             });
 
-            // الواجبات
+            $("posts-feed-container").addEventListener("submit", async (e) => {
+                const form = e.target.closest("[data-reply-form]");
+                const art = e.target.closest("[data-post-id]");
+                if (!form || !art || !isAdmin()) return;
+                e.preventDefault();
+                const id = art.dataset.postId;
+                const reply = (form.querySelector("[data-reply-input]")?.value || "").trim();
+                const replyAt = Date.now();
+                await enqueueOrRun({ type: "moderatePost", docId: id, data: { adminReply: reply, adminReplyAtMs: replyAt } });
+                const p = state.serverPosts.find((x) => x.id === id);
+                if (p) { p.adminReply = reply; p.adminReplyAtMs = replyAt; }
+                form.classList.add("hidden");
+                renderPosts();
+                showToast(reply ? "تم حفظ رد الأدمن." : "تم حذف الرد.", "success");
+            });
+
             $("create-hw-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 if (!isAdmin()) return;
@@ -2531,34 +2707,6 @@
                 if (!btn || !card || !isAdmin()) return;
                 openConfirm("حذف الواجب", "هل أنت متأكد من الحذف؟", "حذف", async () => {
                     await deleteDoc(doc(db, "assignments", card.dataset.hwId)).catch(() => showToast("تعذر الحذف.", "error"));
-                });
-            });
-
-            // الشات
-            $("chat-form").addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const text = $("chat-input").value.trim();
-                if (!text) return;
-                const docId = makeClientId("chat");
-                const data = {
-                    text,
-                    senderId: state.authUser.uid,
-                    senderName: state.profile.name,
-                    senderRole: isAdmin() ? "admin" : "student",
-                    expiresAtMs: Date.now() + CHAT_TTL_MS
-                };
-                $("chat-input").value = "";
-                await enqueueOrRun({ type: "addChat", docId, data });
-                renderChat();
-            });
-            $("admin-chat-clear-btn").addEventListener("click", () => {
-                if (!isAdmin()) return;
-                openConfirm("مسح الشات", "مسح كل رسائل الشات؟", "مسح الكل", async () => {
-                    const snap = await getDocs(collection(db, "chat_messages"));
-                    const b = writeBatch(db);
-                    snap.forEach((d) => b.delete(d.ref));
-                    await b.commit();
-                    showToast("تم مسح الشات.", "success");
                 });
             });
         }
