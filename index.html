@@ -60,8 +60,8 @@
             </div>
 
             <div class="grid grid-cols-2 bg-gray-100 p-1.5 m-4 rounded-2xl border border-gray-200">
-                <button type="button" onclick="window.switchAuthTab('login')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold royal-gradient text-khedive-gold shadow cursor-pointer">تسجيل الدخول</button>
-                <button type="button" onclick="window.switchAuthTab('signup')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-gray-700 hover:bg-gray-200/70 cursor-pointer">إنشاء حساب طالب جديد</button>
+                <button type="button" id="auth-tab-login" onclick="window.switchAuthTab('login')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold royal-gradient text-khedive-gold shadow cursor-pointer">تسجيل الدخول</button>
+                <button type="button" id="auth-tab-signup" onclick="window.switchAuthTab('signup')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-gray-700 hover:bg-gray-200/70 cursor-pointer">إنشاء حساب طالب جديد</button>
             </div>
 
             <div class="px-5 pb-6 pt-1">
@@ -145,8 +145,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <button type="button" id="nav-admin-btn" onclick="window.openAdminModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full gold-gradient text-khedive-burgundyDark font-extrabold text-xs shadow cursor-pointer">
-                        <i class="fa-solid fa-user-shield"></i> <span class="hidden md:inline">إدارة الحسابات</span>
+                    <button type="button" id="nav-admin-btn" onclick="window.openAdminModal('approvals')" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full gold-gradient text-khedive-burgundyDark font-extrabold text-xs shadow cursor-pointer">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="hidden md:inline">إدارة الحسابات</span>
+                        <span id="nav-pending-badge" class="px-1.5 py-0.5 rounded-full bg-khedive-burgundy text-khedive-gold text-[10px] font-black">0</span>
                     </button>
                     <button type="button" onclick="window.openEditNameModal()" class="flex items-center gap-2 bg-black/30 px-2.5 py-1.5 rounded-full border border-white/15 cursor-pointer">
                         <div id="header-avatar" class="w-7 h-7 rounded-full bg-khedive-gold text-khedive-burgundyDark font-black text-xs flex items-center justify-center">خ</div>
@@ -167,6 +169,7 @@
             <div class="bg-white rounded-3xl shadow-lg border-2 border-khedive-gold/60 p-6 text-center space-y-3">
                 <h2 class="text-xl font-black text-khedive-burgundy">حسابك قيد مراجعة الأدمن</h2>
                 <p class="text-sm text-gray-600">مرحباً <strong id="pending-user-name"></strong> — <span id="pending-user-grade"></span> • <span id="pending-user-group"></span></p>
+                <p class="text-xs text-gray-500">سيتم تفعيل حسابك فور موافقة الأستاذ / الأدمن.</p>
                 <button type="button" onclick="window.handleLogout()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold cursor-pointer">تسجيل خروج</button>
             </div>
         </div>
@@ -353,16 +356,34 @@
         </div>
     </div>
 
-    <!-- نافذة إدارة الحسابات الكاملة (تعديل + حذف أي أكاونت) -->
+    <!-- نافذة إدارة الحسابات الكاملة (طلبات الموافقة/الرفض + تعديل وحذف أي أكاونت + تعديل المواعيد) -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-3xl shadow-2xl border-2 border-khedive-gold/60 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
             <div class="royal-gradient text-white px-5 py-4 flex justify-between items-center shrink-0">
-                <h3 class="font-black text-sm sm:text-base text-khedive-gold">إدارة جميع الحسابات (تعديل وحذف)</h3>
+                <h3 class="font-black text-sm sm:text-base text-khedive-gold">إدارة المنصة (موافقة/رفض الحسابات • تعديل المواعيد)</h3>
                 <button type="button" onclick="document.getElementById('admin-modal').classList.add('hidden')" class="text-xl cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="p-4 overflow-y-auto space-y-3 custom-scrollbar">
-                <input type="text" id="admin-account-search" oninput="window.renderAdminAccountsList()" placeholder="ابحث بالاسم أو البريد أو رقم الهاتف..." class="w-full px-3.5 py-2 rounded-xl border text-xs outline-none">
-                <div id="admin-accounts-list" class="space-y-2.5"></div>
+
+            <div class="bg-gray-100 px-4 py-2 border-b flex flex-wrap gap-2 shrink-0 text-xs font-extrabold">
+                <button type="button" id="admin-tab-approvals" onclick="window.switchAdminModalTab('approvals')" class="px-3.5 py-2 rounded-xl royal-gradient text-khedive-gold cursor-pointer">طلبات الموافقة والرفض (<span id="admin-pending-count-label">0</span>)</button>
+                <button type="button" id="admin-tab-accounts" onclick="window.switchAdminModalTab('accounts')" class="px-3.5 py-2 rounded-xl bg-white text-gray-800 border cursor-pointer">كل الحسابات (تعديل وحذف)</button>
+                <button type="button" id="admin-tab-schedules" onclick="window.switchAdminModalTab('schedules')" class="px-3.5 py-2 rounded-xl bg-white text-gray-800 border cursor-pointer">تعديل المواعيد والمراجعة</button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-4 custom-scrollbar flex-1">
+                <div id="admin-panel-approvals" class="space-y-2.5"></div>
+
+                <div id="admin-panel-accounts" class="hidden space-y-3">
+                    <input type="text" id="admin-account-search" oninput="window.renderAdminAccountsList()" placeholder="ابحث بالاسم أو البريد أو رقم الهاتف..." class="w-full px-3.5 py-2 rounded-xl border text-xs outline-none">
+                    <div id="admin-accounts-list" class="space-y-2.5"></div>
+                </div>
+
+                <div id="admin-panel-schedules" class="hidden space-y-3">
+                    <div id="modal-schedule-editor-rows" class="space-y-2.5"></div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="window.saveScheduleConfigFromModal()" class="px-5 py-2.5 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer">حفظ المواعيد وحصص المراجعة</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -386,7 +407,7 @@
                 <p id="confirm-modal-message" class="text-xs sm:text-sm text-gray-700 font-semibold"></p>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="document.getElementById('confirm-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold cursor-pointer">إلغاء</button>
-                    <button type="button" id="confirm-modal-ok-btn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold cursor-pointer">تأكيد الحذف</button>
+                    <button type="button" id="confirm-modal-ok-btn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold cursor-pointer">تأكيد</button>
                 </div>
             </div>
         </div>
@@ -395,7 +416,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, query, orderBy, onSnapshot, serverTimestamp, Timestamp, writeBatch, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, query, orderBy, onSnapshot, serverTimestamp, writeBatch, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyC4p61SsdO_xpqFf9hyOrOdLwzqm-ur6k4",
@@ -477,6 +498,19 @@
         const getInitials = (n) => String(n || "خ").trim().charAt(0) || "خ";
         const toMillis = (v) => !v ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : Date.parse(v) || 0;
 
+        function mergeSchedulesSafe(remoteGrades) {
+            const merged = JSON.parse(JSON.stringify(DEFAULT_GRADES_CONFIG));
+            if (!remoteGrades || typeof remoteGrades !== "object") return merged;
+            Object.keys(remoteGrades).forEach((g) => {
+                const rg = remoteGrades[g] || {};
+                merged[g] = {
+                    groups: Array.isArray(rg.groups) && rg.groups.length ? rg.groups : (merged[g]?.groups || []),
+                    finalReview: typeof rg.finalReview === "string" ? rg.finalReview : (merged[g]?.finalReview || "")
+                };
+            });
+            return merged;
+        }
+
         function showToast(message, type = "info") {
             const c = document.getElementById("toast-container"); if (!c) return;
             const t = document.createElement("div");
@@ -486,9 +520,10 @@
             setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 300); }, 3000);
         }
 
-        function openConfirm(title, msg, cb) {
+        function openConfirm(title, msg, okLabel, cb) {
             document.getElementById("confirm-modal-title").textContent = title;
             document.getElementById("confirm-modal-message").textContent = msg;
+            document.getElementById("confirm-modal-ok-btn").textContent = okLabel || "تأكيد";
             confirmCallback = cb;
             document.getElementById("confirm-modal").classList.remove("hidden");
         }
@@ -501,7 +536,12 @@
         function populateGradeSelects() {
             const grades = Object.keys(schedulesConfig);
             const sg = document.getElementById("signup-grade");
-            if (sg) { sg.innerHTML = grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join(""); window.populateSignupGroups(); }
+            if (sg) {
+                const prev = sg.value;
+                sg.innerHTML = grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+                if (prev && grades.includes(prev)) sg.value = prev;
+                window.populateSignupGroups();
+            }
             const pg = document.getElementById("post-grade-select");
             if (pg) pg.innerHTML = `<option value="عام للجميع">عام للجميع</option>` + grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
             const hg = document.getElementById("hw-grade");
@@ -515,7 +555,13 @@
             if (grpSel) grpSel.innerHTML = groups.map((x) => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)} — ${escapeHtml(x.schedule)}</option>`).join("");
         };
 
-        window.switchAuthTab = (tab) => { const up = tab === "signup"; document.getElementById("login-form").classList.toggle("hidden", up); document.getElementById("signup-form").classList.toggle("hidden", !up); };
+        window.switchAuthTab = (tab) => {
+            const up = tab === "signup";
+            document.getElementById("login-form").classList.toggle("hidden", up);
+            document.getElementById("signup-form").classList.toggle("hidden", !up);
+            document.getElementById("auth-tab-login").className = !up ? "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold royal-gradient text-khedive-gold shadow cursor-pointer" : "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-gray-700 hover:bg-gray-200/70 cursor-pointer";
+            document.getElementById("auth-tab-signup").className = up ? "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold royal-gradient text-khedive-gold shadow cursor-pointer" : "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-gray-700 hover:bg-gray-200/70 cursor-pointer";
+        };
 
         window.handleLogin = async (e) => {
             e.preventDefault();
@@ -528,7 +574,7 @@
                 if (!snap.exists()) {
                     await setDoc(ref, { uid: cred.user.uid, name: cred.user.displayName || (shouldAdmin ? "م/ علي صابر علي جبر" : email.split("@")[0]), email: email.toLowerCase(), role: shouldAdmin ? "admin" : "student", status: shouldAdmin ? "approved" : "pending", grade: "أولى إعدادي", group: "مجموعة (أ)", attendanceStatus: "unset", levelStatus: "standard_level", strikesCount: 0, extraSessionsCount: 0, reworkHomework: false, presentDaysMonth: 0, absentDaysMonth: 0, feesStatus: "unpaid", feesPaid: 0, feesTotal: 0, adminNote: "", createdAt: serverTimestamp() });
                 } else if (code === ADMIN_CODE && snap.data().role !== "admin") {
-                    await updateDoc(ref, { role: "admin", status: "approved" });
+                    await updateDoc(ref, { role: "admin", status: "approved", updatedAt: serverTimestamp() });
                 }
                 showToast("تم تسجيل الدخول.", "success");
             } catch (err) { showToast(err.message || "خطأ في الدخول", "error"); }
@@ -545,7 +591,7 @@
                 await updateProfile(cred.user, { displayName: name });
                 const isAdm = code === ADMIN_CODE || email.toLowerCase() === DEFAULT_ADMIN_EMAIL;
                 await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email: email.toLowerCase(), role: isAdm ? "admin" : "student", status: isAdm ? "approved" : "pending", studentPhone, parentPhone, grade, group, attendanceStatus: "unset", levelStatus: "standard_level", strikesCount: 0, extraSessionsCount: 0, reworkHomework: false, presentDaysMonth: 0, absentDaysMonth: 0, feesStatus: "unpaid", feesPaid: 0, feesTotal: 0, adminNote: "", createdAt: serverTimestamp() });
-                showToast(isAdm ? "تم إنشاء حساب الأدمن." : "تم التسجيل وبانتظار الموافقة.", "success");
+                showToast(isAdm ? "تم إنشاء حساب الأدمن." : "تم التسجيل وبانتظار موافقة الأدمن.", "success");
             } catch (err) { showToast(err.message || "خطأ في التسجيل", "error"); }
         };
 
@@ -559,6 +605,14 @@
             if (!g) return "";
             const found = (g.groups || []).find((x) => x.name === groupName);
             return found ? found.schedule : "";
+        }
+
+        function updatePendingCounters() {
+            const pendingCount = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.status === "pending").length;
+            const nb = document.getElementById("nav-pending-badge");
+            const lbl = document.getElementById("admin-pending-count-label");
+            if (nb) nb.textContent = pendingCount;
+            if (lbl) lbl.textContent = pendingCount;
         }
 
         function syncUI() {
@@ -611,7 +665,7 @@
             renderPostsFeed();
             renderHomework();
             renderChatMessages();
-            if (admin) { renderDoorWorkspace(); renderAdminAccountsList(); }
+            if (admin) { updatePendingCounters(); renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
         }
 
         onAuthStateChanged(auth, (user) => {
@@ -621,9 +675,10 @@
             applyLogos();
 
             unsubSchedule = onSnapshot(doc(db, "schedule_config", "main"), (snap) => {
-                if (snap.exists() && snap.data().grades) schedulesConfig = snap.data().grades;
+                if (snap.exists() && snap.data().grades) schedulesConfig = mergeSchedulesSafe(snap.data().grades);
                 populateGradeSelects();
                 renderSchedulesCards();
+                if (!document.getElementById("admin-panel-schedules").classList.contains("hidden")) buildScheduleEditorRows("modal-schedule-editor-rows");
                 syncUI();
             });
 
@@ -640,8 +695,9 @@
                 unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
                     usersMap.clear();
                     snap.forEach((d) => usersMap.set(d.id, { id: d.id, ...d.data() }));
+                    updatePendingCounters();
                     renderPostsFeed(); renderChatMessages();
-                    if (isAdmin()) { renderDoorWorkspace(); renderAdminAccountsList(); }
+                    if (isAdmin()) { renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
                 });
             }
             if (!unsubPosts) {
@@ -690,49 +746,108 @@
                 </div>`).join("");
         }
 
-        window.toggleScheduleEditor = () => {
-            if (!isAdmin()) return;
-            const ed = document.getElementById("admin-schedule-editor");
-            ed.classList.toggle("hidden");
-            if (!ed.classList.contains("hidden")) {
-                const rows = document.getElementById("schedule-editor-rows");
-                rows.innerHTML = Object.entries(schedulesConfig).map(([grade, cfg], gi) => `
-                    <div class="bg-white border rounded-xl p-3 space-y-2">
-                        <div class="font-black text-khedive-burgundy">${escapeHtml(grade)}</div>
-                        ${(cfg.groups || []).map((gr, gri) => `
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="name" value="${escapeHtml(gr.name)}" class="border rounded-lg px-2.5 py-1 font-bold">
-                                <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="schedule" value="${escapeHtml(gr.schedule)}" class="border rounded-lg px-2.5 py-1">
-                            </div>`).join("")}
-                        <label class="block space-y-1">
-                            <span class="text-[11px] font-bold text-khedive-goldDark">مراجعة نهائية (${escapeHtml(grade)}):</span>
-                            <input data-review-g="${gi}" value="${escapeHtml(cfg.finalReview || "")}" class="w-full border border-khedive-gold/50 rounded-lg px-2.5 py-1.5 bg-amber-50/50">
-                        </label>
-                    </div>`).join("");
-            }
-        };
+        function buildScheduleEditorRows(targetId) {
+            const rows = document.getElementById(targetId); if (!rows) return;
+            rows.innerHTML = Object.entries(schedulesConfig).map(([grade, cfg], gi) => `
+                <div class="bg-white border rounded-xl p-3 space-y-2 text-xs">
+                    <div class="font-black text-khedive-burgundy">${escapeHtml(grade)}</div>
+                    ${(cfg.groups || []).map((gr, gri) => `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="name" value="${escapeHtml(gr.name)}" class="border rounded-lg px-2.5 py-1 font-bold">
+                            <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="schedule" value="${escapeHtml(gr.schedule)}" class="border rounded-lg px-2.5 py-1">
+                        </div>`).join("")}
+                    <label class="block space-y-1">
+                        <span class="text-[11px] font-bold text-khedive-goldDark">مراجعة نهائية (${escapeHtml(grade)}):</span>
+                        <input data-review-g="${gi}" value="${escapeHtml(cfg.finalReview || "")}" class="w-full border border-khedive-gold/50 rounded-lg px-2.5 py-1.5 bg-amber-50/50">
+                    </label>
+                </div>`).join("");
+        }
 
-        window.saveScheduleConfig = async () => {
-            if (!isAdmin()) return;
+        function collectScheduleEditorData() {
             const grades = Object.keys(schedulesConfig);
             const next = JSON.parse(JSON.stringify(schedulesConfig));
             document.querySelectorAll("[data-sched-g]").forEach((inp) => {
                 const gi = Number(inp.dataset.schedG), gri = Number(inp.dataset.schedGr), field = inp.dataset.field;
-                next[grades[gi]].groups[gri][field] = inp.value.trim();
+                if (next[grades[gi]]?.groups?.[gri]) next[grades[gi]].groups[gri][field] = inp.value.trim();
             });
             document.querySelectorAll("[data-review-g]").forEach((inp) => {
                 const gi = Number(inp.dataset.reviewG);
-                next[grades[gi]].finalReview = inp.value.trim();
+                if (next[grades[gi]]) next[grades[gi]].finalReview = inp.value.trim();
             });
-            await setDoc(doc(db, "schedule_config", "main"), { grades: next, updatedAt: serverTimestamp() });
+            return next;
+        }
+
+        window.toggleScheduleEditor = () => {
+            if (!isAdmin()) return;
+            const ed = document.getElementById("admin-schedule-editor");
+            ed.classList.toggle("hidden");
+            if (!ed.classList.contains("hidden")) buildScheduleEditorRows("schedule-editor-rows");
+        };
+
+        window.saveScheduleConfig = async () => {
+            if (!isAdmin()) return;
+            const next = collectScheduleEditorData();
+            await setDoc(doc(db, "schedule_config", "main"), { grades: next, updatedAt: serverTimestamp() }, { merge: true });
             schedulesConfig = next;
             document.getElementById("admin-schedule-editor").classList.add("hidden");
             renderSchedulesCards();
             showToast("تم حفظ المواعيد وحصص المراجعة النهائية.", "success");
         };
 
-        // إدارة الحسابات (تعديل + حذف أي أكاونت)
-        window.openAdminModal = () => { if (isAdmin()) { document.getElementById("admin-modal").classList.remove("hidden"); renderAdminAccountsList(); } };
+        window.saveScheduleConfigFromModal = async () => {
+            if (!isAdmin()) return;
+            const next = collectScheduleEditorData();
+            await setDoc(doc(db, "schedule_config", "main"), { grades: next, updatedAt: serverTimestamp() }, { merge: true });
+            schedulesConfig = next;
+            renderSchedulesCards();
+            showToast("تم حفظ المواعيد وحصص المراجعة النهائية.", "success");
+        };
+
+        // إدارة الحسابات (موافقة/رفض + تعديل وحذف + مواعيد)
+        window.openAdminModal = (tab = "approvals") => {
+            if (!isAdmin()) return;
+            document.getElementById("admin-modal").classList.remove("hidden");
+            window.switchAdminModalTab(tab);
+        };
+
+        window.switchAdminModalTab = (tab) => {
+            ["approvals", "accounts", "schedules"].forEach((k) => {
+                document.getElementById(`admin-panel-${k}`).classList.toggle("hidden", k !== tab);
+                const b = document.getElementById(`admin-tab-${k}`);
+                b.className = k === tab ? "px-3.5 py-2 rounded-xl royal-gradient text-khedive-gold cursor-pointer" : "px-3.5 py-2 rounded-xl bg-white text-gray-800 border cursor-pointer";
+            });
+            if (tab === "approvals") renderAdminApprovalsList();
+            if (tab === "accounts") renderAdminAccountsList();
+            if (tab === "schedules") buildScheduleEditorRows("modal-schedule-editor-rows");
+        };
+
+        function renderAdminApprovalsList() {
+            if (!isAdmin()) return;
+            const pending = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.status === "pending");
+            const box = document.getElementById("admin-pending-list");
+            const modalBox = document.getElementById("admin-panel-approvals");
+            const html = pending.length ? pending.map((u) => `
+                <div class="bg-amber-50/70 border border-khedive-gold/50 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                        <strong class="text-sm text-gray-900">${escapeHtml(u.name || "طالب")}</strong>
+                        <div class="text-gray-600 mt-0.5">${escapeHtml(u.grade || "")} • ${escapeHtml(u.group || "")} • <span dir="ltr">${escapeHtml(u.email || "")}</span></div>
+                        <div class="text-[11px] text-gray-500">طالب: <span dir="ltr">${escapeHtml(u.studentPhone || "-")}</span> | ولي الأمر: <span dir="ltr">${escapeHtml(u.parentPhone || "-")}</span></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="window.approveUserAccount('${u.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold cursor-pointer">موافقة</button>
+                        <button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name||"هذا الحساب")}')" class="px-3.5 py-1.5 rounded-xl bg-red-600 text-white font-extrabold cursor-pointer">رفض وحذف</button>
+                    </div>
+                </div>`).join("") : `<div class="bg-gray-50 border rounded-2xl p-6 text-center text-gray-400 text-xs font-bold">لا توجد طلبات حسابات معلقة حالياً.</div>`;
+            if (modalBox) modalBox.innerHTML = html;
+            if (box) box.innerHTML = html;
+        }
+
+        window.approveUserAccount = async (uid) => {
+            if (!isAdmin()) return;
+            await updateDoc(doc(db, "users", uid), { status: "approved", updatedAt: serverTimestamp() });
+            showToast("تمت الموافقة على الحساب وتفعيله.", "success");
+        };
+
         window.renderAdminAccountsList = () => {
             if (!isAdmin()) return;
             const sq = (document.getElementById("admin-account-search")?.value || "").trim().toLowerCase();
@@ -746,6 +861,7 @@
                         <div class="text-gray-600 mt-0.5">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")} • <span dir="ltr">${escapeHtml(u.email||"")}</span></div>
                     </div>
                     <div class="flex gap-1.5">
+                        ${u.status === "pending" ? `<button type="button" onclick="window.approveUserAccount('${u.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">موافقة</button>` : ""}
                         <button type="button" onclick="window.openEditAccountModal('${u.id}')" class="px-3 py-1.5 rounded-xl royal-gradient text-khedive-gold font-bold cursor-pointer">تعديل</button>
                         ${u.id !== currentAuthUser?.uid ? `<button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name||"هذا الحساب")}')" class="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button>` : ""}
                     </div>
@@ -755,7 +871,6 @@
         window.openEditAccountModal = (uid) => {
             const u = usersMap.get(uid); if (!u) return;
             const grades = Object.keys(schedulesConfig);
-            const groups = (schedulesConfig[u.grade]?.groups || []).map((x) => x.name);
             document.getElementById("account-edit-body").innerHTML = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <label class="space-y-1"><span class="font-bold">الاسم</span><input id="ea-name" value="${escapeHtml(u.name||"")}" class="w-full border rounded-xl px-3 py-1.5 font-bold"></label>
@@ -763,7 +878,7 @@
                     <label class="space-y-1"><span class="font-bold">الدور</span><select id="ea-role" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold"><option value="student" ${u.role!=="admin"?"selected":""}>طالب</option><option value="admin" ${u.role==="admin"?"selected":""}>أدمن</option></select></label>
                     <label class="space-y-1"><span class="font-bold">رقم ولي الأمر</span><input id="ea-parent" value="${escapeHtml(u.parentPhone||"")}" dir="ltr" class="w-full border rounded-xl px-3 py-1.5"></label>
                     <label class="space-y-1"><span class="font-bold">الصف</span><select id="ea-grade" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold">${grades.map((g)=>`<option value="${escapeHtml(g)}" ${u.grade===g?"selected":""}>${escapeHtml(g)}</option>`).join("")}</select></label>
-                    <label class="space-y-1"><span class="font-bold">المجموعة</span><input id="ea-group" value="${escapeHtml(u.group||groups[0]||"")}" class="w-full border rounded-xl px-3 py-1.5 font-bold"></label>
+                    <label class="space-y-1"><span class="font-bold">المجموعة</span><input id="ea-group" value="${escapeHtml(u.group||"")}" class="w-full border rounded-xl px-3 py-1.5 font-bold"></label>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <label class="space-y-1"><span class="font-bold">العصيان</span><input id="ea-strikes" type="number" min="0" value="${Number(u.strikesCount||0)}" class="w-full border rounded-xl px-2.5 py-1.5"></label>
@@ -806,7 +921,7 @@
 
         window.deleteUserAccount = (uid, name) => {
             if (!isAdmin()) return;
-            openConfirm("حذف حساب نهائي", `هل أنت متأكد من حذف حساب "${name}" من المنصة؟`, async () => {
+            openConfirm("حذف / رفض حساب", `هل أنت متأكد من رفض وحذف حساب "${name}" من المنصة؟`, "حذف نهائي", async () => {
                 await deleteDoc(doc(db, "users", uid));
                 showToast("تم حذف الحساب.", "success");
             });
@@ -869,14 +984,14 @@
         };
 
         window.openEditNameModal = () => { document.getElementById("edit-name-input").value = currentUserProfile?.name || ""; document.getElementById("edit-name-modal").classList.remove("hidden"); };
-        window.handleSaveNameOnly = async (e) => { e.preventDefault(); const n = document.getElementById("edit-name-input").value.trim(); await updateDoc(doc(db,"users",currentAuthUser.uid),{name:n}); document.getElementById("edit-name-modal").classList.add("hidden"); showToast("تم التحديث.","success"); };
+        window.handleSaveNameOnly = async (e) => { e.preventDefault(); const n = document.getElementById("edit-name-input").value.trim(); await updateDoc(doc(db,"users",currentAuthUser.uid),{name:n,updatedAt:serverTimestamp()}); document.getElementById("edit-name-modal").classList.add("hidden"); showToast("تم التحديث.","success"); };
         window.handleCreatePost = async (e) => { e.preventDefault(); const inp = document.getElementById("post-content-input"); const exp = Date.now() + POST_TTL_MS; await addDoc(collection(db,"posts"),{content:inp.value.trim(),grade:document.getElementById("post-grade-select").value,authorId:currentAuthUser.uid,authorName:currentUserProfile.name,isPinned:false,createdAt:serverTimestamp(),expiresAtMs:exp}); inp.value=""; showToast("تم النشر.","success"); };
         function renderPostsFeed() { const box = document.getElementById("posts-feed-container"); if (!box) return; box.innerHTML = allPosts.length ? allPosts.map((p)=>`<article class="bg-white rounded-2xl border p-4 space-y-2"><div class="flex justify-between"><strong class="text-sm">${escapeHtml(usersMap.get(p.authorId)?.name||p.authorName||"مستخدم")}</strong><span class="text-[10px] bg-amber-50 text-khedive-burgundy px-2 py-0.5 rounded-full font-bold">${escapeHtml(p.grade||"عام")}</span></div><p class="text-sm whitespace-pre-line">${escapeHtml(p.content)}</p></article>`).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-gray-400 text-xs">لا توجد منشورات.</div>`; }
         window.handleCreateHomework = async (e) => { e.preventDefault(); if (!isAdmin()) return; await addDoc(collection(db,"assignments"),{title:document.getElementById("hw-title").value.trim(),grade:document.getElementById("hw-grade").value,dueDate:document.getElementById("hw-due-date").value,description:document.getElementById("hw-desc").value.trim(),createdAt:serverTimestamp()}); e.target.reset(); showToast("تم نشر الواجب.","success"); };
         function renderHomework() { const box = document.getElementById("homework-list-container"); if (!box) return; box.innerHTML = allAssignments.length ? allAssignments.map((a)=>`<div class="bg-white rounded-2xl border p-4"><strong class="text-sm text-khedive-burgundy">${escapeHtml(a.title)}</strong> <span class="text-xs text-gray-500">(${escapeHtml(a.grade)})</span><p class="text-xs mt-1">${escapeHtml(a.description)}</p></div>`).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-gray-400 text-xs">لا توجد واجبات.</div>`; }
         window.handleSendChatMessage = async (e) => { e.preventDefault(); const inp = document.getElementById("chat-input"); await addDoc(collection(db,"chat_messages"),{text:inp.value.trim(),senderId:currentAuthUser.uid,senderName:currentUserProfile.name,senderRole:isAdmin()?"admin":"student",createdAt:serverTimestamp(),expiresAtMs:Date.now()+CHAT_TTL_MS}); inp.value=""; };
         function renderChatMessages() { const box = document.getElementById("chat-messages-list"); if (!box) return; box.innerHTML = allChatMessages.map((m)=>`<div class="bg-white border rounded-xl p-2.5 text-xs"><strong>${escapeHtml(m.senderName)}:</strong> ${escapeHtml(m.text)}</div>`).join(""); }
-        window.confirmDeleteAllChat = () => openConfirm("مسح الشات","مسح كل الرسائل؟", async()=>{ const snap = await getDocs(collection(db,"chat_messages")); const b = writeBatch(db); snap.forEach((d)=>b.delete(d.ref)); await b.commit(); showToast("تم المسح.","success"); });
+        window.confirmDeleteAllChat = () => openConfirm("مسح الشات","مسح كل الرسائل؟","مسح الكل", async()=>{ const snap = await getDocs(collection(db,"chat_messages")); const b = writeBatch(db); snap.forEach((d)=>b.delete(d.ref)); await b.commit(); showToast("تم المسح.","success"); });
 
         populateGradeSelects(); renderSchedulesCards(); applyLogos();
     </script>
