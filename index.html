@@ -172,7 +172,7 @@
         <!-- شريط حالة الأوفلاين -->
         <div id="offline-banner" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-4 py-2 text-center">
             <i class="fa-solid fa-triangle-exclamation text-khedive-gold ml-1"></i>
-            أنت تعمل الآن <strong>بدون إنترنت</strong> — أي طالب تضيفه أو تعديل تعمله محفوظ محلياً وسيُرفع تلقائياً إلى السيرفر بمجرد رجوع النت.
+            أنت تعمل الآن <strong>بدون إنترنت</strong> — أي تعديل أو إضافة طالب محفوظ محلياً وسيُرفع تلقائياً بمجرد رجوع النت.
         </div>
 
         <!-- شاشة الحظر -->
@@ -294,18 +294,27 @@
                 <div id="door-section" class="hidden space-y-4">
                     <div class="bg-white rounded-2xl shadow-sm border border-khedive-gold/50 p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="text-sm font-black text-khedive-burgundy">متابعة الباب والحضور والمصاريف والمتصلين</h3>
+                            <div>
+                                <h3 class="text-sm font-black text-khedive-burgundy">متابعة الباب والحضور والمصاريف والمتصلين</h3>
+                                <p class="text-[11px] text-gray-500">يظهر هنا الطلاب المعتمدون فقط — أي طالب في قائمة المراجعة لا يضاف إلا بعد الموافقة.</p>
+                            </div>
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" onclick="window.openAddStudentModal()" class="px-3 py-1.5 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer"><i class="fa-solid fa-user-plus ml-1"></i>إضافة طالب</button>
                                 <button type="button" onclick="window.flushOfflineQueue(true)" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-cloud-arrow-up ml-1"></i>مزامنة الآن</button>
                                 <button type="button" onclick="window.forceRefreshUsers()" class="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold cursor-pointer"><i class="fa-solid fa-rotate ml-1"></i>تحديث</button>
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                            <input type="text" id="door-search" oninput="window.renderDoorWorkspace()" placeholder="بحث بالاسم أو الرقم..." class="px-3 py-2 rounded-xl border text-xs outline-none">
-                            <select id="door-grade-filter" onchange="window.renderDoorWorkspace()" class="px-3 py-2 rounded-xl border text-xs font-bold bg-white">
+
+                        <!-- فلتر متقدم: الصف، المجموعة، أول اسم، بحث شامل، الحالة -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+                            <select id="door-grade-filter" onchange="window.populateDoorGroupFilter(); window.renderDoorWorkspace();" class="px-3 py-2 rounded-xl border text-xs font-bold bg-white">
                                 <option value="">كل الصفوف</option>
                             </select>
+                            <select id="door-group-filter" onchange="window.renderDoorWorkspace()" class="px-3 py-2 rounded-xl border text-xs font-bold bg-white">
+                                <option value="">كل المجموعات</option>
+                            </select>
+                            <input type="text" id="door-first-name-search" oninput="window.renderDoorWorkspace()" placeholder="بحث بأول اسم..." class="px-3 py-2 rounded-xl border text-xs outline-none">
+                            <input type="text" id="door-search" oninput="window.renderDoorWorkspace()" placeholder="بحث بالاسم أو الرقم..." class="px-3 py-2 rounded-xl border text-xs outline-none">
                             <select id="door-status-filter" onchange="window.renderDoorWorkspace()" class="px-3 py-2 rounded-xl border text-xs font-bold bg-white">
                                 <option value="">كل الحالات</option>
                                 <option value="online">فاتح الآن</option>
@@ -316,7 +325,10 @@
                                 <option value="paid">خالص الشهر</option>
                                 <option value="extra">إضافي</option>
                             </select>
-                            <button type="button" onclick="window.resetAllMonthFeesUnpaid()" class="px-3 py-2 rounded-xl bg-amber-100 text-khedive-burgundy text-xs font-black cursor-pointer">بدء شهر جديد (غير مدفوع)</button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <button type="button" onclick="window.resetDoorFilters()" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold text-gray-700 cursor-pointer">إعادة ضبط الفلتر</button>
+                            <button type="button" onclick="window.resetAllMonthFeesUnpaid()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-khedive-burgundy font-black cursor-pointer">بدء شهر جديد (غير مدفوع)</button>
                         </div>
                         <div id="door-students-list" class="space-y-2.5"></div>
                     </div>
@@ -551,31 +563,16 @@
         const escapeHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
         const getInitials = (n) => String(n || "خ").trim().charAt(0) || "خ";
         const isUserOnline = (u) => Boolean(u && u.isOnline && (Date.now() - Number(u.lastSeenMs || 0) < ONLINE_WINDOW_MS));
+        const isActiveStudent = (u) => Boolean(u && u.role !== "admin" && u.status === "approved");
 
         function loadQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch { return []; } }
         function saveQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); updateSyncBadge(); }
-        function saveUsersCache() {
-            try {
-                const obj = {};
-                usersMap.forEach((v, k) => { obj[k] = v; });
-                localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(obj));
-            } catch {}
-        }
-        function loadUsersCache() {
-            try {
-                const obj = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || "{}");
-                Object.entries(obj).forEach(([k, v]) => { if (!usersMap.has(k)) usersMap.set(k, v); });
-            } catch {}
-        }
+        function saveUsersCache() { try { const obj = {}; usersMap.forEach((v, k) => { obj[k] = v; }); localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(obj)); } catch {} }
+        function loadUsersCache() { try { const obj = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || "{}"); Object.entries(obj).forEach(([k, v]) => { if (!usersMap.has(k)) usersMap.set(k, v); }); } catch {} }
 
         function updateSyncBadge() {
-            const q = loadQueue();
-            const online = navigator.onLine;
-            const btn = document.getElementById("sync-status-btn");
-            const ic = document.getElementById("sync-status-icon");
-            const tx = document.getElementById("sync-status-text");
-            const bg = document.getElementById("sync-queue-badge");
-            const banner = document.getElementById("offline-banner");
+            const q = loadQueue(), online = navigator.onLine;
+            const btn = document.getElementById("sync-status-btn"), ic = document.getElementById("sync-status-icon"), tx = document.getElementById("sync-status-text"), bg = document.getElementById("sync-queue-badge"), banner = document.getElementById("offline-banner");
             if (banner) banner.classList.toggle("hidden", online);
             if (btn) btn.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-full ${online ? "bg-emerald-700" : "bg-amber-700"} text-white font-extrabold text-xs shadow cursor-pointer`;
             if (ic) ic.className = online ? "fa-solid fa-wifi" : "fa-solid fa-cloud-slash";
@@ -599,26 +596,16 @@
             let synced = 0;
             for (const item of q) {
                 try {
-                    if (item.type === "setUser") {
-                        await setDoc(doc(db, "users", item.docId), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
-                    } else if (item.type === "deleteUser") {
-                        await deleteDoc(doc(db, "users", item.docId));
-                    } else if (item.type === "setSchedule") {
-                        await setDoc(doc(db, "schedule_config", "main"), { grades: item.data, updatedAt: serverTimestamp() }, { merge: true });
-                    } else if (item.type === "addPost") {
-                        await addDoc(collection(db, "posts"), { ...item.data, createdAt: serverTimestamp() });
-                    } else if (item.type === "addAssignment") {
-                        await addDoc(collection(db, "assignments"), { ...item.data, createdAt: serverTimestamp() });
-                    } else if (item.type === "addChat") {
-                        await addDoc(collection(db, "chat_messages"), { ...item.data, createdAt: serverTimestamp() });
-                    }
+                    if (item.type === "setUser") await setDoc(doc(db, "users", item.docId), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
+                    else if (item.type === "deleteUser") await deleteDoc(doc(db, "users", item.docId));
+                    else if (item.type === "setSchedule") await setDoc(doc(db, "schedule_config", "main"), { grades: item.data, updatedAt: serverTimestamp() }, { merge: true });
+                    else if (item.type === "addPost") await addDoc(collection(db, "posts"), { ...item.data, createdAt: serverTimestamp() });
+                    else if (item.type === "addAssignment") await addDoc(collection(db, "assignments"), { ...item.data, createdAt: serverTimestamp() });
+                    else if (item.type === "addChat") await addDoc(collection(db, "chat_messages"), { ...item.data, createdAt: serverTimestamp() });
                     synced++;
-                } catch {
-                    remaining.push(item);
-                }
+                } catch { remaining.push(item); }
             }
-            saveQueue(remaining);
-            flushingQueue = false;
+            saveQueue(remaining); flushingQueue = false;
             if (synced > 0 && showMsg) showToast(`تمت مزامنة ${synced} عملية مع السيرفر.`, "success");
         };
 
@@ -660,8 +647,7 @@
         function startPresenceHeartbeat(uid) {
             if (presenceTimer) clearInterval(presenceTimer);
             const ping = () => { if (navigator.onLine) setDoc(doc(db, "users", uid), { isOnline: true, lastSeenMs: Date.now() }, { merge: true }).catch(() => {}); };
-            ping();
-            presenceTimer = setInterval(ping, 30000);
+            ping(); presenceTimer = setInterval(ping, 30000);
         }
 
         function populateGradeSelects() {
@@ -673,8 +659,33 @@
             const hg = document.getElementById("hw-grade");
             if (hg) hg.innerHTML = grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
             const dg = document.getElementById("door-grade-filter");
-            if (dg) { const prevD = dg.value; dg.innerHTML = `<option value="">كل الصفوف</option>` + grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join(""); if (prevD && grades.includes(prevD)) dg.value = prevD; }
+            if (dg) { const prevD = dg.value; dg.innerHTML = `<option value="">كل الصفوف</option>` + grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join(""); if (prevD && grades.includes(prevD)) dg.value = prevD; window.populateDoorGroupFilter(); }
         }
+
+        window.populateDoorGroupFilter = () => {
+            const gf = document.getElementById("door-grade-filter")?.value || "";
+            const grpSel = document.getElementById("door-group-filter"); if (!grpSel) return;
+            const prev = grpSel.value;
+            const names = new Set();
+            if (gf && schedulesConfig[gf]) {
+                (schedulesConfig[gf].groups || []).forEach((x) => names.add(x.name));
+            } else {
+                Object.values(schedulesConfig).forEach((cfg) => (cfg.groups || []).forEach((x) => names.add(x.name)));
+            }
+            Array.from(usersMap.values()).filter(isActiveStudent).forEach((u) => { if ((!gf || u.grade === gf) && u.group) names.add(u.group); });
+            grpSel.innerHTML = `<option value="">كل المجموعات</option>` + Array.from(names).map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+            if (prev && Array.from(names).includes(prev)) grpSel.value = prev;
+        };
+
+        window.resetDoorFilters = () => {
+            document.getElementById("door-grade-filter").value = "";
+            window.populateDoorGroupFilter();
+            document.getElementById("door-group-filter").value = "";
+            document.getElementById("door-first-name-search").value = "";
+            document.getElementById("door-search").value = "";
+            document.getElementById("door-status-filter").value = "";
+            renderDoorWorkspace();
+        };
 
         window.populateSignupGroups = () => {
             const g = document.getElementById("signup-grade")?.value;
@@ -702,35 +713,22 @@
             if (!isAdmin()) return;
             const id = `stu_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
             const studentData = {
-                uid: id,
-                name: document.getElementById("ns-name").value.trim(),
+                uid: id, name: document.getElementById("ns-name").value.trim(),
                 email: document.getElementById("ns-email").value.trim().toLowerCase(),
                 studentPhone: document.getElementById("ns-student-phone").value.trim(),
                 parentPhone: document.getElementById("ns-parent-phone").value.trim(),
-                grade: document.getElementById("ns-grade").value,
-                group: document.getElementById("ns-group").value,
-                role: "student",
-                status: "approved",
-                banReason: "",
-                attendanceStatus: "unset",
-                levelStatus: "standard_level",
-                strikesCount: 0,
-                extraSessionsCount: 0,
-                reworkHomework: false,
-                presentDaysMonth: 0,
-                absentDaysMonth: 0,
-                feesStatus: document.getElementById("ns-fees").value,
-                feesPaid: 0,
-                feesTotal: 0,
-                isOnline: false,
-                lastSeenMs: 0
+                grade: document.getElementById("ns-grade").value, group: document.getElementById("ns-group").value,
+                role: "student", status: "approved", banReason: "", attendanceStatus: "unset",
+                levelStatus: "standard_level", strikesCount: 0, extraSessionsCount: 0, reworkHomework: false,
+                presentDaysMonth: 0, absentDaysMonth: 0, feesStatus: document.getElementById("ns-fees").value,
+                feesPaid: 0, feesTotal: 0, isOnline: false, lastSeenMs: 0
             };
             usersMap.set(id, { id, ...studentData });
             saveUsersCache();
             await enqueueOrRun({ type: "setUser", docId: id, data: studentData });
             e.target.reset();
             document.getElementById("add-student-modal").classList.add("hidden");
-            updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminAccountsList();
+            window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminAccountsList();
             showToast(navigator.onLine ? "تمت إضافة الطالب." : "تمت إضافة الطالب أوفلاين وسيُرفع عند رجوع النت.", "success");
         };
 
@@ -792,18 +790,19 @@
         }
 
         function updateStatsAndDay10Banner() {
-            const students = Array.from(usersMap.values()).filter((u) => u.role !== "admin");
-            const unpaid = students.filter((u) => u.feesStatus !== "paid");
+            const activeStudents = Array.from(usersMap.values()).filter(isActiveStudent);
+            const pendingCount = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.status === "pending").length;
+            const unpaid = activeStudents.filter((u) => u.feesStatus !== "paid");
             const onlineCount = Array.from(usersMap.values()).filter((u) => isUserOnline(u)).length;
             const nb = document.getElementById("nav-pending-badge"), lbl = document.getElementById("admin-pending-count-label");
-            if (nb) nb.textContent = students.filter((u) => u.status === "pending").length;
-            if (lbl) lbl.textContent = students.filter((u) => u.status === "pending").length;
+            if (nb) nb.textContent = pendingCount;
+            if (lbl) lbl.textContent = pendingCount;
             if (document.getElementById("stat-online-now")) document.getElementById("stat-online-now").textContent = onlineCount;
             if (document.getElementById("stat-unpaid-month")) document.getElementById("stat-unpaid-month").textContent = unpaid.length;
-            if (document.getElementById("stat-present-today")) document.getElementById("stat-present-today").textContent = students.filter((u) => u.attendanceStatus === "present").length;
-            if (document.getElementById("stat-rework-count")) document.getElementById("stat-rework-count").textContent = students.filter((u) => Boolean(u.reworkHomework)).length;
+            if (document.getElementById("stat-present-today")) document.getElementById("stat-present-today").textContent = activeStudents.filter((u) => u.attendanceStatus === "present").length;
+            if (document.getElementById("stat-rework-count")) document.getElementById("stat-rework-count").textContent = activeStudents.filter((u) => Boolean(u.reworkHomework)).length;
             const banner = document.getElementById("day10-unpaid-banner"), summary = document.getElementById("day10-unpaid-summary");
-            if (banner && isAdmin() && new Date().getDate() >= 10 && unpaid.length > 0) { banner.classList.remove("hidden"); summary.textContent = `يوجد ${unpaid.length} طالب لم يدفعوا مصاريف الشهر حتى الآن.`; }
+            if (banner && isAdmin() && new Date().getDate() >= 10 && unpaid.length > 0) { banner.classList.remove("hidden"); summary.textContent = `يوجد ${unpaid.length} طالب معتمد لم يدفعوا مصاريف الشهر حتى الآن.`; }
             else if (banner) banner.classList.add("hidden");
         }
 
@@ -856,7 +855,7 @@
             document.getElementById("main-workspace").classList.toggle("hidden", banned || !approved);
 
             renderSchedulesCards(); renderPostsFeed(); renderHomework(); renderChatMessages();
-            if (admin) { updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
+            if (admin) { window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
         }
 
         onAuthStateChanged(auth, (user) => {
@@ -881,11 +880,11 @@
 
         async function loadUsersOnce() {
             loadUsersCache();
-            if (!navigator.onLine) { updateStatsAndDay10Banner(); renderDoorWorkspace(); return; }
+            if (!navigator.onLine) { window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderDoorWorkspace(); return; }
             try {
                 const snap = await getDocs(collection(db, "users"));
                 snap.forEach((d) => usersMap.set(d.id, { id: d.id, ...d.data() }));
-                saveUsersCache(); updateStatsAndDay10Banner();
+                saveUsersCache(); window.populateDoorGroupFilter(); updateStatsAndDay10Banner();
                 if (isAdmin()) { renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
             } catch {}
         }
@@ -896,7 +895,7 @@
                 loadUsersOnce();
                 unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
                     snap.forEach((d) => usersMap.set(d.id, { id: d.id, ...d.data() }));
-                    saveUsersCache(); updateStatsAndDay10Banner(); renderPostsFeed(); renderChatMessages();
+                    saveUsersCache(); window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderPostsFeed(); renderChatMessages();
                     if (isAdmin()) { renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
                 });
             }
@@ -933,9 +932,9 @@
         function renderAdminApprovalsList() {
             if (!isAdmin()) return;
             const pending = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.status === "pending");
-            document.getElementById("admin-panel-approvals").innerHTML = pending.length ? pending.map((u) => `<div class="bg-amber-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs"><div><strong>${escapeHtml(u.name)}</strong> • ${escapeHtml(u.grade||"")}</div><div class="flex gap-2"><button type="button" onclick="window.approveUserAccount('${u.id}')" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">موافقة</button><button type="button" onclick="window.banUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-3 py-1 rounded-xl bg-amber-700 text-white font-bold cursor-pointer">حظر</button><button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-3 py-1 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button></div></div>`).join("") : `<div class="text-center text-gray-400 text-xs py-6">لا توجد طلبات معلقة.</div>`;
+            document.getElementById("admin-panel-approvals").innerHTML = pending.length ? pending.map((u) => `<div class="bg-amber-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs"><div><strong>${escapeHtml(u.name)}</strong> • ${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")}</div><div class="flex gap-2"><button type="button" onclick="window.approveUserAccount('${u.id}')" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">موافقة وإضافة</button><button type="button" onclick="window.banUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-3 py-1 rounded-xl bg-amber-700 text-white font-bold cursor-pointer">حظر</button><button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-3 py-1 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button></div></div>`).join("") : `<div class="text-center text-gray-400 text-xs py-6">لا توجد طلبات معلقة.</div>`;
         }
-        window.approveUserAccount = async (uid) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (u) u.status = "approved"; saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: { status: "approved", banReason: "" } }); updateStatsAndDay10Banner(); renderAdminApprovalsList(); renderAdminAccountsList(); renderDoorWorkspace(); };
+        window.approveUserAccount = async (uid) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (u) u.status = "approved"; saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: { status: "approved", banReason: "" } }); window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderAdminApprovalsList(); renderAdminAccountsList(); renderDoorWorkspace(); showToast("تمت الموافقة وإضافة الطالب للباب.", "success"); };
         window.banUserAccount = (uid, name) => { if (!isAdmin()) return; openConfirm("حظر حساب", `حظر "${name}"؟`, "حظر", async () => { const u = usersMap.get(uid); if (u) u.status = "banned"; saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: { status: "banned", banReason: "محظور بواسطة الإدارة" } }); updateStatsAndDay10Banner(); renderAdminApprovalsList(); renderAdminAccountsList(); renderDoorWorkspace(); }); };
         window.deleteUserAccount = (uid, name) => { if (!isAdmin()) return; openConfirm("حذف حساب", `حذف "${name}" نهائياً؟`, "حذف", async () => { usersMap.delete(uid); saveUsersCache(); await enqueueOrRun({ type: "deleteUser", docId: uid }); updateStatsAndDay10Banner(); renderAdminApprovalsList(); renderAdminAccountsList(); renderDoorWorkspace(); }); };
 
@@ -943,7 +942,7 @@
             if (!isAdmin()) return;
             const sq = (document.getElementById("admin-account-search")?.value || "").trim().toLowerCase();
             const list = Array.from(usersMap.values()).filter((u) => !sq || [u.name, u.email, u.studentPhone, u.parentPhone, u.grade].some((v) => String(v||"").toLowerCase().includes(sq)));
-            document.getElementById("admin-accounts-list").innerHTML = list.map((u) => `<div class="bg-gray-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs"><div><strong>${escapeHtml(u.name)}</strong> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isUserOnline(u)?"bg-emerald-100 text-emerald-800":"bg-gray-200"}">${isUserOnline(u)?"● فاتح الآن":"غير متصل"}</span><div class="text-gray-600">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")} • ${u.feesStatus==="paid"?"خالص":"لم يدفع"}</div></div><div class="flex gap-1.5"><button type="button" onclick="window.openEditAccountModal('${u.id}')" class="px-3 py-1 rounded-xl royal-gradient text-khedive-gold font-bold cursor-pointer">تعديل</button>${u.id!==currentAuthUser?.uid?`<button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-3 py-1 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button>`:""}</div></div>`).join("");
+            document.getElementById("admin-accounts-list").innerHTML = list.map((u) => `<div class="bg-gray-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs"><div><strong>${escapeHtml(u.name)}</strong> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${u.status==="approved"?"bg-emerald-100 text-emerald-800":u.status==="banned"?"bg-red-100 text-red-800":"bg-amber-100 text-amber-800"}">${u.status==="approved"?"معتمد":u.status==="banned"?"محظور":"معلق"}</span> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isUserOnline(u)?"bg-emerald-100 text-emerald-800":"bg-gray-200"}">${isUserOnline(u)?"● فاتح الآن":"غير متصل"}</span><div class="text-gray-600">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")} • ${u.feesStatus==="paid"?"خالص":"لم يدفع"}</div></div><div class="flex gap-1.5">${u.status!=="approved"?`<button type="button" onclick="window.approveUserAccount('${u.id}')" class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">موافقة</button>`:""}<button type="button" onclick="window.openEditAccountModal('${u.id}')" class="px-3 py-1 rounded-xl royal-gradient text-khedive-gold font-bold cursor-pointer">تعديل</button>${u.id!==currentAuthUser?.uid?`<button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-3 py-1 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button>`:""}</div></div>`).join("");
         };
         window.openEditAccountModal = (uid) => {
             const u = usersMap.get(uid); if (!u) return;
@@ -957,63 +956,33 @@
             const u = usersMap.get(uid); if (u) Object.assign(u, patch);
             saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
             document.getElementById("account-edit-modal").classList.add("hidden");
-            updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminAccountsList(); showToast("تم الحفظ.", "success");
+            window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminAccountsList(); showToast("تم الحفظ.", "success");
         };
 
-        window.doorRecordAttendance = async (uid, st) => {
-            if (!isAdmin()) return;
-            const u = usersMap.get(uid); if (!u) return;
-            const patch = { attendanceStatus: st };
-            if (u.attendanceStatus !== st) { if (st === "present") patch.presentDaysMonth = Number(u.presentDaysMonth || 0) + 1; if (st === "absent") patch.absentDaysMonth = Number(u.absentDaysMonth || 0) + 1; }
-            Object.assign(u, patch); saveUsersCache();
-            await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
-            updateStatsAndDay10Banner(); renderDoorWorkspace();
-        };
-        window.doorAddStrike = async (uid) => {
-            if (!isAdmin()) return;
-            const u = usersMap.get(uid); if (!u) return;
-            const next = Number(u.strikesCount || 0) + 1;
-            const patch = { strikesCount: next };
-            if (next > STRIKE_EXTRA_THRESHOLD) { patch.levelStatus = "added_level"; patch.extraSessionsCount = Number(u.extraSessionsCount || 0) + 1; }
-            Object.assign(u, patch); saveUsersCache();
-            await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
-            updateStatsAndDay10Banner(); renderDoorWorkspace();
-        };
-        window.doorToggleRework = async (uid) => {
-            if (!isAdmin()) return;
-            const u = usersMap.get(uid); if (!u) return;
-            const patch = { reworkHomework: !Boolean(u.reworkHomework) };
-            Object.assign(u, patch); saveUsersCache();
-            await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
-            updateStatsAndDay10Banner(); renderDoorWorkspace();
-        };
-        window.doorSetFeesStatus = async (uid, feesStatus) => {
-            if (!isAdmin()) return;
-            const u = usersMap.get(uid); if (!u) return;
-            const patch = { feesStatus };
-            Object.assign(u, patch); saveUsersCache();
-            await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
-            updateStatsAndDay10Banner(); renderDoorWorkspace();
-        };
-        window.resetAllMonthFeesUnpaid = () => {
-            if (!isAdmin()) return;
-            openConfirm("بدء شهر جديد", "تعيين كل الطلاب كـ (لم يدفع)؟", "تأكيد", async () => {
-                for (const [id, u] of usersMap.entries()) {
-                    if (u.role !== "admin") { u.feesStatus = "unpaid"; u.feesPaid = 0; await enqueueOrRun({ type: "setUser", docId: id, data: { feesStatus: "unpaid", feesPaid: 0 } }); }
-                }
-                saveUsersCache(); updateStatsAndDay10Banner(); renderDoorWorkspace();
-            });
-        };
+        window.doorRecordAttendance = async (uid, st) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return; const patch = { attendanceStatus: st }; if (u.attendanceStatus !== st) { if (st === "present") patch.presentDaysMonth = Number(u.presentDaysMonth || 0) + 1; if (st === "absent") patch.absentDaysMonth = Number(u.absentDaysMonth || 0) + 1; } Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch }); updateStatsAndDay10Banner(); renderDoorWorkspace(); };
+        window.doorAddStrike = async (uid) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return; const next = Number(u.strikesCount || 0) + 1; const patch = { strikesCount: next }; if (next > STRIKE_EXTRA_THRESHOLD) { patch.levelStatus = "added_level"; patch.extraSessionsCount = Number(u.extraSessionsCount || 0) + 1; } Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch }); updateStatsAndDay10Banner(); renderDoorWorkspace(); };
+        window.doorResetStrikes = async (uid) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return; const patch = { strikesCount: 0, levelStatus: "standard_level" }; Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch }); updateStatsAndDay10Banner(); renderDoorWorkspace(); };
+        window.doorToggleRework = async (uid) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return; const patch = { reworkHomework: !Boolean(u.reworkHomework) }; Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch }); updateStatsAndDay10Banner(); renderDoorWorkspace(); };
+        window.doorSetFeesStatus = async (uid, feesStatus) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return; const patch = { feesStatus }; Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch }); updateStatsAndDay10Banner(); renderDoorWorkspace(); };
+        window.resetAllMonthFeesUnpaid = () => { if (!isAdmin()) return; openConfirm("بدء شهر جديد", "تعيين كل الطلاب المعتمدين كـ (لم يدفع)؟", "تأكيد", async () => { for (const [id, u] of usersMap.entries()) { if (isActiveStudent(u)) { u.feesStatus = "unpaid"; u.feesPaid = 0; await enqueueOrRun({ type: "setUser", docId: id, data: { feesStatus: "unpaid", feesPaid: 0 } }); } } saveUsersCache(); updateStatsAndDay10Banner(); renderDoorWorkspace(); }); };
 
         function renderDoorWorkspace() {
             if (!isAdmin()) return;
-            const sq = (document.getElementById("door-search")?.value || "").trim().toLowerCase();
             const gf = document.getElementById("door-grade-filter")?.value || "";
+            const grp = document.getElementById("door-group-filter")?.value || "";
+            const firstNameQ = (document.getElementById("door-first-name-search")?.value || "").trim().toLowerCase();
+            const sq = (document.getElementById("door-search")?.value || "").trim().toLowerCase();
             const sf = document.getElementById("door-status-filter")?.value || "";
-            const students = Array.from(usersMap.values()).filter((u) => {
-                if (u.role === "admin") return false;
+
+            const activeStudents = Array.from(usersMap.values()).filter(isActiveStudent);
+            const students = activeStudents.filter((u) => {
                 if (gf && u.grade !== gf) return false;
-                if (sq && ![u.name, u.studentPhone, u.parentPhone].some((v) => String(v||"").toLowerCase().includes(sq))) return false;
+                if (grp && u.group !== grp) return false;
+                if (firstNameQ) {
+                    const firstName = String(u.name || "").trim().split(/\s+/)[0].toLowerCase();
+                    if (!firstName.startsWith(firstNameQ)) return false;
+                }
+                if (sq && ![u.name, u.studentPhone, u.parentPhone, u.email].some((v) => String(v||"").toLowerCase().includes(sq))) return false;
                 const isExtra = u.levelStatus === "added_level" || Number(u.strikesCount || 0) > STRIKE_EXTRA_THRESHOLD;
                 if (sf === "online" && !isUserOnline(u)) return false;
                 if (sf === "present" && u.attendanceStatus !== "present") return false;
@@ -1027,37 +996,40 @@
 
             document.getElementById("door-students-list").innerHTML = students.length ? students.map((u) => {
                 const online = isUserOnline(u);
+                const strikes = Number(u.strikesCount || 0);
                 return `<div class="bg-gray-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs">
-                    <div><strong>${escapeHtml(u.name)}</strong> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${online?"bg-emerald-100 text-emerald-800":"bg-gray-200"}">${online?"● فاتح الآن":"غير متصل"}</span> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${u.feesStatus==="paid"?"bg-emerald-100 text-emerald-800":"bg-rose-100 text-rose-800"}">${u.feesStatus==="paid"?"دفع":"لم يدفع"}</span><div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")} • عصيان: <strong>${Number(u.strikesCount||0)}</strong> • واجب: <strong>${u.reworkHomework?"إعادة":"مظبوط"}</strong></div></div>
+                    <div><strong>${escapeHtml(u.name)}</strong> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${online?"bg-emerald-100 text-emerald-800":"bg-gray-200"}">${online?"● فاتح الآن":"غير متصل"}</span> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${u.feesStatus==="paid"?"bg-emerald-100 text-emerald-800":"bg-rose-100 text-rose-800"}">${u.feesStatus==="paid"?"دفع":"لم يدفع"}</span><div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")} • عصيان: <strong>${strikes}</strong> • واجب: <strong>${u.reworkHomework?"إعادة":"مظبوط"}</strong></div></div>
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="window.doorRecordAttendance('${u.id}','present')" class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">حاضر</button>
                         <button type="button" onclick="window.doorRecordAttendance('${u.id}','absent')" class="px-2.5 py-1 rounded-xl bg-rose-600 text-white font-bold cursor-pointer">غائب</button>
                         <button type="button" onclick="window.doorAddStrike('${u.id}')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white font-bold cursor-pointer">+ عصا</button>
+                        ${strikes > 0 ? `<button type="button" onclick="window.doorResetStrikes('${u.id}')" class="px-2.5 py-1 rounded-xl bg-gray-600 text-white font-bold cursor-pointer">تصفير</button>` : ""}
                         <button type="button" onclick="window.doorToggleRework('${u.id}')" class="px-2.5 py-1 rounded-xl bg-orange-600 text-white font-bold cursor-pointer">إعادة واجب</button>
                         <button type="button" onclick="window.doorSetFeesStatus('${u.id}','paid')" class="px-2.5 py-1 rounded-xl bg-teal-700 text-white font-bold cursor-pointer">دفع</button>
                         <button type="button" onclick="window.doorSetFeesStatus('${u.id}','unpaid')" class="px-2.5 py-1 rounded-xl bg-gray-700 text-white font-bold cursor-pointer">لم يدفع</button>
+                        <button type="button" onclick="window.banUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-2.5 py-1 rounded-xl bg-red-900 text-white font-bold cursor-pointer">حظر</button>
                         <button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-2.5 py-1 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button>
                     </div>
                 </div>`;
-            }).join("") : `<div class="text-center text-gray-400 text-xs py-6">لا توجد نتائج.</div>`;
+            }).join("") : `<div class="text-center text-gray-400 text-xs py-6">لا توجد نتائج مطابقة للفلتر.</div>`;
 
-            const reworks = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && Boolean(u.reworkHomework));
+            const reworks = activeStudents.filter((u) => Boolean(u.reworkHomework));
             document.getElementById("eod-rework-list").innerHTML = reworks.length ? reworks.map((u) => { const wa = waLink(u.parentPhone, `السلام عليكم، مطلوب إعادة واجب الطالب ${u.name} (${u.grade||""}).`); return `<div class="bg-orange-50 border border-orange-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone||"-")}</strong></span>${wa?`<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>`:""}</div>`; }).join("") : `<p class="text-gray-400">لا يوجد.</p>`;
 
-            const unpaid = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.feesStatus !== "paid");
+            const unpaid = activeStudents.filter((u) => u.feesStatus !== "paid");
             document.getElementById("eod-unpaid-list").innerHTML = unpaid.length ? unpaid.map((u) => { const wa = waLink(u.parentPhone, `السلام عليكم، نذكركم بمصاريف الشهر للطالب ${u.name} (${u.grade||""}).`); return `<div class="bg-rose-50 border border-rose-300 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone||"-")}</strong></span><div class="flex gap-1.5"><button type="button" onclick="window.doorSetFeesStatus('${u.id}','paid')" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold cursor-pointer">تم الدفع</button>${wa?`<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>`:""}</div></div>`; }).join("") : `<p class="text-emerald-700 font-bold">الكل دفع.</p>`;
 
-            const absents = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.attendanceStatus === "absent");
+            const absents = activeStudents.filter((u) => u.attendanceStatus === "absent");
             document.getElementById("eod-absent-list").innerHTML = absents.length ? absents.map((u) => { const wa = waLink(u.parentPhone, `السلام عليكم، غياب الطالب ${u.name} اليوم (${u.grade||""}).`); return `<div class="bg-rose-50 border border-rose-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone||"-")}</strong></span>${wa?`<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>`:""}</div>`; }).join("") : `<p class="text-gray-400">لا يوجد.</p>`;
 
-            const extras = Array.from(usersMap.values()).filter((u) => u.role !== "admin" && (u.levelStatus === "added_level" || Number(u.strikesCount || 0) > STRIKE_EXTRA_THRESHOLD));
+            const extras = activeStudents.filter((u) => u.levelStatus === "added_level" || Number(u.strikesCount || 0) > STRIKE_EXTRA_THRESHOLD);
             document.getElementById("eod-extra-list").innerHTML = extras.length ? extras.map((u) => `<div class="bg-amber-50 border border-khedive-gold/40 rounded-xl p-2 flex justify-between"><span><strong>${escapeHtml(u.name)}</strong> • ${escapeHtml(u.grade||"")}</span><strong>إضافي رقم ${Number(u.extraSessionsCount||1)}</strong></div>`).join("") : `<p class="text-gray-400">لا يوجد.</p>`;
         }
 
-        window.copyReworkReport = () => { const a = Array.from(usersMap.values()).filter((u)=>u.role!=="admin"&&Boolean(u.reworkHomework)); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
-        window.copyUnpaidReport = () => { const a = Array.from(usersMap.values()).filter((u)=>u.role!=="admin"&&u.feesStatus!=="paid"); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
-        window.copyAbsentReport = () => { const a = Array.from(usersMap.values()).filter((u)=>u.role!=="admin"&&u.attendanceStatus==="absent"); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
-        window.copyExtraReport = () => { const a = Array.from(usersMap.values()).filter((u)=>u.role!=="admin"&&(u.levelStatus==="added_level"||Number(u.strikesCount||0)>STRIKE_EXTRA_THRESHOLD)); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | مرة ${u.extraSessionsCount||1}`).join("\n")); showToast("تم النسخ.", "success"); };
+        window.copyReworkReport = () => { const a = Array.from(usersMap.values()).filter((u)=>isActiveStudent(u)&&Boolean(u.reworkHomework)); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
+        window.copyUnpaidReport = () => { const a = Array.from(usersMap.values()).filter((u)=>isActiveStudent(u)&&u.feesStatus!=="paid"); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
+        window.copyAbsentReport = () => { const a = Array.from(usersMap.values()).filter((u)=>isActiveStudent(u)&&u.attendanceStatus==="absent"); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
+        window.copyExtraReport = () => { const a = Array.from(usersMap.values()).filter((u)=>isActiveStudent(u)&&(u.levelStatus==="added_level"||Number(u.strikesCount||0)>STRIKE_EXTRA_THRESHOLD)); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | مرة ${u.extraSessionsCount||1}`).join("\n")); showToast("تم النسخ.", "success"); };
 
         window.switchMainTab = (tab) => {
             if (!isApproved() || isBanned()) return;
@@ -1081,3 +1053,4 @@
     </script>
 </body>
 </html>
+ط
