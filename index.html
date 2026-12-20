@@ -369,6 +369,25 @@ body, .bg-white, header.sticky, #mobile-nav, input, select, textarea { transitio
 a, button { transition-property:transform, filter, box-shadow, background-color, color, opacity; transition-duration:.2s; }
 button:active { transform:scale(.97); }
 </style>
+
+<style id="khedive-v8">
+/* ===== v8: إصلاح الرمش — إيقاف الحركات الثقيلة المستمرة والـ blur ===== */
+header.royal-gradient, header.sticky { animation:none !important; backdrop-filter:none !important; }
+body { background-attachment:scroll !important; }
+div:has(> #tab-feed-btn), #toast-container > div, #auth-screen > div { backdrop-filter:none !important; }
+header.sticky, #mobile-nav { will-change:transform; transform:translateZ(0); }
+.gold-gradient { animation:none !important; } .gold-gradient:hover { animation:khShine 1.4s linear 1 !important; }
+#welcome-card::after { animation-iteration-count:2 !important; }
+/* ===== v8: انتقالات اتجاهية بين التبويبات ===== */
+@keyframes khSlide { from { opacity:0; transform:translateX(var(--sx,-18px)) scale(.99); } to { opacity:1; transform:none; } }
+div:has(> #tab-feed-btn) { transition:box-shadow .3s ease, border-color .3s ease; }
+html.kh-scrolled div:has(> #tab-feed-btn) { box-shadow:0 12px 26px -14px rgba(42,6,12,.55); }
+.kh-key { font-size:.6rem; opacity:.55; margin-right:.3rem; }
+</style>
+<style id="khedive-v9">
+/* v9: إصلاح وميض شاشة الدخول — الحركة كانت بتتكرر كل 0.6 ثانية */
+#auth-screen, #app-screen:not(.hidden) { animation:khFade .6s ease 1 both !important; animation-iteration-count:1 !important; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-khedive-surface text-gray-900 pb-16 lg:pb-0">
 
@@ -1893,6 +1912,34 @@ button:active { transform:scale(.97); }
                 requestAnimationFrame(step);
             };
             document.querySelectorAll(".kpi-num").forEach((el) => new MutationObserver(() => count(el)).observe(el, { childList: true, characterData: true, subtree: true }));
+        })();
+
+
+        /* ================= v8: منع إعادة الرسم الزائدة (سبب الرمش) + انتقالات اتجاهية ================= */
+        (function () {
+            const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+            ["door-students-list", "posts-feed-container", "homework-list-container", "chat-messages-list", "eod-rework-list", "eod-unpaid-list", "eod-absent-list", "eod-extra-list", "admin-accounts-list", "admin-panel-approvals"].forEach((id) => {
+                const el = document.getElementById(id); if (!el) return;
+                Object.defineProperty(el, "innerHTML", { configurable: true, get() { return d.get.call(this); }, set(v) { v = String(v); if (this.__khLast === v && this.childNodes.length) return; this.__khLast = v; d.set.call(this, v); } });
+            });
+            /* اتجاه الانزلاق حسب ترتيب التبويب */
+            const order = ["feed", "schedules", "door", "homework", "chat"]; let prev = "feed";
+            const _sw = window.switchMainTab;
+            window.switchMainTab = (tab) => {
+                const dir = order.indexOf(tab) >= order.indexOf(prev) ? -1 : 1;
+                document.documentElement.style.setProperty("--sx", dir * 22 + "px");
+                if (tab !== prev) prev = (tab === "door" && !isAdmin()) ? prev : tab;
+                _sw(tab);
+            };
+            /* ظل لشريط التبويبات عند النزول */
+            window.addEventListener("scroll", () => document.documentElement.classList.toggle("kh-scrolled", scrollY > 80), { passive: true });
+            /* اختصارات: 1-5 للتبويبات، "/" للبحث */
+            document.addEventListener("keydown", (e) => {
+                if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+                const map = { 1: "feed", 2: "schedules", 3: "homework", 4: "chat" };
+                if (map[e.key]) window.switchMainTab(map[e.key]);
+                if (e.key === "/") { e.preventDefault(); (document.getElementById("door-section")?.offsetParent ? document.getElementById("door-search") : document.getElementById("posts-search"))?.focus(); }
+            });
         })();
 
         populateGradeSelects(); renderSchedulesCards(); applyLogos(); updateSyncBadge();
