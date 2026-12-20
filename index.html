@@ -2,12 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2a060c">
     <title>منصة الخديوي التعليمية | م/ علي صابر علي جبر</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -38,7 +39,305 @@
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #c8b273; border-radius: 999px; }
+
+        /* ================= تحسينات الشكل الجديد (إضافات فقط) ================= */
+        :root {
+            --kh-burgundy: #4a0e17;
+            --kh-burgundy-dark: #2a060c;
+            --kh-gold: #d4af37;
+            --kh-gold-light: #f4dc87;
+            --kh-ivory: #fbf7ee;
+            --kh-shadow: 0 1px 2px rgba(42,6,12,.06), 0 10px 28px -14px rgba(42,6,12,.28);
+        }
+        body {
+            background-color: #f3efe6;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(212,175,55,.10) 0, transparent 38%),
+                radial-gradient(circle at 92% 92%, rgba(104,20,34,.08) 0, transparent 42%);
+            background-attachment: fixed;
+        }
+        /* نقشة زخرفية خفيفة على كل التدرجات الملكية */
+        .royal-gradient {
+            background-image:
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><path d='M22 4l4 8 8 4-8 4-4 8-4-8-8-4 8-4z' fill='none' stroke='%23d4af37' stroke-opacity='.10' stroke-width='1'/></svg>"),
+                linear-gradient(135deg, #2a060c 0%, #4a0e17 55%, #681422 100%);
+        }
+        .gold-gradient { box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+
+        /* الشاشة الأولى */
+        #auth-screen {
+            background:
+                radial-gradient(ellipse at top, rgba(212,175,55,.20), transparent 55%),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M30 6l6 12 12 6-12 6-6 12-6-12-12-6 12-6z' fill='none' stroke='%23d4af37' stroke-opacity='.12' stroke-width='1'/></svg>"),
+                linear-gradient(160deg, #1d0408 0%, #3a0a12 50%, #5a1020 100%);
+        }
+        #auth-screen > div { box-shadow: 0 30px 70px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(212,175,55,.35); }
+        .auth-logo-ring {
+            position: relative;
+        }
+        .auth-logo-ring::after {
+            content: ""; position: absolute; inset: -7px; border-radius: 999px;
+            border: 1px dashed rgba(244,220,135,.55);
+        }
+        .gold-rule {
+            height: 2px; border: 0; margin: 10px auto 0; width: 120px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* الهيدر */
+        header.sticky { backdrop-filter: blur(10px); box-shadow: 0 8px 26px -10px rgba(0,0,0,.55); }
+        header.sticky::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+            background: linear-gradient(90deg, transparent, #f4dc87, transparent);
+        }
+
+        /* الكروت */
+        #main-workspace .bg-white.rounded-2xl,
+        #main-workspace article.bg-white {
+            box-shadow: var(--kh-shadow);
+            border-color: rgba(212,175,55,.28);
+        }
+        #main-workspace aside .bg-white.rounded-2xl:first-child { border-top: 3px solid var(--kh-gold); }
+        #posts-feed-container article { border-right: 4px solid var(--kh-gold); }
+        #homework-list-container > div { border-right: 4px solid #c2410c; box-shadow: var(--kh-shadow); }
+        #schedules-cards-container > div { background: var(--kh-ivory); border-color: rgba(212,175,55,.35); }
+
+        /* التبويبات */
+        #tab-feed-btn, #tab-schedules-btn, #tab-door-btn, #tab-homework-btn, #tab-chat-btn { transition: background .2s, color .2s, transform .15s; }
+        #tab-feed-btn:active, #tab-schedules-btn:active, #tab-door-btn:active, #tab-homework-btn:active, #tab-chat-btn:active { transform: scale(.97); }
+
+        /* حقول الإدخال */
+        input:not([type="checkbox"]), select, textarea { transition: border-color .15s, box-shadow .15s; }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--kh-gold) !important;
+            box-shadow: 0 0 0 3px rgba(212,175,55,.25);
+        }
+        button:focus-visible, a:focus-visible { outline: 2px solid var(--kh-gold); outline-offset: 2px; }
+        button { transition: transform .12s, filter .15s, box-shadow .15s; }
+        button:active { transform: translateY(1px) scale(.985); }
+        button:hover { filter: brightness(1.06); }
+
+        /* بطاقة الترحيب */
+        #welcome-card {
+            position: relative; overflow: hidden;
+            border-radius: 1.25rem; padding: 1.1rem 1.25rem;
+            color: #fff; border: 1px solid rgba(212,175,55,.55);
+            box-shadow: 0 18px 40px -22px rgba(42,6,12,.8);
+        }
+        #welcome-card::before {
+            content: ""; position: absolute; left: -40px; top: -40px; width: 160px; height: 160px; border-radius: 999px;
+            background: radial-gradient(circle, rgba(244,220,135,.35), transparent 70%);
+        }
+        #welcome-card .welcome-logo { width: 54px; height: 54px; }
+        .welcome-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+            background: rgba(0,0,0,.28); border: 1px solid rgba(244,220,135,.4); color: #f4dc87;
+        }
+
+        /* الشات */
+        #chat-messages-list > div { box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+
+        /* الإشعارات */
+        #toast-container > div { animation: toastIn .25s ease-out; transition: opacity .3s; border: 1px solid rgba(212,175,55,.45); }
+        @keyframes toastIn { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+        /* الشريط السفلي للموبايل */
+        nav.fixed { backdrop-filter: blur(10px); padding-bottom: calc(.375rem + env(safe-area-inset-bottom, 0px)); }
+
+        /* النوافذ */
+        .fixed.inset-0 > div[class*="rounded-3xl"] { box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
+
+        /* اللوجو */
+        img[data-khedive-logo="true"] { background: #2a060c; }
+
+
+        /* ================= الطبقة الاحترافية v3 ================= */
+        :root { --kh-line:#e9e1cf; --kh-card:#ffffff; --kh-ink:#2b1a1d; }
+        body { background-color:#f4f0e7; letter-spacing:.005em; }
+        h1,h2,h3,h4 { letter-spacing:0; }
+        #main-workspace .bg-white.rounded-2xl, #main-workspace article.bg-white { border-radius:1.15rem; border-color:var(--kh-line); }
+
+        /* شريط التبويبات يثبت أعلى الصفحة */
+        div:has(> #tab-feed-btn) { position:sticky; top:4.4rem; z-index:30; backdrop-filter:blur(10px); background:rgba(255,255,255,.92) !important; border-color:var(--kh-line) !important; }
+        #tab-feed-btn, #tab-schedules-btn, #tab-door-btn, #tab-homework-btn, #tab-chat-btn { border-radius:.8rem; }
+        #tab-feed-btn.royal-gradient, #tab-schedules-btn.royal-gradient, #tab-door-btn.royal-gradient, #tab-homework-btn.royal-gradient, #tab-chat-btn.royal-gradient { box-shadow:0 8px 18px -10px rgba(74,14,23,.8), inset 0 0 0 1px rgba(212,175,55,.35); }
+
+        /* عناوين الأقسام بشريط ذهبي */
+        #schedules-section h3, #door-section h3, #door-section h4 { position:relative; padding-right:.8rem; }
+        #schedules-section h3::before, #door-section h3::before, #door-section h4::before { content:""; position:absolute; right:0; top:15%; bottom:15%; width:4px; border-radius:4px; background:linear-gradient(#f4dc87,#b68e1f); }
+
+        /* بطاقات الإحصاء */
+        .kpi { position:relative; overflow:hidden; border-radius:1.1rem; padding:.85rem .9rem; background:var(--kh-card); border:1px solid var(--kh-line); box-shadow:var(--kh-shadow); display:flex; align-items:center; gap:.7rem; }
+        .kpi::after { content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:4px; background:var(--kpi,#d4af37); }
+        .kpi-ic { width:2.5rem; height:2.5rem; border-radius:.85rem; display:flex; align-items:center; justify-content:center; font-size:1rem; color:#fff; background:var(--kpi,#d4af37); flex-shrink:0; }
+        .kpi-num { font-size:1.35rem; font-weight:900; line-height:1; color:var(--kh-ink); }
+        .kpi-lbl { font-size:.68rem; font-weight:800; color:#7a6a63; margin-top:.2rem; }
+
+        /* إعلان الإدارة */
+        #announcement-banner { border-radius:1.1rem; border:1px solid rgba(212,175,55,.55); background:linear-gradient(135deg,#fff8e1,#fdf0c4); color:#4a0e17; padding:.8rem 1rem; display:flex; gap:.7rem; align-items:flex-start; box-shadow:var(--kh-shadow); }
+        #announcement-banner .ann-ic { width:2.3rem; height:2.3rem; border-radius:999px; background:linear-gradient(135deg,#4a0e17,#681422); color:#f4dc87; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+        /* بطاقة الطالب في تبويب الباب */
+        .door-card { border:1px solid var(--kh-line); background:linear-gradient(180deg,#fff,#fcfaf4); border-radius:1.05rem; padding:.8rem; display:flex; flex-direction:column; gap:.6rem; }
+        .door-card.is-present { border-right:4px solid #059669; } .door-card.is-absent { border-right:4px solid #e11d48; }
+        .door-head { display:flex; align-items:center; gap:.65rem; min-width:0; }
+        .door-avatar { width:2.6rem; height:2.6rem; border-radius:999px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:900; color:#f4dc87; background:linear-gradient(135deg,#2a060c,#681422); box-shadow:0 0 0 2px #fff, 0 0 0 3px rgba(212,175,55,.6); position:relative; }
+        .door-avatar.on::after { content:""; position:absolute; bottom:-1px; left:-1px; width:.7rem; height:.7rem; border-radius:999px; background:#10b981; border:2px solid #fff; }
+        .chip { display:inline-flex; align-items:center; gap:.25rem; padding:.1rem .55rem; border-radius:999px; font-size:.64rem; font-weight:800; }
+        .chip.ok { background:#d1fae5; color:#065f46; } .chip.bad { background:#ffe4e6; color:#9f1239; } .chip.warn { background:#fef3c7; color:#92400e; } .chip.mute { background:#eceae6; color:#57534e; } .chip.gold { background:#fbeebf; color:#6b4e0a; }
+        .rate-bar { height:6px; border-radius:99px; background:#ece6d6; overflow:hidden; } .rate-bar > i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#10b981,#34d399); }
+        .dbtn { display:inline-flex; align-items:center; gap:.3rem; padding:.34rem .7rem; border-radius:.75rem; font-weight:800; font-size:.7rem; color:#fff; cursor:pointer; white-space:nowrap; }
+        .dbtn.ok { background:#059669; } .dbtn.bad { background:#e11d48; } .dbtn.warn { background:#d97706; } .dbtn.dark { background:#44403c; } .dbtn.teal { background:#0f766e; } .dbtn.ora { background:#ea580c; } .dbtn.wine { background:#7f1d1d; } .dbtn.gold { background:linear-gradient(135deg,#b68e1f,#d4af37); color:#2a060c; } .dbtn.sky { background:#0369a1; }
+        .door-actions { display:flex; flex-wrap:wrap; gap:.35rem; }
+        .door-sep { width:1px; background:#e5ddc9; margin:0 .1rem; }
+
+        .empty-state { text-align:center; padding:2rem 1rem; color:#9a8c84; font-size:.78rem; font-weight:700; }
+        .empty-state i { display:block; font-size:1.8rem; margin-bottom:.5rem; color:#d9c78a; }
+
+        /* بوست مثبت */
+        article.is-pinned { background:linear-gradient(180deg,#fffaf0,#fff) !important; box-shadow:0 0 0 1px rgba(212,175,55,.55), var(--kh-shadow) !important; }
+        .pin-tag { font-size:.62rem; font-weight:900; color:#6b4e0a; background:#fbeebf; padding:.1rem .5rem; border-radius:99px; }
+
+        /* شريط الموبايل السفلي */
+        #mobile-nav { padding-top:.25rem; }
+        #mobile-nav .mnav-btn { display:flex; flex-direction:column; align-items:center; gap:.15rem; padding:.3rem .5rem; border-radius:.8rem; color:#e8d9c8; min-width:3.6rem; }
+        #mobile-nav .mnav-btn i { font-size:1rem; }
+        #mobile-nav .mnav-btn.active { color:#f4dc87; background:rgba(212,175,55,.16); box-shadow:inset 0 0 0 1px rgba(212,175,55,.4); }
+
+        .theme-btn { width:2.2rem; height:2.2rem; border-radius:999px; background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.18); color:#f4dc87; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+
+        /* ================= الوضع الليلي ================= */
+        html.dark body { background-color:#12070a; color:#eadfd6; background-image:radial-gradient(circle at 12% 8%, rgba(212,175,55,.07) 0, transparent 38%); }
+        html.dark { --kh-line:#3a2329; --kh-card:#1d0f13; --kh-ink:#f3e9df; --kh-shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7); }
+        html.dark .bg-white, html.dark .kpi, html.dark .door-card { background:#1d0f13 !important; }
+        html.dark .door-card { background:linear-gradient(180deg,#1f1014,#1a0d11) !important; }
+        html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-khedive-surface, html.dark .bg-gray-50\/50 { background:#27141a !important; }
+        html.dark .bg-amber-50, html.dark .bg-amber-50\/70, html.dark .bg-amber-50\/80, html.dark .bg-amber-50\/50 { background:#2c1b12 !important; }
+        html.dark .bg-emerald-50 { background:#0f2a22 !important; } html.dark .bg-rose-50 { background:#2d1218 !important; } html.dark .bg-orange-50 { background:#2e1c0e !important; }
+        html.dark .border, html.dark .border-gray-200, html.dark .border-gray-300, html.dark .border-gray-100 { border-color:#3a2329 !important; }
+        html.dark .text-gray-900, html.dark .text-gray-800, html.dark .text-gray-700, html.dark .text-gray-600 { color:#e6dcd3 !important; }
+        html.dark .text-gray-500, html.dark .text-gray-400 { color:#a89b92 !important; }
+        html.dark .text-khedive-burgundy { color:#f4dc87 !important; }
+        html.dark input, html.dark select, html.dark textarea { background:#27141a !important; color:#f1e8e0 !important; border-color:#4a2c34 !important; }
+        html.dark div:has(> #tab-feed-btn) { background:rgba(29,15,19,.92) !important; }
+        html.dark #announcement-banner { background:linear-gradient(135deg,#2c1b12,#26160f); color:#f4dc87; }
+        html.dark .chip.ok, html.dark .bg-emerald-100 { background:#12382c !important; color:#6ee7b7 !important; }
+        html.dark .chip.bad, html.dark .bg-rose-100 { background:#42151f !important; color:#fda4af !important; }
+        html.dark .chip.warn, html.dark .bg-amber-100 { background:#43300f !important; color:#fcd34d !important; }
+        html.dark .chip.mute, html.dark .bg-gray-200 { background:#33242a !important; color:#cfc3ba !important; }
+        html.dark .chip.gold { background:#3d3112 !important; color:#f4dc87 !important; }
+        html.dark .door-avatar { box-shadow:0 0 0 2px #1d0f13, 0 0 0 3px rgba(212,175,55,.6); }
+        html.dark .rate-bar { background:#33242a; }
+        html.dark article.is-pinned { background:linear-gradient(180deg,#2a1b10,#1d0f13) !important; }
+        html.dark .kpi-lbl { color:#a89b92; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
+    <script>try{if(localStorage.getItem("khedive_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+
+<style id="khedive-v4">
+/* ===== v4: قفل الباب عن الطلاب (واجهة) ===== */
+html:not(.is-admin) #tab-door-btn, html:not(.is-admin) #mobile-door-btn, html:not(.is-admin) #door-section,
+html:not(.is-admin) #day10-unpaid-banner, html:not(.is-admin) #admin-kpi-row, html:not(.is-admin) #admin-tools-btn,
+html:not(.is-admin) #admin-tools-modal { display:none !important; }
+#admin-tools-btn { display:none; }
+html.is-admin #admin-tools-btn { display:inline-flex; }
+
+/* ===== v4: تحسين الشكل ===== */
+html { scroll-behavior:smooth; }
+::selection { background:#d4af37; color:#2a060c; }
+:focus-visible { outline:2px solid #d4af37; outline-offset:2px; border-radius:.6rem; }
+@keyframes khIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+#feed-section, #schedules-section, #door-section, #homework-section, #chat-section, #welcome-card, #admin-kpi-row { animation:khIn .35s ease both; }
+#main-workspace article.bg-white, .kpi, #homework-list-container > div { transition:transform .2s, box-shadow .2s; }
+#main-workspace article.bg-white:hover, .kpi:hover, #homework-list-container > div:hover { transform:translateY(-2px); box-shadow:0 16px 34px -16px rgba(42,6,12,.45); }
+header.sticky { background-image:linear-gradient(135deg, rgba(42,6,12,.96), rgba(74,14,23,.94)); }
+#toast-container > div { border:1px solid rgba(212,175,55,.45); backdrop-filter:blur(8px); border-radius:1rem; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); }
+#mobile-nav { margin:0 .5rem .5rem; border-radius:1.2rem; border:1px solid rgba(212,175,55,.5); box-shadow:0 14px 34px -10px rgba(0,0,0,.6); }
+::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-thumb { background:#c8b273; border-radius:99px; }
+#posts-search-wrap { position:relative; }
+#posts-search-wrap i { position:absolute; right:.9rem; top:50%; transform:translateY(-50%); color:#9e7c16; font-size:.8rem; }
+#posts-search { width:100%; padding:.6rem 2.3rem .6rem 1rem; border-radius:999px; border:1px solid rgba(212,175,55,.45); background:#fff; font-size:.75rem; font-weight:700; outline:none; }
+#to-top-btn { position:fixed; left:1rem; bottom:5.2rem; z-index:45; width:2.7rem; height:2.7rem; border-radius:999px; display:none; align-items:center; justify-content:center; cursor:pointer; background:linear-gradient(135deg,#b68e1f,#d4af37,#f4dc87); color:#2a060c; box-shadow:0 10px 24px -8px rgba(0,0,0,.55); border:0; }
+#to-top-btn.show { display:flex; }
+@media (min-width:1024px) { #to-top-btn { bottom:1.5rem; } }
+#commit-badge { margin-top:.6rem; padding:.55rem .7rem; border-radius:.9rem; font-size:.72rem; font-weight:900; text-align:center; border:1px solid; }
+/* ===== v4: أدوات الأدمن ===== */
+#admin-tools-modal { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:.5rem; }
+#admin-tools-modal.hidden { display:none !important; }
+.at-box { background:#fff; width:100%; max-width:46rem; max-height:92vh; border-radius:1.5rem; border:2px solid rgba(212,175,55,.6); display:flex; flex-direction:column; overflow:hidden; }
+.at-body { padding:1rem; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; }
+.at-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; }
+@media (min-width:640px) { .at-grid { grid-template-columns:repeat(6,1fr); } }
+.at-card { border-radius:1rem; padding:.6rem .3rem; text-align:center; background:#fcfaf4; border:1px solid #eadfbd; border-top:3px solid var(--c); display:flex; flex-direction:column; gap:.1rem; }
+.at-card i { color:var(--c); font-size:.9rem; } .at-card b { font-size:1.15rem; font-weight:900; } .at-card span { font-size:.6rem; font-weight:800; color:#6b7280; }
+.at-sec { border:1px solid #eadfbd; border-radius:1rem; padding:.8rem; background:#fffdf8; display:flex; flex-direction:column; gap:.6rem; }
+.at-sec h4 { font-size:.8rem; font-weight:900; color:#4a0e17; }
+.at-row { display:flex; flex-direction:column; gap:.25rem; }
+.at-btn { padding:.5rem .8rem; border-radius:.8rem; font-size:.72rem; font-weight:900; cursor:pointer; border:0; }
+.at-btn.gold { background:linear-gradient(135deg,#b68e1f,#d4af37,#f4dc87); color:#2a060c; } .at-btn.dark { background:#4a0e17; color:#f4dc87; }
+.at-btn.ok { background:#d1fae5; color:#065f46; } .at-btn.bad { background:#ffe4e6; color:#9f1239; }
+.at-sel { padding:.45rem .6rem; border-radius:.8rem; border:1px solid #d9cfae; font-size:.72rem; font-weight:800; background:#fff; }
+html.dark .at-box, html.dark .at-sec, html.dark .at-card, html.dark #posts-search { background:#1d0f13 !important; color:#eee; border-color:rgba(212,175,55,.3); }
+html.dark .at-sec h4 { color:#f4dc87; }
+</style>
+
+<style id="khedive-v5">
+/* v5: إصلاح عرض الصفحة (الأدمن) + منع القفز */
+html { scroll-behavior:auto !important; max-width:100%; overflow-x:clip; } body { max-width:100%; overflow-x:clip; }
+#main-workspace { grid-template-columns:minmax(0,1fr); }
+#main-workspace > * { min-width:0; max-width:100%; }
+@media (min-width:1024px) {
+  #main-workspace { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  html.is-admin #main-workspace > aside:last-child { display:none; }
+  html.is-admin #main-workspace > section { grid-column:span 9 / span 9 !important; }
+}
+#door-section .lg\:grid-cols-5 { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)) !important; }
+#door-section select, #door-section input { min-width:0; width:100%; }
+.door-card { min-width:0; overflow:hidden; } .door-actions { max-width:100%; }
+.dchips { display:flex; gap:.4rem; overflow-x:auto; padding:.15rem 0 .3rem; scrollbar-width:thin; }
+.dchip { white-space:nowrap; padding:.38rem .85rem; border-radius:999px; font-size:.7rem; font-weight:800; background:#f3ecd6; border:1px solid #e0d3a6; color:#4a0e17; cursor:pointer; }
+.dchip.on { background:#4a0e17; color:#f4dc87; border-color:#4a0e17; }
+html.dark .dchip { background:#2a1519; color:#f4dc87; border-color:rgba(212,175,55,.3); } html.dark .dchip.on { background:#d4af37; color:#2a060c; }
+.my-class-hero { border-radius:1.1rem; padding:.9rem 1rem; color:#fff; display:flex; gap:.8rem; align-items:center; }
+.my-class-hero i { font-size:1.4rem; color:#f4dc87; }
+</style>
+
+<style id="khedive-v6">
+/* ===== v6: زخرفة إسلامية جديدة بدل النجمة القديمة + حركة ===== */
+.royal-gradient { background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><g fill='none' stroke='%23d4af37' stroke-opacity='.24' stroke-width='1'><rect x='17' y='17' width='38' height='38'/><rect x='17' y='17' width='38' height='38' transform='rotate(45 36 36)'/><circle cx='36' cy='36' r='9'/><circle cx='0' cy='0' r='10'/><circle cx='72' cy='0' r='10'/><circle cx='0' cy='72' r='10'/><circle cx='72' cy='72' r='10'/></g><path d='M36 30l6 6-6 6-6-6z' fill='%23d4af37' fill-opacity='.22'/></svg>"), linear-gradient(135deg,#2a060c 0%,#4a0e17 55%,#681422 100%); background-size:72px 72px, auto; }
+header.royal-gradient { animation:khDrift 60s linear infinite; }
+#auth-screen { background:radial-gradient(ellipse at top, rgba(212,175,55,.22), transparent 55%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><g fill='none' stroke='%23d4af37' stroke-opacity='.24' stroke-width='1'><rect x='17' y='17' width='38' height='38'/><rect x='17' y='17' width='38' height='38' transform='rotate(45 36 36)'/><circle cx='36' cy='36' r='9'/><circle cx='0' cy='0' r='10'/><circle cx='72' cy='0' r='10'/><circle cx='0' cy='72' r='10'/><circle cx='72' cy='72' r='10'/></g><path d='M36 30l6 6-6 6-6-6z' fill='%23d4af37' fill-opacity='.22'/></svg>"), linear-gradient(160deg,#1d0408 0%,#3a0a12 50%,#5a1020 100%); background-size:auto,72px 72px,auto; animation:khDrift3 70s linear infinite; }
+@keyframes khDrift { to { background-position:72px 72px, 0 0; } }
+@keyframes khDrift3 { to { background-position:0 0, 72px 72px, 0 0; } }
+@keyframes khSpin { to { transform:rotate(360deg); } }
+@keyframes khShine { to { background-position:200% 0; } }
+@keyframes khPulse { 0%,100% { box-shadow:0 0 0 0 rgba(212,175,55,.55); } 50% { box-shadow:0 0 0 7px rgba(212,175,55,0); } }
+@keyframes khSweep { from { transform:translateX(-120%) skewX(-18deg); } to { transform:translateX(320%) skewX(-18deg); } }
+@keyframes khRpl { to { transform:scale(4); opacity:0; } }
+@keyframes khFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+.gold-gradient { background-image:linear-gradient(110deg,#b68e1f 0%,#d4af37 25%,#f9e9a3 50%,#d4af37 75%,#b68e1f 100%); background-size:200% 100%; background-repeat:repeat-x; animation:khShine 7s linear infinite; }
+.auth-logo-ring::after { animation:khSpin 22s linear infinite; }
+.auth-logo-ring { animation:khFloat 5s ease-in-out infinite; }
+#nav-pending-badge, #sync-queue-badge { animation:khPulse 2s infinite; }
+#welcome-card { position:relative; overflow:hidden; }
+#welcome-card::after { content:""; position:absolute; top:0; bottom:0; width:30%; background:linear-gradient(90deg,transparent,rgba(244,220,135,.22),transparent); animation:khSweep 6s ease-in-out infinite; pointer-events:none; }
+#auth-screen > div { backdrop-filter:blur(6px); }
+.rpl { position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0); animation:khRpl .6s ease-out; pointer-events:none; }
+.dbtn, .at-btn, .dchip { transition:transform .15s, filter .15s, box-shadow .15s; } .dbtn:hover, .at-btn:hover, .dchip:hover { transform:translateY(-1px); filter:brightness(1.07); box-shadow:0 8px 16px -8px rgba(0,0,0,.4); }
+#tab-feed-btn:hover i, #tab-schedules-btn:hover i, #tab-homework-btn:hover i, #tab-chat-btn:hover i, #tab-door-btn:hover i { animation:khFloat .7s ease; }
+#kh-progress { position:fixed; top:0; right:0; height:3px; width:0; z-index:200; background:linear-gradient(90deg,#f4dc87,#d4af37,#b68e1f); box-shadow:0 0 8px rgba(212,175,55,.7); }
+/* ===== v6: إصلاح زرار تسجيل الخروج (الهيدر بقى يلتف ومفيش حاجة تتقص) ===== */
+header.sticky > div { height:auto !important; min-height:4rem; flex-wrap:wrap; row-gap:.4rem; padding-top:.45rem; padding-bottom:.45rem; }
+header.sticky > div > div:last-child { flex-wrap:wrap; justify-content:flex-end; flex-shrink:1 !important; min-width:0; max-width:100%; }
+@media (max-width:640px) { #header-avatar + div, #sync-status-text { display:none; } }
+div:has(> #tab-feed-btn) { top:calc(var(--hdr,66px) + .35rem) !important; }
+#profile-logout-btn { margin-top:.7rem; width:100%; padding:.55rem; border-radius:.9rem; background:#dc2626; color:#fff; font-size:.75rem; font-weight:900; cursor:pointer; transition:filter .15s; } #profile-logout-btn:hover { filter:brightness(1.1); }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-khedive-surface text-gray-900 pb-16 lg:pb-0">
 
@@ -47,15 +346,16 @@
     <!-- شاشة الدخول والإنشاء -->
     <section id="auth-screen" class="min-h-screen flex items-center justify-center p-3 sm:p-6">
         <div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-khedive-gold/45 overflow-hidden">
-            <div class="royal-gradient px-5 py-6 text-center text-white border-b-2 border-khedive-gold/60">
-                <div class="w-24 h-24 mx-auto rounded-full p-1 gold-gradient shadow-xl mb-3">
+            <div class="royal-gradient px-5 py-7 text-center text-white border-b-2 border-khedive-gold/60">
+                <div class="auth-logo-ring w-28 h-28 mx-auto rounded-full p-1 gold-gradient shadow-xl mb-4">
                     <img data-khedive-logo="true" alt="شعار منصة الخديوي التعليمية" class="w-full h-full object-cover rounded-full bg-khedive-charcoal">
                 </div>
-                <h1 class="text-xl sm:text-2xl font-black text-khedive-gold">منصة الخديوي التعليمية</h1>
-                <p class="text-xs sm:text-sm text-gray-200 font-semibold mt-1">م/ علي صابر علي جبر • التاريخ والجغرافيا والدراسات الاجتماعية</p>
-                <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px]">
-                    <span class="px-3 py-1 rounded-full bg-black/35 border border-khedive-gold/40 text-khedive-goldLight font-bold">01065626600</span>
-                    <span class="px-3 py-1 rounded-full bg-black/35 border border-khedive-gold/40 text-amber-100 font-bold">منوف - أرض الشوربجي - أمام سنترال أبو شنب</span>
+                <h1 class="text-2xl sm:text-3xl font-black text-khedive-gold" style="font-family:'Reem Kufi','Cairo',sans-serif;letter-spacing:.5px">منصة الخديوي التعليمية</h1>
+                <hr class="gold-rule">
+                <p class="text-xs sm:text-sm text-gray-200 font-semibold mt-2.5">م/ علي صابر علي جبر • التاريخ والجغرافيا والدراسات الاجتماعية</p>
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px]">
+                    <span class="px-3 py-1 rounded-full bg-black/35 border border-khedive-gold/40 text-khedive-goldLight font-bold"><i class="fa-solid fa-phone ml-1"></i>01065626600</span>
+                    <span class="px-3 py-1 rounded-full bg-black/35 border border-khedive-gold/40 text-amber-100 font-bold"><i class="fa-solid fa-location-dot ml-1"></i>منوف - أرض الشوربجي - أمام سنترال أبو شنب</span>
                 </div>
             </div>
 
@@ -72,11 +372,10 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">كلمة المرور</label>
-                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-khedive-gold outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">كود الأدمن (اختياري)</label>
-                        <input type="password" id="login-admin-code" placeholder="اتركه فارغاً لحساب الطالب" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-khedive-gold outline-none text-sm">
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-khedive-gold outline-none text-sm">
+                            <button type="button" onclick="window.togglePass('login-password', this)" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-khedive-burgundy cursor-pointer" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
+                        </div>
                     </div>
                     <button type="submit" class="w-full py-3 rounded-xl royal-gradient text-khedive-gold font-black text-sm hover:opacity-95 transition shadow cursor-pointer">دخول إلى المنصة</button>
                 </form>
@@ -93,7 +392,10 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">كلمة المرور</label>
-                            <input type="password" id="signup-password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 outline-none text-sm">
+                            <div class="relative">
+                                <input type="password" id="signup-password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 outline-none text-sm">
+                                <button type="button" onclick="window.togglePass('signup-password', this)" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-khedive-burgundy cursor-pointer" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
+                            </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -116,10 +418,6 @@
                             <select id="signup-group" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs font-bold bg-white"></select>
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">كود تفعيل الأدمن (اختياري)</label>
-                        <input type="password" id="signup-admin-code" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 outline-none text-sm">
-                    </div>
                     <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-khedive-burgundyDark font-black text-sm cursor-pointer">إنشاء الحساب</button>
                 </form>
 
@@ -136,20 +434,22 @@
         <header class="sticky top-0 z-40 royal-gradient text-white shadow-lg border-b-2 border-khedive-gold/60">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-10 h-10 rounded-full p-0.5 gold-gradient shrink-0">
+                    <div class="w-11 h-11 rounded-full p-0.5 gold-gradient shrink-0">
                         <img data-khedive-logo="true" alt="شعار الخديوي" class="w-full h-full object-cover rounded-full bg-khedive-charcoal">
                     </div>
                     <div class="leading-tight truncate">
-                        <div class="text-sm sm:text-base font-black text-khedive-gold truncate">منصة الخديوي التعليمية</div>
+                        <div class="text-sm sm:text-base font-black text-khedive-gold truncate" style="font-family:'Reem Kufi','Cairo',sans-serif">منصة الخديوي التعليمية</div>
                         <div class="text-[10px] sm:text-[11px] text-gray-200 truncate">منوف - أرض الشوربجي - أمام سنترال أبو شنب</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" id="theme-toggle-btn" onclick="window.toggleTheme()" class="theme-btn" aria-label="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
                     <button type="button" id="sync-status-btn" onclick="window.flushOfflineQueue(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer">
                         <i id="sync-status-icon" class="fa-solid fa-wifi"></i>
                         <span id="sync-status-text">متصل</span>
                         <span id="sync-queue-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-300 text-khedive-burgundyDark text-[10px] font-black">0</span>
                     </button>
+                    <button type="button" id="admin-tools-btn" onclick="window.openAdminTools()" class="items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 border border-khedive-gold/50 text-khedive-goldLight font-extrabold text-xs cursor-pointer"><i class="fa-solid fa-chart-line"></i><span class="hidden md:inline">أدوات الأدمن</span></button>
                     <button type="button" id="nav-admin-btn" onclick="window.openAdminModal('approvals')" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full gold-gradient text-khedive-burgundyDark font-extrabold text-xs shadow cursor-pointer">
                         <i class="fa-solid fa-user-shield"></i>
                         <span class="hidden md:inline">إدارة الحسابات</span>
@@ -188,6 +488,7 @@
         <!-- انتظار الموافقة -->
         <div id="pending-approval-banner" class="hidden max-w-2xl w-full mx-auto my-8 px-4">
             <div class="bg-white rounded-3xl shadow-lg border-2 border-khedive-gold/60 p-6 text-center space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-full gold-gradient text-khedive-burgundyDark flex items-center justify-center text-xl"><i class="fa-solid fa-hourglass-half"></i></div>
                 <h2 class="text-xl font-black text-khedive-burgundy">حسابك قيد مراجعة الأدمن</h2>
                 <p class="text-sm text-gray-600">مرحباً <strong id="pending-user-name"></strong> — <span id="pending-user-grade"></span> • <span id="pending-user-group"></span></p>
                 <button type="button" onclick="window.handleLogout()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold cursor-pointer">تسجيل خروج</button>
@@ -222,6 +523,10 @@
                                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><div id="student-month-present" class="text-sm font-black text-emerald-800">0</div><div class="text-[10px] font-bold">حضور الشهر</div></div>
                                 <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><div id="student-month-absent" class="text-sm font-black text-rose-800">0</div><div class="text-[10px] font-bold">غياب الشهر</div></div>
                             </div>
+                            <div class="bg-gray-50 border rounded-xl p-2.5 space-y-1.5">
+                                <div class="flex justify-between"><span class="font-bold">نسبة الحضور:</span><span id="student-att-rate-text" class="font-black text-emerald-700">—</span></div>
+                                <div class="rate-bar"><i id="student-att-rate-bar" style="width:0%"></i></div>
+                            </div>
                             <div class="bg-amber-50/70 border border-khedive-gold/40 rounded-xl p-2.5 space-y-1">
                                 <div class="flex justify-between"><span class="font-bold">فلوس الشهر:</span><span id="student-fees-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black"></span></div>
                                 <div id="student-fees-detail" class="text-[11px] text-gray-700"></div>
@@ -240,6 +545,40 @@
 
             <!-- العمود الأوسط -->
             <section class="lg:col-span-6 space-y-4 min-w-0">
+                <!-- بطاقة الترحيب -->
+                <div id="welcome-card" class="royal-gradient flex items-center gap-3.5">
+                    <div class="welcome-logo rounded-full p-0.5 gold-gradient shrink-0">
+                        <img data-khedive-logo="true" alt="شعار الخديوي" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div class="min-w-0 relative">
+                        <div id="welcome-title" class="text-base sm:text-lg font-black text-khedive-gold truncate" style="font-family:'Reem Kufi','Cairo',sans-serif">أهلاً بك</div>
+                        <div id="welcome-date" class="text-[11px] text-gray-200 font-semibold"></div>
+                        <div class="mt-1.5 flex flex-wrap gap-1.5">
+                            <span class="welcome-chip"><i class="fa-solid fa-landmark"></i>تاريخ</span>
+                            <span class="welcome-chip"><i class="fa-solid fa-earth-africa"></i>جغرافيا</span>
+                            <span class="welcome-chip"><i class="fa-solid fa-people-group"></i>دراسات اجتماعية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إعلان الإدارة -->
+                <div id="announcement-banner" class="hidden">
+                    <div class="ann-ic"><i class="fa-solid fa-bullhorn"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] font-black opacity-80">إعلان من الإدارة</div>
+                        <div id="announcement-text" class="text-sm font-bold leading-relaxed whitespace-pre-line"></div>
+                    </div>
+                    <button type="button" id="announcement-edit-btn" onclick="window.openAnnouncementModal()" class="hidden dbtn dark"><i class="fa-solid fa-pen"></i>تعديل</button>
+                </div>
+
+                <!-- لوحة مؤشرات الأدمن -->
+                <div id="admin-kpi-row" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="kpi" style="--kpi:#4a0e17"><div class="kpi-ic"><i class="fa-solid fa-user-graduate"></i></div><div><div id="kpi-total" class="kpi-num">0</div><div class="kpi-lbl">إجمالي الطلاب</div></div></div>
+                    <div class="kpi" style="--kpi:#059669"><div class="kpi-ic"><i class="fa-solid fa-user-check"></i></div><div><div id="kpi-present" class="kpi-num">0</div><div class="kpi-lbl">حاضر اليوم</div></div></div>
+                    <div class="kpi" style="--kpi:#e11d48"><div class="kpi-ic"><i class="fa-solid fa-user-xmark"></i></div><div><div id="kpi-absent" class="kpi-num">0</div><div class="kpi-lbl">غائب اليوم</div></div></div>
+                    <div class="kpi" style="--kpi:#d97706"><div class="kpi-ic"><i class="fa-solid fa-sack-dollar"></i></div><div><div id="kpi-unpaid" class="kpi-num">0</div><div class="kpi-lbl">لم يدفع الشهر</div></div></div>
+                </div>
+
                 <div id="day10-unpaid-banner" class="hidden bg-rose-900 text-white rounded-2xl p-4 shadow-lg border-2 border-khedive-gold flex flex-wrap items-center justify-between gap-3">
                     <div class="text-xs sm:text-sm">
                         <div class="font-black text-khedive-gold"><i class="fa-solid fa-bell ml-1"></i> تنبيه يوم 10 في الشهر: قائمة المتأخرين عن الدفع</div>
@@ -249,11 +588,11 @@
                 </div>
 
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-1.5 grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-                    <button type="button" id="tab-feed-btn" onclick="window.switchMainTab('feed')" class="py-2.5 px-2 rounded-xl text-xs font-black royal-gradient text-khedive-gold cursor-pointer">المنشورات</button>
-                    <button type="button" id="tab-schedules-btn" onclick="window.switchMainTab('schedules')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer">المواعيد والمراجعة</button>
-                    <button type="button" id="tab-door-btn" onclick="window.switchMainTab('door')" class="hidden py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer">الباب والتقارير</button>
-                    <button type="button" id="tab-homework-btn" onclick="window.switchMainTab('homework')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer">الواجبات</button>
-                    <button type="button" id="tab-chat-btn" onclick="window.switchMainTab('chat')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer">الشات <span id="tab-chat-count" class="px-1.5 rounded-full bg-amber-100 text-khedive-burgundy text-[10px]">0</span></button>
+                    <button type="button" id="tab-feed-btn" onclick="window.switchMainTab('feed')" class="py-2.5 px-2 rounded-xl text-xs font-black royal-gradient text-khedive-gold cursor-pointer"><i class="fa-regular fa-newspaper ml-1"></i>المنشورات</button>
+                    <button type="button" id="tab-schedules-btn" onclick="window.switchMainTab('schedules')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-regular fa-calendar-days ml-1"></i>المواعيد والمراجعة</button>
+                    <button type="button" id="tab-door-btn" onclick="window.switchMainTab('door')" class="hidden py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-solid fa-door-open ml-1"></i>الباب والتقارير</button>
+                    <button type="button" id="tab-homework-btn" onclick="window.switchMainTab('homework')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-solid fa-book-open ml-1"></i>الواجبات</button>
+                    <button type="button" id="tab-chat-btn" onclick="window.switchMainTab('chat')" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-700 cursor-pointer"><i class="fa-regular fa-comments ml-1"></i>الشات <span id="tab-chat-count" class="px-1.5 rounded-full bg-amber-100 text-khedive-burgundy text-[10px]">0</span></button>
                 </div>
 
                 <!-- 1. المنشورات -->
@@ -265,7 +604,7 @@
                                 <select id="post-grade-select" class="bg-gray-100 text-xs font-bold px-3 py-2 rounded-xl border outline-none">
                                     <option value="عام للجميع">عام للجميع</option>
                                 </select>
-                                <button type="submit" class="px-5 py-2 rounded-xl royal-gradient text-khedive-gold font-black text-xs cursor-pointer">نشر البوست</button>
+                                <button type="submit" class="px-5 py-2 rounded-xl royal-gradient text-khedive-gold font-black text-xs cursor-pointer"><i class="fa-regular fa-paper-plane ml-1"></i>نشر البوست</button>
                             </div>
                         </form>
                     </div>
@@ -328,7 +667,20 @@
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                             <button type="button" onclick="window.resetDoorFilters()" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 font-bold text-gray-700 cursor-pointer">إعادة ضبط الفلتر</button>
-                            <button type="button" onclick="window.resetAllMonthFeesUnpaid()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-khedive-burgundy font-black cursor-pointer">بدء شهر جديد (غير مدفوع)</button>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="window.resetDayAttendance()" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-black cursor-pointer"><i class="fa-regular fa-sun ml-1"></i>بدء يوم جديد</button>
+                                <button type="button" onclick="window.exportStudentsCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-black cursor-pointer"><i class="fa-solid fa-file-excel ml-1"></i>تصدير Excel</button>
+                                <button type="button" onclick="window.resetAllMonthFeesUnpaid()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-khedive-burgundy font-black cursor-pointer">بدء شهر جديد (غير مدفوع)</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span id="door-count" class="font-bold text-gray-500"></span>
+                            <select id="door-sort" onchange="window.renderDoorWorkspace()" class="px-3 py-1.5 rounded-xl border text-xs font-bold bg-white">
+                                <option value="name">ترتيب: الاسم</option>
+                                <option value="strikes">ترتيب: الأكثر عصياناً</option>
+                                <option value="absent">ترتيب: الأكثر غياباً</option>
+                                <option value="unpaid">ترتيب: غير الدافعين أولاً</option>
+                            </select>
                         </div>
                         <div id="door-students-list" class="space-y-2.5"></div>
                     </div>
@@ -399,7 +751,7 @@
             <!-- العمود الأيسر -->
             <aside class="lg:col-span-3 space-y-4 lg:sticky lg:top-20">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 text-center space-y-2.5">
-                    <div class="w-16 h-16 mx-auto rounded-full p-0.5 gold-gradient">
+                    <div class="w-20 h-20 mx-auto rounded-full p-0.5 gold-gradient">
                         <img data-khedive-logo="true" alt="م/ علي صابر علي جبر" class="w-full h-full object-cover rounded-full bg-khedive-charcoal">
                     </div>
                     <h3 class="font-black text-sm text-khedive-burgundy">م/ علي صابر علي جبر</h3>
@@ -411,12 +763,12 @@
         </main>
 
         <!-- شريط سفلي للموبايل -->
-        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 royal-gradient border-t border-khedive-gold/50 px-1 py-1.5 flex justify-around text-white text-[10px] font-bold">
-            <button type="button" onclick="window.switchMainTab('feed')" class="py-1 px-2 cursor-pointer">المنشورات</button>
-            <button type="button" onclick="window.switchMainTab('schedules')" class="py-1 px-2 cursor-pointer">المواعيد</button>
-            <button type="button" id="mobile-door-btn" onclick="window.switchMainTab('door')" class="hidden py-1 px-2 cursor-pointer">الباب</button>
-            <button type="button" onclick="window.switchMainTab('homework')" class="py-1 px-2 cursor-pointer">الواجبات</button>
-            <button type="button" onclick="window.switchMainTab('chat')" class="py-1 px-2 cursor-pointer">الشات</button>
+        <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 royal-gradient border-t border-khedive-gold/50 px-1 py-1.5 flex justify-around text-white text-[10px] font-bold">
+            <button type="button" data-tab="feed" onclick="window.switchMainTab('feed')" class="mnav-btn active cursor-pointer"><i class="fa-regular fa-newspaper"></i>المنشورات</button>
+            <button type="button" data-tab="schedules" onclick="window.switchMainTab('schedules')" class="mnav-btn cursor-pointer"><i class="fa-regular fa-calendar-days"></i>المواعيد</button>
+            <button type="button" data-tab="door" id="mobile-door-btn" onclick="window.switchMainTab('door')" class="hidden mnav-btn cursor-pointer"><i class="fa-solid fa-door-open"></i>الباب</button>
+            <button type="button" data-tab="homework" onclick="window.switchMainTab('homework')" class="mnav-btn cursor-pointer"><i class="fa-solid fa-book-open"></i>الواجبات</button>
+            <button type="button" data-tab="chat" onclick="window.switchMainTab('chat')" class="mnav-btn cursor-pointer"><i class="fa-regular fa-comments"></i>الشات</button>
         </nav>
     </div>
 
@@ -512,6 +864,38 @@
         </div>
     </div>
 
+    <!-- نافذة المصاريف (دفعة) -->
+    <div id="fees-modal" class="hidden fixed inset-0 z-[78] bg-black/70 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl shadow-2xl border-2 border-khedive-gold/60 w-full max-w-sm overflow-hidden">
+            <div class="royal-gradient text-white px-5 py-3.5 flex justify-between items-center">
+                <h3 class="font-black text-sm text-khedive-gold">تسجيل مصاريف الشهر</h3>
+                <button type="button" onclick="document.getElementById('fees-modal').classList.add('hidden')" class="text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="window.saveFeesModal(event)" class="p-5 space-y-3 text-xs">
+                <input type="hidden" id="fm-uid">
+                <div id="fm-name" class="font-black text-sm text-khedive-burgundy"></div>
+                <label class="block space-y-1"><span class="font-bold">إجمالي المطلوب (ج)</span><input type="number" min="0" id="fm-total" class="w-full border rounded-xl px-3 py-2 font-bold" dir="ltr"></label>
+                <label class="block space-y-1"><span class="font-bold">المدفوع حتى الآن (ج)</span><input type="number" min="0" id="fm-paid" class="w-full border rounded-xl px-3 py-2 font-bold" dir="ltr"></label>
+                <p class="text-[11px] text-gray-500">الحالة (خالص / جزئي / لم يدفع) بتتحدد تلقائياً من الأرقام.</p>
+                <button type="submit" class="w-full py-2.5 rounded-xl royal-gradient text-khedive-gold font-black cursor-pointer">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة الإعلان -->
+    <div id="announce-modal" class="hidden fixed inset-0 z-[78] bg-black/70 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl shadow-2xl border-2 border-khedive-gold/60 w-full max-w-md overflow-hidden">
+            <div class="royal-gradient text-white px-5 py-3.5 flex justify-between items-center">
+                <h3 class="font-black text-sm text-khedive-gold">إعلان للطلاب</h3>
+                <button type="button" onclick="document.getElementById('announce-modal').classList.add('hidden')" class="text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="window.saveAnnouncement(event)" class="p-5 space-y-3 text-xs">
+                <textarea id="announce-input" rows="4" maxlength="600" placeholder="اكتب الإعلان... (اتركه فارغاً لإخفائه)" class="w-full border rounded-xl px-3 py-2 text-sm"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl royal-gradient text-khedive-gold font-black cursor-pointer">نشر الإعلان</button>
+            </form>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -527,7 +911,6 @@
         };
 
         const DEFAULT_ADMIN_EMAIL = "mohmed@king.com";
-        const ADMIN_CODE = "01065626600";
         const POST_TTL_MS = 48 * 60 * 60 * 1000;
         const CHAT_TTL_MS = 24 * 60 * 60 * 1000;
         const STRIKE_EXTRA_THRESHOLD = 4;
@@ -544,8 +927,62 @@
             "الثالث الثانوي": { groups: [{ name: "تحت إشراف المستر", schedule: "مواعيد الصف الثالث الثانوي: تحت إشراف المستر" }], finalReview: "معسكر المراجعة النهائية تحت إشراف المستر" }
         };
 
-        const ROYAL_LOGO_DATA_URI = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" fill="#2a060c" stroke="#d4af37" stroke-width="14"/><text x="300" y="275" text-anchor="middle" fill="#d4af37" font-family="Cairo, Arial" font-size="74" font-weight="900">الخديوي</text><text x="300" y="345" text-anchor="middle" fill="#f4dc87" font-family="Cairo, Arial" font-size="34" font-weight="800">م/ علي صابر علي جبر</text></svg>`);
-        function applyLogos() { document.querySelectorAll('img[data-khedive-logo="true"]').forEach((img) => { img.onerror = () => { img.src = ROYAL_LOGO_DATA_URI; }; if (!img.src) img.src = ROYAL_LOGO_DATA_URI; }); }
+        /* ===== اللوجو الجديد: شعار ملكي (تاج + كتاب مفتوح + أغصان غار + نجمة) ===== */
+        const ROYAL_LOGO_DATA_URI = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6e1626"/><stop offset="55%" stop-color="#3b0a13"/><stop offset="100%" stop-color="#1d0408"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e9a3"/><stop offset="45%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8f6d12"/></linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e1"/><stop offset="100%" stop-color="#ecd9a1"/></linearGradient>
+  </defs>
+  <circle cx="300" cy="300" r="292" fill="url(#bg)" stroke="url(#gold)" stroke-width="12"/>
+  <circle cx="300" cy="300" r="268" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="3 9" opacity=".8"/>
+  <circle cx="300" cy="300" r="246" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".55"/>
+  <!-- تاج -->
+  <g transform="translate(300 152)">
+    <path d="M-62 40 L-74 -16 L-34 14 L0 -34 L34 14 L74 -16 L62 40 Z" fill="url(#gold)" stroke="#6b4e0a" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-62" y="40" width="124" height="15" rx="4" fill="url(#gold)" stroke="#6b4e0a" stroke-width="3"/>
+    <circle cx="0" cy="-38" r="9" fill="#f9e9a3" stroke="#6b4e0a" stroke-width="2.5"/>
+    <circle cx="-76" cy="-20" r="7" fill="#f9e9a3" stroke="#6b4e0a" stroke-width="2.5"/>
+    <circle cx="76" cy="-20" r="7" fill="#f9e9a3" stroke="#6b4e0a" stroke-width="2.5"/>
+    <circle cx="0" cy="26" r="6" fill="#8b1a2e"/>
+    <circle cx="-28" cy="30" r="4" fill="#8b1a2e"/>
+    <circle cx="28" cy="30" r="4" fill="#8b1a2e"/>
+  </g>
+  <!-- كتاب مفتوح -->
+  <g transform="translate(300 340)">
+    <path d="M0 -62 C-40 -88 -104 -84 -146 -62 L-146 70 C-104 50 -40 52 0 78 Z" fill="url(#page)" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 -62 C40 -88 104 -84 146 -62 L146 70 C104 50 40 52 0 78 Z" fill="url(#page)" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 -62 L0 78" stroke="#8f6d12" stroke-width="5"/>
+    <g stroke="#8b1a2e" stroke-width="4" stroke-linecap="round" opacity=".75">
+      <path d="M-122 -36 C-92 -50 -52 -50 -22 -36"/><path d="M-122 -10 C-92 -24 -52 -24 -22 -10"/><path d="M-122 16 C-92 2 -52 2 -22 16"/>
+      <path d="M22 -36 C52 -50 92 -50 122 -36"/><path d="M22 -10 C52 -24 92 -24 122 -10"/><path d="M22 16 C52 2 92 2 122 16"/>
+    </g>
+    <!-- نجمة ثمانية على الكتاب -->
+    <path d="M0 24 l9 20 l20 9 l-20 9 l-9 20 l-9 -20 l-20 -9 l20 -9 z" transform="translate(0 -12) scale(.75)" fill="url(#gold)" stroke="#6b4e0a" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- أغصان الغار -->
+  <g fill="url(#gold)" opacity=".95">
+    <g transform="translate(300 300)">
+      <g id="branch">
+        <path d="M-208 120 C-232 70 -236 10 -214 -44" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="-226" cy="96" rx="9" ry="20" transform="rotate(-38 -226 96)"/>
+        <ellipse cx="-206" cy="104" rx="9" ry="20" transform="rotate(30 -206 104)"/>
+        <ellipse cx="-232" cy="58" rx="9" ry="20" transform="rotate(-30 -232 58)"/>
+        <ellipse cx="-210" cy="66" rx="9" ry="20" transform="rotate(38 -210 66)"/>
+        <ellipse cx="-234" cy="20" rx="9" ry="20" transform="rotate(-22 -234 20)"/>
+        <ellipse cx="-212" cy="28" rx="9" ry="20" transform="rotate(42 -212 28)"/>
+        <ellipse cx="-226" cy="-18" rx="8" ry="18" transform="rotate(-10 -226 -18)"/>
+        <ellipse cx="-206" cy="-12" rx="8" ry="18" transform="rotate(46 -206 -12)"/>
+      </g>
+      <use href="#branch" transform="scale(-1 1)"/>
+    </g>
+  </g>
+  <!-- شريط الاسم -->
+  <path d="M130 468 Q300 512 470 468 L470 520 Q300 566 130 520 Z" fill="url(#gold)" stroke="#6b4e0a" stroke-width="3" opacity=".96"/>
+  <text x="300" y="526" text-anchor="middle" fill="#2a060c" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="46" font-weight="900">الخديوي</text>
+</svg>`);
+        function applyLogos() { document.querySelectorAll('img[data-khedive-logo="true"]').forEach((img) => { img.onerror = () => { img.src = ROYAL_LOGO_DATA_URI; }; if (img.getAttribute("src") !== ROYAL_LOGO_DATA_URI) img.src = ROYAL_LOGO_DATA_URI; }); }
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -567,7 +1004,7 @@
 
         function loadQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch { return []; } }
         function saveQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); updateSyncBadge(); }
-        function saveUsersCache() { try { const obj = {}; usersMap.forEach((v, k) => { obj[k] = v; }); localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(obj)); } catch {} }
+        function saveUsersCache() { if (!isAdmin()) return; try { const obj = {}; usersMap.forEach((v, k) => { obj[k] = v; }); localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(obj)); } catch {} }
         function loadUsersCache() { try { const obj = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || "{}"); Object.entries(obj).forEach(([k, v]) => { if (!usersMap.has(k)) usersMap.set(k, v); }); } catch {} }
 
         function updateSyncBadge() {
@@ -598,6 +1035,7 @@
                 try {
                     if (item.type === "setUser") await setDoc(doc(db, "users", item.docId), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
                     else if (item.type === "deleteUser") await deleteDoc(doc(db, "users", item.docId));
+                    else if (item.type === "setAnnouncement") await setDoc(doc(db, "schedule_config", "announcement"), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
                     else if (item.type === "setSchedule") await setDoc(doc(db, "schedule_config", "main"), { grades: item.data, updatedAt: serverTimestamp() }, { merge: true });
                     else if (item.type === "addPost") await addDoc(collection(db, "posts"), { ...item.data, createdAt: serverTimestamp() });
                     else if (item.type === "addAssignment") await addDoc(collection(db, "assignments"), { ...item.data, createdAt: serverTimestamp() });
@@ -648,6 +1086,23 @@
             if (presenceTimer) clearInterval(presenceTimer);
             const ping = () => { if (navigator.onLine) setDoc(doc(db, "users", uid), { isOnline: true, lastSeenMs: Date.now() }, { merge: true }).catch(() => {}); };
             ping(); presenceTimer = setInterval(ping, 30000);
+        }
+
+        window.togglePass = (id, btn) => {
+            const inp = document.getElementById(id); if (!inp) return;
+            const show = inp.type === "password";
+            inp.type = show ? "text" : "password";
+            const ic = btn?.querySelector("i"); if (ic) ic.className = show ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+        };
+
+        function renderWelcome() {
+            const t = document.getElementById("welcome-title"), d = document.getElementById("welcome-date");
+            if (!t || !currentUserProfile) return;
+            const h = new Date().getHours();
+            const greet = h < 12 ? "صباح الخير" : "مساء الخير";
+            const first = String(currentUserProfile.name || "").trim().split(/\s+/)[0] || "";
+            t.textContent = isAdmin() ? `${greet} يا مستر ${first}` : `${greet} يا ${first}`;
+            if (d) { try { d.textContent = new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }); } catch { d.textContent = ""; } }
         }
 
         function populateGradeSelects() {
@@ -742,16 +1197,13 @@
 
         window.handleLogin = async (e) => {
             e.preventDefault();
-            const email = document.getElementById("login-email").value.trim(), pass = document.getElementById("login-password").value, code = document.getElementById("login-admin-code").value.trim();
-            if (code && code !== ADMIN_CODE) { showToast("كود الأدمن غير صحيح.", "error"); return; }
+            const email = document.getElementById("login-email").value.trim(), pass = document.getElementById("login-password").value;
             try {
                 const cred = await signInWithEmailAndPassword(auth, email, pass);
                 const ref = doc(db, "users", cred.user.uid), snap = await getDoc(ref);
-                const shouldAdmin = code === ADMIN_CODE || email.toLowerCase() === DEFAULT_ADMIN_EMAIL;
+                const shouldAdmin = email.toLowerCase() === DEFAULT_ADMIN_EMAIL;
                 if (!snap.exists()) {
                     await setDoc(ref, { uid: cred.user.uid, name: cred.user.displayName || (shouldAdmin ? "م/ علي صابر علي جبر" : email.split("@")[0]), email: email.toLowerCase(), role: shouldAdmin ? "admin" : "student", status: shouldAdmin ? "approved" : "pending", banReason: "", grade: "أولى إعدادي", group: "مجموعة (أ)", attendanceStatus: "unset", levelStatus: "standard_level", strikesCount: 0, extraSessionsCount: 0, reworkHomework: false, presentDaysMonth: 0, absentDaysMonth: 0, feesStatus: "unpaid", feesPaid: 0, feesTotal: 0, isOnline: true, lastSeenMs: Date.now(), createdAt: serverTimestamp() });
-                } else if (code === ADMIN_CODE && snap.data().role !== "admin") {
-                    await setDoc(ref, { role: "admin", status: "approved", updatedAt: serverTimestamp() }, { merge: true });
                 }
                 showToast("تم تسجيل الدخول.", "success");
             } catch (err) { showToast(err.message || "خطأ في الدخول", "error"); }
@@ -761,12 +1213,11 @@
             e.preventDefault();
             const name = document.getElementById("signup-name").value.trim(), email = document.getElementById("signup-email").value.trim(), pass = document.getElementById("signup-password").value;
             const studentPhone = document.getElementById("signup-student-phone").value.trim(), parentPhone = document.getElementById("signup-parent-phone").value.trim();
-            const grade = document.getElementById("signup-grade").value, group = document.getElementById("signup-group").value, code = document.getElementById("signup-admin-code").value.trim();
-            if (code && code !== ADMIN_CODE) { showToast("كود الأدمن غير صحيح.", "error"); return; }
+            const grade = document.getElementById("signup-grade").value, group = document.getElementById("signup-group").value;
             try {
                 const cred = await createUserWithEmailAndPassword(auth, email, pass);
                 await updateProfile(cred.user, { displayName: name });
-                const isAdm = code === ADMIN_CODE || email.toLowerCase() === DEFAULT_ADMIN_EMAIL;
+                const isAdm = email.toLowerCase() === DEFAULT_ADMIN_EMAIL;
                 await setDoc(doc(db, "users", cred.user.uid), { uid: cred.user.uid, name, email: email.toLowerCase(), role: isAdm ? "admin" : "student", status: isAdm ? "approved" : "pending", banReason: "", studentPhone, parentPhone, grade, group, attendanceStatus: "unset", levelStatus: "standard_level", strikesCount: 0, extraSessionsCount: 0, reworkHomework: false, presentDaysMonth: 0, absentDaysMonth: 0, feesStatus: "unpaid", feesPaid: 0, feesTotal: 0, isOnline: true, lastSeenMs: Date.now(), createdAt: serverTimestamp() });
                 showToast(isAdm ? "تم إنشاء حساب الأدمن." : "تم التسجيل وبانتظار موافقة الأدمن.", "success");
             } catch (err) { showToast(err.message || "خطأ في التسجيل", "error"); }
@@ -777,6 +1228,8 @@
             if (currentAuthUser?.uid && navigator.onLine) await setDoc(doc(db, "users", currentAuthUser.uid), { isOnline: false, lastSeenMs: Date.now() }, { merge: true }).catch(() => {});
             [unsubUsers, unsubPosts, unsubChat, unsubAssignments, unsubSchedule].forEach((u) => u && u());
             unsubUsers = unsubPosts = unsubChat = unsubAssignments = unsubSchedule = null;
+            usersMap.clear();
+            if (window._unsubAnn) { window._unsubAnn(); window._unsubAnn = null; }
             await signOut(auth);
         };
 
@@ -804,6 +1257,7 @@
             const banner = document.getElementById("day10-unpaid-banner"), summary = document.getElementById("day10-unpaid-summary");
             if (banner && isAdmin() && new Date().getDate() >= 10 && unpaid.length > 0) { banner.classList.remove("hidden"); summary.textContent = `يوجد ${unpaid.length} طالب معتمد لم يدفعوا مصاريف الشهر حتى الآن.`; }
             else if (banner) banner.classList.add("hidden");
+            updateKpis();
         }
 
         function syncUI() {
@@ -825,6 +1279,7 @@
             document.getElementById("nav-admin-btn").classList.toggle("flex", admin);
             document.getElementById("tab-door-btn").classList.toggle("hidden", !admin);
             document.getElementById("mobile-door-btn").classList.toggle("hidden", !admin);
+            document.documentElement.classList.toggle("is-admin", admin); document.getElementById("door-section").toggleAttribute("inert", !admin);
             document.getElementById("admin-homework-creator").classList.toggle("hidden", !admin);
             document.getElementById("admin-chat-clear-btn").classList.toggle("hidden", !admin);
             document.getElementById("admin-edit-schedule-btn").classList.toggle("hidden", !admin);
@@ -854,6 +1309,7 @@
             document.getElementById("pending-approval-banner").classList.toggle("hidden", banned || approved);
             document.getElementById("main-workspace").classList.toggle("hidden", banned || !approved);
 
+            renderWelcome(); renderAnnouncement(); renderAttRate();
             renderSchedulesCards(); renderPostsFeed(); renderHomework(); renderChatMessages();
             if (admin) { window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminApprovalsList(); renderAdminAccountsList(); }
         }
@@ -863,7 +1319,7 @@
             if (!user) { document.getElementById("app-screen").classList.add("hidden"); document.getElementById("auth-screen").classList.remove("hidden"); applyLogos(); return; }
             document.getElementById("auth-screen").classList.add("hidden"); document.getElementById("app-screen").classList.remove("hidden"); document.getElementById("app-screen").classList.add("flex");
             applyLogos(); updateSyncBadge(); startPresenceHeartbeat(user.uid);
-            loadUsersCache();
+            usersMap.clear();
             if (navigator.onLine) window.flushOfflineQueue(false);
 
             unsubSchedule = onSnapshot(doc(db, "schedule_config", "main"), (snap) => {
@@ -873,12 +1329,14 @@
             onSnapshot(doc(db, "users", user.uid), (snap) => {
                 if (!snap.exists()) { signOut(auth).catch(() => {}); return; }
                 currentUserProfile = { id: snap.id, ...snap.data() };
+                if (isAdmin()) { loadUsersCache(); } else { usersMap.clear(); try { localStorage.removeItem(USERS_CACHE_KEY); } catch {} }
                 syncUI();
                 if (isApproved()) startListeners();
             });
         });
 
         async function loadUsersOnce() {
+            if (!isAdmin()) return;
             loadUsersCache();
             if (!navigator.onLine) { window.populateDoorGroupFilter(); updateStatsAndDay10Banner(); renderDoorWorkspace(); return; }
             try {
@@ -891,7 +1349,8 @@
         window.forceRefreshUsers = async () => { await loadUsersOnce(); showToast("تم التحديث.", "success"); };
 
         function startListeners() {
-            if (!unsubUsers) {
+            startAnnouncementListener();
+            if (!unsubUsers && isAdmin()) {
                 loadUsersOnce();
                 unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
                     snap.forEach((d) => usersMap.set(d.id, { id: d.id, ...d.data() }));
@@ -900,7 +1359,7 @@
                 });
             }
             if (!unsubPosts) unsubPosts = onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => { allPosts = snap.docs.map((d) => ({ id: d.id, ...d.data() })); renderPostsFeed(); });
-            if (!unsubChat) unsubChat = onSnapshot(query(collection(db, "chat_messages"), orderBy("createdAt", "asc")), (snap) => { allChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("tab-chat-count").textContent = allChatMessages.length; renderChatMessages(); });
+            if (!unsubChat) unsubChat = onSnapshot(query(collection(db, "chat_messages"), orderBy("createdAt", "asc")), (snap) => { allChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("tab-chat-count").textContent = allChatMessages.filter((m) => !m.expiresAtMs || m.expiresAtMs > Date.now()).length; renderChatMessages(); });
             if (!unsubAssignments) unsubAssignments = onSnapshot(query(collection(db, "assignments"), orderBy("createdAt", "desc")), (snap) => { allAssignments = snap.docs.map((d) => ({ id: d.id, ...d.data() })); renderHomework(); });
         }
 
@@ -966,6 +1425,28 @@
         window.doorSetFeesStatus = async (uid, feesStatus) => { if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return; const patch = { feesStatus }; Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch }); updateStatsAndDay10Banner(); renderDoorWorkspace(); };
         window.resetAllMonthFeesUnpaid = () => { if (!isAdmin()) return; openConfirm("بدء شهر جديد", "تعيين كل الطلاب المعتمدين كـ (لم يدفع)؟", "تأكيد", async () => { for (const [id, u] of usersMap.entries()) { if (isActiveStudent(u)) { u.feesStatus = "unpaid"; u.feesPaid = 0; await enqueueOrRun({ type: "setUser", docId: id, data: { feesStatus: "unpaid", feesPaid: 0 } }); } } saveUsersCache(); updateStatsAndDay10Banner(); renderDoorWorkspace(); }); };
 
+        /* ===== إضافات جديدة: بدء يوم جديد + تصدير Excel ===== */
+        window.resetDayAttendance = () => { if (!isAdmin()) return;
+            openConfirm("بدء يوم جديد", "مسح حضور وغياب اليوم لكل الطلاب؟ (عدّاد الشهر لا يتأثر)", "تأكيد", async () => {
+                for (const [id, u] of usersMap.entries()) {
+                    if (isActiveStudent(u) && u.attendanceStatus && u.attendanceStatus !== "unset") {
+                        u.attendanceStatus = "unset";
+                        await enqueueOrRun({ type: "setUser", docId: id, data: { attendanceStatus: "unset" } });
+                    }
+                }
+                saveUsersCache(); updateStatsAndDay10Banner(); renderDoorWorkspace(); showToast("تم بدء يوم جديد.", "success");
+            });
+        };
+        window.exportStudentsCSV = () => { if (!isAdmin()) return;
+            const rows = [["الاسم","الصف","المجموعة","رقم الطالب","رقم ولي الأمر","حضور الشهر","غياب الشهر","العصيان","الواجب","المصاريف"]];
+            Array.from(usersMap.values()).filter(isActiveStudent).forEach((u) => rows.push([u.name, u.grade, u.group, u.studentPhone, u.parentPhone, u.presentDaysMonth || 0, u.absentDaysMonth || 0, u.strikesCount || 0, u.reworkHomework ? "إعادة" : "مظبوط", u.feesStatus === "paid" ? "خالص" : u.feesStatus === "partial" ? "جزئي" : "لم يدفع"]));
+            const csv = "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+            a.download = "students.csv"; document.body.appendChild(a); a.click(); a.remove();
+            showToast("تم تصدير الملف.", "success");
+        };
+
         function renderDoorWorkspace() {
             if (!isAdmin()) return;
             const gf = document.getElementById("door-grade-filter")?.value || "";
@@ -994,24 +1475,48 @@
                 return true;
             });
 
-            document.getElementById("door-students-list").innerHTML = students.length ? students.map((u) => {
-                const online = isUserOnline(u);
-                const strikes = Number(u.strikesCount || 0);
-                return `<div class="bg-gray-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs">
-                    <div><strong>${escapeHtml(u.name)}</strong> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${online?"bg-emerald-100 text-emerald-800":"bg-gray-200"}">${online?"● فاتح الآن":"غير متصل"}</span> <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${u.feesStatus==="paid"?"bg-emerald-100 text-emerald-800":"bg-rose-100 text-rose-800"}">${u.feesStatus==="paid"?"دفع":"لم يدفع"}</span><div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")} • عصيان: <strong>${strikes}</strong> • واجب: <strong>${u.reworkHomework?"إعادة":"مظبوط"}</strong></div></div>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="window.doorRecordAttendance('${u.id}','present')" class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">حاضر</button>
-                        <button type="button" onclick="window.doorRecordAttendance('${u.id}','absent')" class="px-2.5 py-1 rounded-xl bg-rose-600 text-white font-bold cursor-pointer">غائب</button>
-                        <button type="button" onclick="window.doorAddStrike('${u.id}')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white font-bold cursor-pointer">+ عصا</button>
-                        ${strikes > 0 ? `<button type="button" onclick="window.doorResetStrikes('${u.id}')" class="px-2.5 py-1 rounded-xl bg-gray-600 text-white font-bold cursor-pointer">تصفير</button>` : ""}
-                        <button type="button" onclick="window.doorToggleRework('${u.id}')" class="px-2.5 py-1 rounded-xl bg-orange-600 text-white font-bold cursor-pointer">إعادة واجب</button>
-                        <button type="button" onclick="window.doorSetFeesStatus('${u.id}','paid')" class="px-2.5 py-1 rounded-xl bg-teal-700 text-white font-bold cursor-pointer">دفع</button>
-                        <button type="button" onclick="window.doorSetFeesStatus('${u.id}','unpaid')" class="px-2.5 py-1 rounded-xl bg-gray-700 text-white font-bold cursor-pointer">لم يدفع</button>
-                        <button type="button" onclick="window.banUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-2.5 py-1 rounded-xl bg-red-900 text-white font-bold cursor-pointer">حظر</button>
-                        <button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="px-2.5 py-1 rounded-xl bg-red-600 text-white font-bold cursor-pointer">حذف</button>
+            const sortKey = document.getElementById("door-sort")?.value || "name";
+            const sorted = [...students].sort((a, b) => {
+                if (sortKey === "strikes") return Number(b.strikesCount || 0) - Number(a.strikesCount || 0);
+                if (sortKey === "absent") return Number(b.absentDaysMonth || 0) - Number(a.absentDaysMonth || 0);
+                if (sortKey === "unpaid") return Number(a.feesStatus === "paid") - Number(b.feesStatus === "paid");
+                return String(a.name || "").localeCompare(String(b.name || ""), "ar");
+            });
+            const cnt = document.getElementById("door-count"); if (cnt) cnt.textContent = `عرض ${sorted.length} من ${activeStudents.length} طالب`;
+            document.getElementById("door-students-list").innerHTML = sorted.length ? sorted.map((u) => {
+                const online = isUserOnline(u), strikes = Number(u.strikesCount || 0);
+                const pr = Number(u.presentDaysMonth || 0), ab = Number(u.absentDaysMonth || 0), rate = pr + ab > 0 ? Math.round(pr / (pr + ab) * 100) : null;
+                const paid = Number(u.feesPaid || 0), total = Number(u.feesTotal || 0);
+                const feeChip = u.feesStatus === "paid" ? '<span class="chip ok">خالص</span>' : u.feesStatus === "partial" ? `<span class="chip warn">جزئي${total ? ` ${paid}/${total}` : ""}</span>` : '<span class="chip bad">لم يدفع</span>';
+                const attChip = u.attendanceStatus === "present" ? '<span class="chip ok">حاضر اليوم</span>' : u.attendanceStatus === "absent" ? '<span class="chip bad">غائب اليوم</span>' : '<span class="chip mute">لم يُسجَّل</span>';
+                const cls = u.attendanceStatus === "present" ? "is-present" : u.attendanceStatus === "absent" ? "is-absent" : "";
+                const pp = String(u.parentPhone || "").trim(), sp = String(u.studentPhone || "").trim();
+                return `<div class="door-card ${cls}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="door-head"><div class="door-avatar ${online ? "on" : ""}">${escapeHtml(getInitials(u.name))}</div>
+                            <div class="min-w-0"><strong class="text-sm block truncate">${escapeHtml(u.name)}</strong><div class="text-[11px] text-gray-500 truncate">${escapeHtml(u.grade||"")} • ${escapeHtml(u.group||"")}</div></div></div>
+                        <div class="flex flex-wrap gap-1">${attChip}${feeChip}${strikes ? `<span class="chip warn">عصيان ${strikes}</span>` : ""}${u.reworkHomework ? '<span class="chip gold">إعادة واجب</span>' : ""}${online ? '<span class="chip ok">● فاتح الآن</span>' : ""}</div>
+                    </div>
+                    ${rate !== null ? `<div class="flex items-center gap-2 text-[10px] font-bold text-gray-500"><span>حضور الشهر ${rate}%</span><div class="rate-bar flex-1"><i style="width:${rate}%"></i></div><span>${pr} ح / ${ab} غ</span></div>` : ""}
+                    <div class="door-actions">
+                        <button type="button" onclick="window.doorRecordAttendance('${u.id}','present')" class="dbtn ok"><i class="fa-solid fa-check"></i>حاضر</button>
+                        <button type="button" onclick="window.doorRecordAttendance('${u.id}','absent')" class="dbtn bad"><i class="fa-solid fa-xmark"></i>غائب</button>
+                        <span class="door-sep"></span>
+                        <button type="button" onclick="window.doorAddStrike('${u.id}')" class="dbtn warn">+ عصا</button>
+                        ${strikes > 0 ? `<button type="button" onclick="window.doorResetStrikes('${u.id}')" class="dbtn dark">تصفير</button>` : ""}
+                        <button type="button" onclick="window.doorToggleRework('${u.id}')" class="dbtn ora">إعادة واجب</button>
+                        <span class="door-sep"></span>
+                        <button type="button" onclick="window.doorSetFeesStatus('${u.id}','paid')" class="dbtn teal">دفع</button>
+                        <button type="button" onclick="window.doorSetFeesStatus('${u.id}','unpaid')" class="dbtn dark">لم يدفع</button>
+                        <button type="button" onclick="window.openFeesModal('${u.id}')" class="dbtn gold"><i class="fa-solid fa-coins"></i>دفعة</button>
+                        <span class="door-sep"></span>
+                        ${pp ? `<a href="tel:${escapeHtml(pp)}" class="dbtn sky"><i class="fa-solid fa-phone"></i>ولي الأمر</a>` : ""}
+                        ${sp ? `<a href="tel:${escapeHtml(sp)}" class="dbtn sky"><i class="fa-solid fa-mobile-screen"></i>الطالب</a>` : ""}
+                        <button type="button" onclick="window.banUserAccount('${u.id}','${escapeHtml(u.name)}')" class="dbtn wine">حظر</button>
+                        <button type="button" onclick="window.deleteUserAccount('${u.id}','${escapeHtml(u.name)}')" class="dbtn bad">حذف</button>
                     </div>
                 </div>`;
-            }).join("") : `<div class="text-center text-gray-400 text-xs py-6">لا توجد نتائج مطابقة للفلتر.</div>`;
+            }).join("") : `<div class="empty-state"><i class="fa-solid fa-filter-circle-xmark"></i>لا توجد نتائج مطابقة للفلتر.</div>`;
 
             const reworks = activeStudents.filter((u) => Boolean(u.reworkHomework));
             document.getElementById("eod-rework-list").innerHTML = reworks.length ? reworks.map((u) => { const wa = waLink(u.parentPhone, `السلام عليكم، مطلوب إعادة واجب الطالب ${u.name} (${u.grade||""}).`); return `<div class="bg-orange-50 border border-orange-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone||"-")}</strong></span>${wa?`<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>`:""}</div>`; }).join("") : `<p class="text-gray-400">لا يوجد.</p>`;
@@ -1025,6 +1530,7 @@
             const extras = activeStudents.filter((u) => u.levelStatus === "added_level" || Number(u.strikesCount || 0) > STRIKE_EXTRA_THRESHOLD);
             document.getElementById("eod-extra-list").innerHTML = extras.length ? extras.map((u) => `<div class="bg-amber-50 border border-khedive-gold/40 rounded-xl p-2 flex justify-between"><span><strong>${escapeHtml(u.name)}</strong> • ${escapeHtml(u.grade||"")}</span><strong>إضافي رقم ${Number(u.extraSessionsCount||1)}</strong></div>`).join("") : `<p class="text-gray-400">لا يوجد.</p>`;
         }
+        window.renderDoorWorkspace = renderDoorWorkspace;
 
         window.copyReworkReport = () => { const a = Array.from(usersMap.values()).filter((u)=>isActiveStudent(u)&&Boolean(u.reworkHomework)); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
         window.copyUnpaidReport = () => { const a = Array.from(usersMap.values()).filter((u)=>isActiveStudent(u)&&u.feesStatus!=="paid"); navigator.clipboard?.writeText(a.map((u,i)=>`${i+1}. ${u.name} | ${u.parentPhone||"-"}`).join("\n")); showToast("تم النسخ.", "success"); };
@@ -1035,22 +1541,330 @@
             if (!isApproved() || isBanned()) return;
             const map = { feed: "feed-section", schedules: "schedules-section", door: "door-section", homework: "homework-section", chat: "chat-section" };
             Object.keys(map).forEach((k) => document.getElementById(map[k]).classList.toggle("hidden", k !== tab));
+            const btnMap = { feed: "tab-feed-btn", schedules: "tab-schedules-btn", door: "tab-door-btn", homework: "tab-homework-btn", chat: "tab-chat-btn" };
+            Object.keys(btnMap).forEach((k) => {
+                const b = document.getElementById(btnMap[k]); if (!b) return;
+                const hidden = b.classList.contains("hidden");
+                b.className = `${hidden ? "hidden " : ""}py-2.5 px-2 rounded-xl text-xs ${k === tab ? "font-black royal-gradient text-khedive-gold" : "font-bold bg-gray-100 text-gray-700"} cursor-pointer`;
+            });
             if (tab === "door") { loadUsersOnce(); renderDoorWorkspace(); }
             if (tab === "schedules") renderSchedulesCards();
+            if (tab === "chat") { const box = document.getElementById("chat-messages-list"); if (box) setTimeout(() => { box.scrollTop = box.scrollHeight; }, 30); }
         };
 
         window.openEditNameModal = () => { document.getElementById("edit-name-input").value = currentUserProfile?.name || ""; document.getElementById("edit-name-modal").classList.remove("hidden"); };
         window.handleSaveNameOnly = async (e) => { e.preventDefault(); const n = document.getElementById("edit-name-input").value.trim(); currentUserProfile.name = n; syncUI(); await enqueueOrRun({ type: "setUser", docId: currentAuthUser.uid, data: { name: n } }); document.getElementById("edit-name-modal").classList.add("hidden"); showToast("تم التحديث.","success"); };
-        window.handleCreatePost = async (e) => { e.preventDefault(); const inp = document.getElementById("post-content-input"); const data = { content: inp.value.trim(), grade: document.getElementById("post-grade-select").value, authorId: currentAuthUser.uid, authorName: currentUserProfile.name, isPinned: false, expiresAtMs: Date.now() + POST_TTL_MS }; allPosts.unshift({ id: `local_${Date.now()}`, ...data }); renderPostsFeed(); await enqueueOrRun({ type: "addPost", data }); inp.value = ""; showToast("تم النشر.","success"); };
-        function renderPostsFeed() { const box = document.getElementById("posts-feed-container"); if (!box) return; box.innerHTML = allPosts.length ? allPosts.map((p)=>`<article class="bg-white rounded-2xl border p-4 space-y-2"><div class="flex justify-between"><strong class="text-sm">${escapeHtml(usersMap.get(p.authorId)?.name||p.authorName||"مستخدم")}</strong><span class="text-[10px] bg-amber-50 text-khedive-burgundy px-2 py-0.5 rounded-full font-bold">${escapeHtml(p.grade||"عام")}</span></div><p class="text-sm whitespace-pre-line">${escapeHtml(p.content)}</p></article>`).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-gray-400 text-xs">لا توجد منشورات.</div>`; }
+        window.handleCreatePost = async (e) => { e.preventDefault(); const inp = document.getElementById("post-content-input"); const data = { content: inp.value.trim(), grade: document.getElementById("post-grade-select").value, authorId: currentAuthUser.uid, authorName: currentUserProfile.name, authorRole: isAdmin() ? "admin" : "student", isPinned: false, expiresAtMs: Date.now() + POST_TTL_MS }; allPosts.unshift({ id: `local_${Date.now()}`, ...data }); renderPostsFeed(); await enqueueOrRun({ type: "addPost", data }); inp.value = ""; showToast("تم النشر.","success"); };
+
+        /* المنشورات: إخفاء المنتهية (48 ساعة)، فلتر الصف للطالب، حذف للأدمن وصاحب المنشور */
+        function renderPostsFeed() {
+            const box = document.getElementById("posts-feed-container"); if (!box) return;
+            const now = Date.now(), me = currentUserProfile;
+            const list = allPosts.filter((p) => !p.expiresAtMs || p.expiresAtMs > now)
+                .filter((p) => isAdmin() || !p.grade || p.grade === "عام للجميع" || p.grade === me?.grade || p.authorId === currentAuthUser?.uid)
+                .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
+            box.innerHTML = list.length ? list.map((p) => {
+                const real = !String(p.id).startsWith("local_");
+                const canDel = (isAdmin() || p.authorId === currentAuthUser?.uid) && real;
+                const adminAuthor = p.authorRole === "admin" || usersMap.get(p.authorId)?.role === "admin";
+                const mine = p.authorId === currentAuthUser?.uid;
+                const name = (isAdmin() || mine || adminAuthor) ? (usersMap.get(p.authorId)?.name || p.authorName || "مستخدم") : "طالب";
+                return `<article class="bg-white rounded-2xl border p-4 space-y-2 ${p.isPinned ? "is-pinned" : ""}"><div class="flex justify-between items-center gap-2"><div class="flex items-center gap-2 min-w-0"><span class="w-9 h-9 shrink-0 rounded-full royal-gradient text-khedive-gold font-black text-xs flex items-center justify-center">${escapeHtml(getInitials(name))}</span><div class="min-w-0"><strong class="text-sm truncate block">${escapeHtml(name)}${adminAuthor ? ' <i class="fa-solid fa-circle-check text-khedive-gold text-[11px]"></i>' : ""}</strong>${p.isPinned ? '<span class="pin-tag"><i class="fa-solid fa-thumbtack ml-1"></i>مثبّت</span>' : ""}</div></div><span class="flex items-center gap-2 shrink-0"><span class="text-[10px] bg-amber-50 text-khedive-burgundy px-2 py-0.5 rounded-full font-bold">${escapeHtml(p.grade||"عام")}</span>${isAdmin() && real ? `<button type="button" onclick="window.togglePin('${p.id}', ${p.isPinned ? "true" : "false"})" class="text-khedive-goldDark text-xs font-bold cursor-pointer" title="تثبيت"><i class="fa-solid fa-thumbtack"></i></button>` : ""}${canDel ? `<button type="button" onclick="window.deletePost('${p.id}')" class="text-red-600 text-xs font-bold cursor-pointer">حذف</button>` : ""}</span></div><p class="text-sm whitespace-pre-line leading-relaxed">${escapeHtml(p.content)}</p></article>`;
+            }).join("") : `<div class="bg-white rounded-2xl border"><div class="empty-state"><i class="fa-regular fa-newspaper"></i>لا توجد منشورات بعد — كن أول من ينشر.</div></div>`;
+        }
+        window.togglePin = async (id, cur) => {
+            if (!isAdmin()) return;
+            const p = allPosts.find((x) => x.id === id); if (p) p.isPinned = !cur; renderPostsFeed();
+            await setDoc(doc(db, "posts", id), { isPinned: !cur }, { merge: true }).catch(() => showToast("تعذر التثبيت.", "error"));
+        };
+        window.deletePost = (id) => openConfirm("حذف المنشور", "متأكد؟", "حذف", async () => {
+            allPosts = allPosts.filter((p) => p.id !== id); renderPostsFeed();
+            await deleteDoc(doc(db, "posts", id)).catch(() => showToast("تعذر الحذف.", "error"));
+        });
+
         window.handleCreateHomework = async (e) => { e.preventDefault(); if (!isAdmin()) return; const data = { title: document.getElementById("hw-title").value.trim(), grade: document.getElementById("hw-grade").value, dueDate: document.getElementById("hw-due-date").value, description: document.getElementById("hw-desc").value.trim() }; allAssignments.unshift({ id: `local_${Date.now()}`, ...data }); renderHomework(); await enqueueOrRun({ type: "addAssignment", data }); e.target.reset(); showToast("تم نشر الواجب.","success"); };
-        function renderHomework() { const box = document.getElementById("homework-list-container"); if (!box) return; box.innerHTML = allAssignments.length ? allAssignments.map((a)=>`<div class="bg-white rounded-2xl border p-4"><strong class="text-sm text-khedive-burgundy">${escapeHtml(a.title)}</strong> <span class="text-xs text-gray-500">(${escapeHtml(a.grade)})</span><p class="text-xs mt-1">${escapeHtml(a.description)}</p></div>`).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-gray-400 text-xs">لا توجد واجبات.</div>`; }
+
+        /* الواجبات: فلتر الصف للطالب + تاريخ التسليم + حذف للأدمن */
+        function renderHomework() {
+            const box = document.getElementById("homework-list-container"); if (!box) return;
+            const list = allAssignments.filter((a) => isAdmin() || a.grade === currentUserProfile?.grade);
+            box.innerHTML = list.length ? list.map((a) => `<div class="bg-white rounded-2xl border p-4"><div class="flex justify-between items-center"><div><strong class="text-sm text-khedive-burgundy">${escapeHtml(a.title)}</strong> <span class="text-xs text-gray-500">(${escapeHtml(a.grade)})</span></div>${isAdmin() && !String(a.id).startsWith("local_") ? `<button type="button" onclick="window.deleteHomework('${a.id}')" class="text-red-600 text-xs font-bold cursor-pointer">حذف</button>` : ""}</div><p class="text-xs mt-1 leading-relaxed">${escapeHtml(a.description)}</p>${a.dueDate ? `<p class="text-[11px] text-orange-700 font-bold mt-1.5"><i class="fa-regular fa-clock ml-1"></i>آخر موعد: ${escapeHtml(a.dueDate)}</p>` : ""}</div>`).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-gray-400 text-xs">لا توجد واجبات.</div>`;
+        }
+        window.deleteHomework = (id) => openConfirm("حذف الواجب", "متأكد؟", "حذف", async () => {
+            allAssignments = allAssignments.filter((a) => a.id !== id); renderHomework();
+            await deleteDoc(doc(db, "assignments", id)).catch(() => showToast("تعذر الحذف.", "error"));
+        });
+
         window.handleSendChatMessage = async (e) => { e.preventDefault(); const inp = document.getElementById("chat-input"); const data = { text: inp.value.trim(), senderId: currentAuthUser.uid, senderName: currentUserProfile.name, senderRole: isAdmin()?"admin":"student", expiresAtMs: Date.now()+CHAT_TTL_MS }; allChatMessages.push({ id: `local_${Date.now()}`, ...data }); renderChatMessages(); await enqueueOrRun({ type: "addChat", data }); inp.value = ""; };
-        function renderChatMessages() { const box = document.getElementById("chat-messages-list"); if (!box) return; box.innerHTML = allChatMessages.map((m)=>`<div class="bg-white border rounded-xl p-2.5 text-xs"><strong>${escapeHtml(m.senderName)}:</strong> ${escapeHtml(m.text)}</div>`).join(""); }
+
+        /* الشات: إخفاء رسائل الـ24 ساعة المنتهية، تمييز رسائلك، نزول تلقائي لآخر رسالة */
+        function renderChatMessages() {
+            const box = document.getElementById("chat-messages-list"); if (!box) return;
+            const now = Date.now(), list = allChatMessages.filter((m) => !m.expiresAtMs || m.expiresAtMs > now);
+            box.innerHTML = list.map((m) => {
+                const mine = m.senderId === currentAuthUser?.uid;
+                return `<div class="${mine ? "bg-amber-50 border-khedive-gold/50 mr-8" : "bg-white ml-8"} border rounded-xl p-2.5 text-xs"><strong class="${m.senderRole === "admin" ? "text-khedive-burgundy" : ""}">${escapeHtml((isAdmin() || mine || m.senderRole === "admin") ? m.senderName : "طالب")}${m.senderRole === "admin" ? " 👑" : ""}:</strong> ${escapeHtml(m.text)}</div>`;
+            }).join("");
+            box.scrollTop = box.scrollHeight;
+        }
         window.confirmDeleteAllChat = () => openConfirm("مسح الشات","مسح كل الرسائل؟","مسح الكل", async()=>{ const snap = await getDocs(collection(db,"chat_messages")); const b = writeBatch(db); snap.forEach((d)=>b.delete(d.ref)); await b.commit(); showToast("تم المسح.","success"); });
+
+
+        /* ================= ميزات v3 ================= */
+        function updateKpis() {
+            const row = document.getElementById("admin-kpi-row"); if (!row) return;
+            row.classList.toggle("hidden", !isAdmin()); if (!isAdmin()) return;
+            const s = Array.from(usersMap.values()).filter(isActiveStudent);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set("kpi-total", s.length);
+            set("kpi-present", s.filter((u) => u.attendanceStatus === "present").length);
+            set("kpi-absent", s.filter((u) => u.attendanceStatus === "absent").length);
+            set("kpi-unpaid", s.filter((u) => u.feesStatus !== "paid").length);
+        }
+
+        function renderAttRate() {
+            const u = currentUserProfile; if (!u || isAdmin()) return;
+            const pr = Number(u.presentDaysMonth || 0), ab = Number(u.absentDaysMonth || 0);
+            const rate = pr + ab > 0 ? Math.round(pr / (pr + ab) * 100) : null;
+            const tx = document.getElementById("student-att-rate-text"), bar = document.getElementById("student-att-rate-bar");
+            if (tx) tx.textContent = rate === null ? "—" : `${rate}%`;
+            if (bar) bar.style.width = `${rate || 0}%`;
+        }
+
+        /* الوضع الليلي */
+        function applyThemeIcon() { const ic = document.querySelector("#theme-toggle-btn i"); if (ic) ic.className = document.documentElement.classList.contains("dark") ? "fa-solid fa-sun" : "fa-solid fa-moon"; }
+        window.toggleTheme = () => {
+            const dark = document.documentElement.classList.toggle("dark");
+            try { localStorage.setItem("khedive_theme", dark ? "dark" : "light"); } catch {}
+            applyThemeIcon();
+        };
+
+        /* إعلان الإدارة */
+        let announcementText = "";
+        function startAnnouncementListener() {
+            if (window._unsubAnn) return;
+            window._unsubAnn = onSnapshot(doc(db, "schedule_config", "announcement"), (snap) => {
+                announcementText = snap.exists() ? String(snap.data().text || "") : "";
+                renderAnnouncement();
+            }, () => {});
+        }
+        function renderAnnouncement() {
+            const b = document.getElementById("announcement-banner"); if (!b) return;
+            const admin = isAdmin();
+            b.classList.toggle("hidden", !announcementText && !admin);
+            b.style.display = (!announcementText && !admin) ? "none" : "flex";
+            document.getElementById("announcement-text").textContent = announcementText || "لا يوجد إعلان حالياً — اضغط تعديل لنشر إعلان للطلاب.";
+            document.getElementById("announcement-edit-btn").classList.toggle("hidden", !admin);
+        }
+        window.openAnnouncementModal = () => { if (!isAdmin()) return; document.getElementById("announce-input").value = announcementText; document.getElementById("announce-modal").classList.remove("hidden"); };
+        window.saveAnnouncement = async (e) => {
+            e.preventDefault(); if (!isAdmin()) return;
+            announcementText = document.getElementById("announce-input").value.trim(); renderAnnouncement();
+            await enqueueOrRun({ type: "setAnnouncement", data: { text: announcementText } });
+            document.getElementById("announce-modal").classList.add("hidden"); showToast(announcementText ? "تم نشر الإعلان." : "تم إخفاء الإعلان.", "success");
+        };
+
+        /* دفعة المصاريف */
+        window.openFeesModal = (uid) => {
+            if (!isAdmin()) return; const u = usersMap.get(uid); if (!u) return;
+            document.getElementById("fm-uid").value = uid; document.getElementById("fm-name").textContent = u.name || "";
+            document.getElementById("fm-total").value = Number(u.feesTotal || 0) || ""; document.getElementById("fm-paid").value = Number(u.feesPaid || 0) || "";
+            document.getElementById("fees-modal").classList.remove("hidden");
+        };
+        window.saveFeesModal = async (e) => {
+            e.preventDefault(); if (!isAdmin()) return;
+            const uid = document.getElementById("fm-uid").value, u = usersMap.get(uid); if (!u) return;
+            const total = Math.max(0, Number(document.getElementById("fm-total").value || 0)), paid = Math.max(0, Number(document.getElementById("fm-paid").value || 0));
+            const feesStatus = total > 0 && paid >= total ? "paid" : paid > 0 ? "partial" : "unpaid";
+            const patch = { feesTotal: total, feesPaid: paid, feesStatus };
+            Object.assign(u, patch); saveUsersCache(); await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
+            document.getElementById("fees-modal").classList.add("hidden"); updateStatsAndDay10Banner(); renderDoorWorkspace(); renderAdminAccountsList(); showToast("تم تسجيل المصاريف.", "success");
+        };
+
+        /* تنقل: تمييز زر الموبايل + الرجوع لأعلى */
+        const _origSwitchTab = window.switchMainTab;
+        window.switchMainTab = (tab) => {
+            _origSwitchTab(tab);
+            document.querySelectorAll("#mobile-nav [data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+            /* v5: لا نقفز لأعلى الصفحة — الطالب/الأدمن يفضل مكانه */
+        };
+
+        /* زر Esc يقفل أي نافذة */
+        document.addEventListener("keydown", (ev) => {
+            if (ev.key !== "Escape") return;
+            ["fees-modal", "announce-modal", "add-student-modal", "edit-name-modal", "account-edit-modal", "confirm-modal", "admin-modal"].forEach((id) => document.getElementById(id)?.classList.add("hidden"));
+        });
+        applyThemeIcon();
+
+
+        /* ================= v4: قفل الباب + أدوات الأدمن + تحسينات ================= */
+        const _switchV3 = window.switchMainTab;
+        window.switchMainTab = (tab) => { if (tab === "door" && !isAdmin()) tab = "feed"; _switchV3(tab); };
+
+        const $id = (i) => document.getElementById(i);
+        const studentsList = () => Array.from(usersMap.values()).filter(isActiveStudent);
+        const pendingList = () => Array.from(usersMap.values()).filter((u) => u.role !== "admin" && u.status === "pending");
+
+        function ensureToolsModal() {
+            if ($id("admin-tools-modal")) return;
+            const m = document.createElement("div"); m.id = "admin-tools-modal"; m.className = "hidden";
+            m.innerHTML = `<div class="at-box"><div class="royal-gradient text-white px-5 py-3.5 flex justify-between items-center"><h3 class="font-black text-sm text-khedive-gold"><i class="fa-solid fa-chart-line ml-1"></i>أدوات الأدمن والتحليلات</h3><button type="button" onclick="document.getElementById('admin-tools-modal').classList.add('hidden')" class="text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button></div><div id="at-body" class="at-body custom-scrollbar"></div></div>`;
+            m.addEventListener("click", (e) => { if (e.target === m) m.classList.add("hidden"); });
+            document.body.appendChild(m);
+        }
+
+        window.openAdminTools = () => {
+            if (!isAdmin()) return; ensureToolsModal();
+            const s = studentsList(), pend = pendingList();
+            const pr = s.filter((u) => u.attendanceStatus === "present").length, ab = s.filter((u) => u.attendanceStatus === "absent").length;
+            const unpaid = s.filter((u) => u.feesStatus !== "paid").length, online = s.filter(isUserOnline).length;
+            const card = (n, l, c, i) => `<div class="at-card" style="--c:${c}"><i class="fa-solid ${i}"></i><b>${n}</b><span>${l}</span></div>`;
+            const grades = Object.keys(schedulesConfig);
+            const rows = grades.map((g) => { const gs = s.filter((u) => u.grade === g); if (!gs.length) return ""; const p = gs.filter((u) => u.attendanceStatus === "present").length; const pct = Math.round(p / gs.length * 100); return `<div class="at-row"><div class="flex justify-between text-[11px] font-black gap-2"><span>${escapeHtml(g)}</span><span>${gs.length} طالب • حضور ${pct}% • لم يدفع ${gs.filter((u) => u.feesStatus !== "paid").length}</span></div><div class="rate-bar"><i style="width:${pct}%"></i></div></div>`; }).join("") || `<div class="text-xs text-gray-500">لا توجد بيانات بعد.</div>`;
+            const absent = s.filter((u) => u.attendanceStatus === "absent");
+            const absRows = absent.length ? absent.map((u) => `<div class="flex items-center justify-between gap-2 text-xs bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"><span class="font-bold truncate">${escapeHtml(u.name)}</span><a target="_blank" rel="noopener" href="${waLink(u.parentPhone, `السلام عليكم، نفيدكم بغياب الطالب ${u.name} اليوم عن الحصة. منصة الخديوي التعليمية`)}" class="at-btn ok"><i class="fa-brands fa-whatsapp ml-1"></i>واتساب</a></div>`).join("") : `<div class="text-xs text-gray-500">لا يوجد غياب مسجل اليوم.</div>`;
+            $id("at-body").innerHTML = `
+              <div class="at-grid">${card(s.length, "طالب معتمد", "#4a0e17", "fa-user-graduate")}${card(pr, "حاضر", "#059669", "fa-user-check")}${card(ab, "غائب", "#e11d48", "fa-user-xmark")}${card(unpaid, "لم يدفع", "#d97706", "fa-sack-dollar")}${card(online, "أونلاين", "#0284c7", "fa-wifi")}${card(pend.length, "طلبات معلقة", "#7c3aed", "fa-hourglass-half")}</div>
+              <div class="at-sec"><h4>إحصائيات حسب الصف</h4>${rows}</div>
+              <div class="at-sec"><h4>تحضير جماعي لمجموعة</h4><div class="flex flex-wrap gap-2"><select id="at-grade" class="at-sel" onchange="window.atFillGroups()"><option value="">كل الصفوف</option>${grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("")}</select><select id="at-group" class="at-sel"><option value="">كل المجموعات</option></select><button type="button" class="at-btn ok" onclick="window.atBulk('present')">حاضر للكل</button><button type="button" class="at-btn bad" onclick="window.atBulk('absent')">غائب للكل</button></div></div>
+              <div class="at-sec"><h4>إجراءات سريعة</h4><div class="flex flex-wrap gap-2"><button type="button" class="at-btn gold" onclick="window.atApproveAll()"><i class="fa-solid fa-check-double ml-1"></i>اعتماد كل الطلبات (${pend.length})</button><button type="button" class="at-btn dark" onclick="window.atBackup()"><i class="fa-solid fa-download ml-1"></i>نسخة احتياطية JSON</button><button type="button" class="at-btn dark" onclick="window.exportStudentsCSV()"><i class="fa-solid fa-file-excel ml-1"></i>تصدير Excel</button></div></div>
+              <div class="at-sec"><h4>تنبيه أولياء أمور الغائبين (واتساب)</h4>${absRows}</div>`;
+            $id("admin-tools-modal").classList.remove("hidden");
+        };
+        window.atFillGroups = () => {
+            const g = $id("at-grade").value, sel = $id("at-group");
+            sel.innerHTML = `<option value="">كل المجموعات</option>` + (schedulesConfig[g]?.groups || []).map((x) => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join("");
+        };
+        window.atBulk = (st) => {
+            if (!isAdmin()) return;
+            const g = $id("at-grade").value, gr = $id("at-group").value;
+            const list = studentsList().filter((u) => (!g || u.grade === g) && (!gr || u.group === gr));
+            if (!list.length) return showToast("لا يوجد طلاب في هذا الاختيار.", "info");
+            openConfirm("تحضير جماعي", `تسجيل ${st === "present" ? "حضور" : "غياب"} ${list.length} طالب؟`, "تأكيد", async () => {
+                for (const u of list) await window.doorRecordAttendance(u.id, st);
+                showToast(`تم تسجيل ${list.length} طالب.`, "success"); window.openAdminTools();
+            });
+        };
+        window.atApproveAll = () => {
+            if (!isAdmin()) return; const p = pendingList();
+            if (!p.length) return showToast("لا توجد طلبات معلقة.", "info");
+            openConfirm("اعتماد الكل", `اعتماد ${p.length} حساب؟`, "اعتماد", async () => { for (const u of p) await window.approveUserAccount(u.id); showToast("تم اعتماد الكل.", "success"); window.openAdminTools(); });
+        };
+        window.atBackup = () => {
+            if (!isAdmin()) return;
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(Array.from(usersMap.values()), null, 2)], { type: "application/json" }));
+            a.download = `khedive-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000); showToast("تم تنزيل النسخة الاحتياطية.", "success");
+        };
+
+        /* بحث في المنشورات */
+        (function () {
+            const box = $id("posts-feed-container"); if (!box) return;
+            const w = document.createElement("div"); w.id = "posts-search-wrap";
+            w.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i><input id="posts-search" type="search" placeholder="ابحث في المنشورات...">`;
+            box.parentNode.insertBefore(w, box);
+            const apply = () => { const q = $id("posts-search").value.trim().toLowerCase(); box.querySelectorAll("article").forEach((a) => { a.style.display = !q || a.textContent.toLowerCase().includes(q) ? "" : "none"; }); };
+            $id("posts-search").addEventListener("input", apply);
+            new MutationObserver(apply).observe(box, { childList: true });
+        })();
+
+        /* شارة الالتزام للطالب */
+        (function () {
+            const panel = $id("student-status-panel"); if (!panel) return;
+            const b = document.createElement("div"); b.id = "commit-badge"; panel.parentNode.insertBefore(b, panel.nextSibling);
+            const upd = () => {
+                const u = currentUserProfile; if (!u || isAdmin()) { b.style.display = "none"; return; } b.style.display = "";
+                const pr = Number(u.presentDaysMonth || 0), ab = Number(u.absentDaysMonth || 0), st = Number(u.strikesCount || 0);
+                const rate = pr + ab ? pr / (pr + ab) : 1;
+                const [t, bg, bd, c] = rate >= .85 && st <= 1 ? ["🏅 طالب ملتزم — كمّل كده!", "#ecfdf5", "#a7f3d0", "#065f46"] : rate >= .6 && st <= 3 ? ["⭐ مستواك كويس — حافظ على الحضور", "#fffbeb", "#fde68a", "#92400e"] : ["⚠️ محتاج التزام أكتر في الحضور والواجب", "#fff1f2", "#fecdd3", "#9f1239"];
+                b.textContent = t; b.style.cssText += `;background:${bg};border-color:${bd};color:${c}`;
+            };
+            ["student-att-rate-text", "student-strikes-count"].forEach((i) => { const el = $id(i); if (el) new MutationObserver(upd).observe(el, { childList: true, characterData: true, subtree: true }); });
+            upd();
+        })();
+
+        /* زر الرجوع لأعلى */
+        (function () {
+            const t = document.createElement("button"); t.id = "to-top-btn"; t.type = "button"; t.setAttribute("aria-label", "لأعلى"); t.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+            t.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }); document.body.appendChild(t);
+            window.addEventListener("scroll", () => t.classList.toggle("show", window.scrollY > 500), { passive: true });
+        })();
+        document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") $id("admin-tools-modal")?.classList.add("hidden"); });
+
+
+        /* ================= v5: مواعيد الطالب فقط + ثبات السكرول + فلاتر سريعة ================= */
+        const _rscOrig = renderSchedulesCards;
+        renderSchedulesCards = function () {
+            const box = document.getElementById("schedules-cards-container"); if (!box) return;
+            if (isAdmin()) return _rscOrig();
+            const u = currentUserProfile;
+            if (!u) { box.innerHTML = ""; return; }
+            const cfg = schedulesConfig[u.grade];
+            if (!cfg) { box.innerHTML = `<div class="empty-state"><i class="fa-regular fa-calendar"></i>لا توجد مواعيد لصفك حالياً.</div>`; return; }
+            const gr = (cfg.groups || []).find((g) => g.name === u.group);
+            box.innerHTML = `<div class="my-class-hero royal-gradient"><i class="fa-solid fa-chalkboard-user"></i><div><div class="text-[11px] opacity-80 font-bold">موعد حصتك</div><div class="font-black text-sm text-khedive-gold">${escapeHtml(u.grade || "")} • ${escapeHtml(u.group || "")}</div><div class="text-xs font-bold mt-0.5">${escapeHtml(gr?.schedule || "تابع الإعلانات لمعرفة موعدك")}</div></div></div>
+              ${cfg.finalReview ? `<div class="bg-amber-50 border border-khedive-gold/50 rounded-xl px-3 py-2 text-xs font-extrabold text-khedive-burgundy"><i class="fa-solid fa-star ml-1"></i>مراجعة نهائية: ${escapeHtml(cfg.finalReview)}</div>` : ""}`;
+        };
+
+        /* منع قفز الصفحة لأعلى عند إعادة رسم القوائم */
+        const keepScroll = (fn) => function (...a) { const y = window.scrollY; const r = fn.apply(this, a); if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: "instant" }); return r; };
+        renderDoorWorkspace = keepScroll(renderDoorWorkspace); window.renderDoorWorkspace = renderDoorWorkspace;
+        renderPostsFeed = keepScroll(renderPostsFeed);
+        renderHomework = keepScroll(renderHomework);
+        syncUI = keepScroll(syncUI);
+        updateStatsAndDay10Banner = keepScroll(updateStatsAndDay10Banner);
+
+        /* فلاتر سريعة في تبويب الباب (للأدمن) */
+        (function () {
+            const grid = document.getElementById("door-grade-filter")?.parentNode; if (!grid) return;
+            const chips = [["", "الكل", "fa-users"], ["present", "حاضر", "fa-user-check"], ["absent", "غائب", "fa-user-xmark"], ["unpaid", "لم يدفع", "fa-sack-dollar"], ["rework", "إعادة واجب", "fa-rotate-left"], ["online", "فاتح الآن", "fa-wifi"], ["extra", "إضافي", "fa-plus"]];
+            const bar = document.createElement("div"); bar.className = "dchips";
+            bar.innerHTML = chips.map(([v, l, i]) => `<button type="button" class="dchip ${v === "" ? "on" : ""}" data-v="${v}"><i class="fa-solid ${i} ml-1"></i>${l}</button>`).join("");
+            grid.parentNode.insertBefore(bar, grid);
+            bar.addEventListener("click", (e) => {
+                const b = e.target.closest(".dchip"); if (!b) return;
+                document.getElementById("door-status-filter").value = b.dataset.v;
+                bar.querySelectorAll(".dchip").forEach((x) => x.classList.toggle("on", x === b));
+                window.renderDoorWorkspace();
+            });
+            document.getElementById("door-status-filter").addEventListener("change", (e) => bar.querySelectorAll(".dchip").forEach((x) => x.classList.toggle("on", x.dataset.v === e.target.value)));
+        })();
+
+
+        /* ================= v6: حركة + خروج واضح + عدّاد أرقام ================= */
+        (function () {
+            const hdr = document.querySelector("header.sticky");
+            if (hdr && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px")).observe(hdr);
+            /* زرار خروج ثابت في كارت البروفايل (يظهر للأدمن والطالب) */
+            const pg = document.getElementById("profile-grade-group");
+            if (pg) { const b = document.createElement("button"); b.type = "button"; b.id = "profile-logout-btn"; b.innerHTML = '<i class="fa-solid fa-right-from-bracket ml-1"></i>تسجيل الخروج'; b.onclick = () => window.handleLogout(); pg.parentNode.appendChild(b); }
+            /* خروج داخل أدوات الأدمن */
+            const m = document.getElementById("admin-tools-modal") || null;
+            document.addEventListener("click", (e) => { const t = e.target.closest("#admin-tools-btn"); if (t) setTimeout(() => { const body = document.getElementById("at-body"); if (body && !body.querySelector("#at-logout")) { const x = document.createElement("button"); x.id = "at-logout"; x.type = "button"; x.className = "at-btn bad"; x.innerHTML = '<i class="fa-solid fa-right-from-bracket ml-1"></i>تسجيل الخروج'; x.onclick = () => window.handleLogout(); body.appendChild(x); } }, 0); });
+            /* شريط تقدم السكرول */
+            const bar = document.createElement("div"); bar.id = "kh-progress"; document.body.appendChild(bar);
+            window.addEventListener("scroll", () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%"; }, { passive: true });
+            /* موجة عند الضغط على الأزرار */
+            document.addEventListener("pointerdown", (e) => {
+                const b = e.target.closest(".dbtn, .at-btn, .dchip, form button[type=submit]"); if (!b) return;
+                if (getComputedStyle(b).position === "static") b.style.position = "relative"; b.style.overflow = "hidden";
+                const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) / 4, s = document.createElement("span");
+                s.className = "rpl"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+                b.appendChild(s); setTimeout(() => s.remove(), 650);
+            });
+            /* عدّاد متحرك لأرقام الإحصائيات */
+            const count = (el) => {
+                if (el._anim) return; const to = parseInt(el.textContent, 10); if (isNaN(to)) return;
+                const from = Number(el._shown || 0); el._shown = to; if (from === to) return;
+                el._anim = true; const t0 = performance.now();
+                const step = (t) => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); else { el.textContent = to; el._anim = false; } };
+                requestAnimationFrame(step);
+            };
+            document.querySelectorAll(".kpi-num").forEach((el) => new MutationObserver(() => count(el)).observe(el, { childList: true, characterData: true, subtree: true }));
+        })();
 
         populateGradeSelects(); renderSchedulesCards(); applyLogos(); updateSyncBadge();
     </script>
 </body>
 </html>
-ط
