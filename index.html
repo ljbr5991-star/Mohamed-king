@@ -338,6 +338,37 @@ div:has(> #tab-feed-btn) { top:calc(var(--hdr,66px) + .35rem) !important; }
 #profile-logout-btn { margin-top:.7rem; width:100%; padding:.55rem; border-radius:.9rem; background:#dc2626; color:#fff; font-size:.75rem; font-weight:900; cursor:pointer; transition:filter .15s; } #profile-logout-btn:hover { filter:brightness(1.1); }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
 </style>
+
+<style id="khedive-v7">
+/* ===== v7: وضوح كتابة بطاقة موعد الحصة ===== */
+#schedules-cards-container > .my-class-hero { background:linear-gradient(135deg,#2a060c 0%,#4a0e17 55%,#681422 100%) !important; border:1px solid rgba(212,175,55,.6) !important; color:#fff !important; box-shadow:0 14px 30px -14px rgba(42,6,12,.7); }
+.my-class-hero .opacity-80 { opacity:1 !important; color:#fde9a8; font-size:.72rem; letter-spacing:.3px; }
+.my-class-hero .text-khedive-gold { color:#f4dc87 !important; font-size:1rem; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+.my-class-hero .font-bold.mt-0\.5 { color:#fff !important; font-size:.85rem; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+.my-class-hero i { background:rgba(244,220,135,.15); width:2.9rem; height:2.9rem; display:flex; align-items:center; justify-content:center; border-radius:.9rem; flex-shrink:0; }
+
+/* ===== v7: انتقالات (Transitions) أنعم ===== */
+:root { --ease:cubic-bezier(.22,1,.36,1); }
+@keyframes khSlide { from { opacity:0; transform:translateX(-18px) scale(.99); } to { opacity:1; transform:none; } }
+@keyframes khFade { from { opacity:0; } to { opacity:1; } }
+@keyframes khPop { from { opacity:0; transform:translateY(16px) scale(.94); } to { opacity:1; transform:none; } }
+@keyframes khTabPop { 0% { transform:scale(.88); } 60% { transform:scale(1.06); } 100% { transform:scale(1); } }
+#feed-section, #schedules-section, #door-section, #homework-section, #chat-section { animation:khSlide .5s var(--ease) both; }
+#welcome-card, #admin-kpi-row, #announcement-banner { animation:khSlide .55s var(--ease) both; }
+#admin-kpi-row .kpi:nth-child(1) { animation:khPop .5s var(--ease) .05s both; } #admin-kpi-row .kpi:nth-child(2) { animation:khPop .5s var(--ease) .12s both; }
+#admin-kpi-row .kpi:nth-child(3) { animation:khPop .5s var(--ease) .19s both; } #admin-kpi-row .kpi:nth-child(4) { animation:khPop .5s var(--ease) .26s both; }
+#app-screen:not(.hidden), #auth-screen { animation-name:khFade; animation-duration:.6s; animation-fill-mode:both; }
+#login-form:not(.hidden), #signup-form:not(.hidden), #banned-banner:not(.hidden), #pending-approval-banner:not(.hidden) { animation:khPop .4s var(--ease) both; }
+[id$="-modal"]:not(.hidden) { animation:khFade .22s ease both; }
+[id$="-modal"]:not(.hidden) > div { animation:khPop .35s var(--ease) both; }
+#tab-feed-btn.royal-gradient, #tab-schedules-btn.royal-gradient, #tab-door-btn.royal-gradient, #tab-homework-btn.royal-gradient, #tab-chat-btn.royal-gradient { animation:khTabPop .35s var(--ease); }
+.mnav-btn.active i { animation:khTabPop .4s var(--ease); display:inline-block; }
+#toast-container > div { animation:khSlide .4s var(--ease) both; transition:opacity .3s, transform .3s; }
+#tab-feed-btn, #tab-schedules-btn, #tab-door-btn, #tab-homework-btn, #tab-chat-btn, .mnav-btn, #theme-toggle-btn, #sync-status-btn { transition:background .3s var(--ease), color .3s var(--ease), transform .2s var(--ease), box-shadow .3s; }
+body, .bg-white, header.sticky, #mobile-nav, input, select, textarea { transition:background-color .4s ease, color .4s ease, border-color .3s ease; }
+a, button { transition-property:transform, filter, box-shadow, background-color, color, opacity; transition-duration:.2s; }
+button:active { transform:scale(.97); }
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-khedive-surface text-gray-900 pb-16 lg:pb-0">
 
