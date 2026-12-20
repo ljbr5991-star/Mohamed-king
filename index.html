@@ -247,7 +247,6 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #c8b273; border-radius: 999px; }
 
-        /* الوضع الليلي الثابت بدون وميض */
         html.dark {
             --kh-line: #3a2329;
             --kh-card: #1d0f13;
@@ -313,12 +312,12 @@
                 <form id="login-form" class="space-y-3.5">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">البريد الإلكتروني</label>
-                        <input type="email" id="login-email" required dir="ltr" placeholder="student@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-left outline-none">
+                        <input type="email" id="login-email" required autocomplete="email" dir="ltr" placeholder="student@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-left outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">كلمة المرور</label>
                         <div class="relative">
-                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none">
+                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none">
                             <button type="button" data-toggle-pass="login-password" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
                         </div>
                     </div>
@@ -328,17 +327,17 @@
                 <form id="signup-form" class="hidden space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">الاسم الكامل</label>
-                        <input type="text" id="signup-name" required minlength="2" placeholder="اسم الطالب" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none">
+                        <input type="text" id="signup-name" required minlength="2" maxlength="100" placeholder="اسم الطالب" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">البريد الإلكتروني</label>
-                            <input type="email" id="signup-email" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm text-left outline-none">
+                            <input type="email" id="signup-email" required autocomplete="email" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm text-left outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">كلمة المرور</label>
                             <div class="relative">
-                                <input type="password" id="signup-password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm outline-none">
+                                <input type="password" id="signup-password" required minlength="6" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm outline-none">
                                 <button type="button" data-toggle-pass="signup-password" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
                             </div>
                         </div>
@@ -671,12 +670,12 @@
                 <div id="homework-section" class="hidden space-y-4">
                     <div id="admin-homework-creator" class="card-surface p-4 border-khedive-gold/50">
                         <form id="create-hw-form" class="space-y-2.5">
-                            <input type="text" id="hw-title" required placeholder="عنوان الواجب" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                            <input type="text" id="hw-title" required maxlength="160" placeholder="عنوان الواجب" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                             <div class="grid grid-cols-2 gap-2">
                                 <select id="hw-grade" class="px-3 py-2 rounded-xl border text-xs font-bold bg-white"></select>
                                 <input type="date" id="hw-due-date" required class="px-3 py-2 rounded-xl border text-xs font-bold">
                             </div>
-                            <textarea id="hw-desc" rows="2" required placeholder="تفاصيل الواجب..." class="w-full px-3 py-2 rounded-xl border text-xs"></textarea>
+                            <textarea id="hw-desc" rows="2" required maxlength="1500" placeholder="تفاصيل الواجب..." class="w-full px-3 py-2 rounded-xl border text-xs"></textarea>
                             <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer">نشر الواجب</button>
                         </form>
                     </div>
@@ -714,7 +713,7 @@
                 <button type="button" data-close="add-student-modal" class="text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="add-student-form" class="p-5 space-y-3 text-xs">
-                <input type="text" id="ns-name" required minlength="2" placeholder="اسم الطالب الكامل" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <input type="text" id="ns-name" required minlength="2" maxlength="100" placeholder="اسم الطالب الكامل" class="w-full border rounded-xl px-3 py-2 font-bold">
                 <div class="grid grid-cols-2 gap-2">
                     <input type="tel" id="ns-student-phone" dir="ltr" placeholder="رقم الطالب" class="border rounded-xl px-3 py-2">
                     <input type="tel" id="ns-parent-phone" required dir="ltr" placeholder="رقم ولي الأمر" class="border rounded-xl px-3 py-2">
@@ -740,7 +739,7 @@
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
             <div class="royal-gradient text-white px-5 py-3.5 flex justify-between"><h3 class="font-black text-sm text-khedive-gold">تعديل الاسم</h3><button type="button" data-close="edit-name-modal" class="cursor-pointer"><i class="fa-solid fa-xmark"></i></button></div>
             <form id="edit-name-form" class="p-5 space-y-3">
-                <input type="text" id="edit-name-input" required minlength="2" class="w-full px-4 py-2.5 rounded-xl border text-sm font-bold">
+                <input type="text" id="edit-name-input" required minlength="2" maxlength="100" class="w-full px-4 py-2.5 rounded-xl border text-sm font-bold">
                 <button type="submit" class="w-full py-2.5 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer">حفظ</button>
             </form>
         </div>
@@ -977,6 +976,14 @@
   <text x="300" y="526" text-anchor="middle" fill="#2a060c" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="46" font-weight="900">الخديوي</text>
 </svg>`);
 
+        const ALLOWED_USER_FIELDS = new Set([
+            "name", "email", "studentPhone", "parentPhone", "grade", "group",
+            "status", "banReason", "attendanceStatus", "levelStatus",
+            "strikesCount", "extraSessionsCount", "reworkHomework",
+            "presentDaysMonth", "absentDaysMonth", "feesStatus", "feesPaid", "feesTotal",
+            "isOnline", "lastSeenMs", "lastAttendanceDateKey"
+        ]);
+
         /* ==================== تهيئة Firebase ==================== */
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -1011,16 +1018,30 @@
             }
         };
 
-        /* ==================== أدوات مساعدة ==================== */
+        /* ==================== أدوات مساعدة وأمان ==================== */
         const $ = (id) => document.getElementById(id);
         const isAdmin = () => Boolean(state.profile && state.profile.role === "admin");
         const isBanned = () => Boolean(state.profile && !isAdmin() && state.profile.status === "banned");
         const isApproved = () => Boolean(state.profile && (isAdmin() || state.profile.status === "approved"));
         const isActiveStudent = (u) => Boolean(u && u.role !== "admin" && u.status === "approved");
         const isUserOnline = (u) => Boolean(u && u.isOnline && (Date.now() - Number(u.lastSeenMs || 0) < ONLINE_WINDOW_MS));
-        const escapeHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const escapeHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        const escapeAttr = (s) => escapeHtml(s).replace(/`/g, "&#96;");
         const getInitials = (n) => String(n || "خ").trim().charAt(0) || "خ";
         const makeClientId = (prefix = "op") => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const todayKey = () => new Date().toISOString().slice(0, 10);
+
+        function sanitizeUserPatch(rawPatch, allowAdminFields = false) {
+            const clean = {};
+            if (!rawPatch || typeof rawPatch !== "object") return clean;
+            Object.entries(rawPatch).forEach(([k, v]) => {
+                if (k === "role" || k === "uid" || k === "id" || k === "createdAt") return;
+                if (!ALLOWED_USER_FIELDS.has(k)) return;
+                if (!allowAdminFields && (k === "status" || k === "banReason" || k === "attendanceStatus" || k === "levelStatus" || k === "strikesCount" || k === "extraSessionsCount" || k === "reworkHomework" || k === "presentDaysMonth" || k === "absentDaysMonth" || k === "feesStatus" || k === "feesPaid" || k === "feesTotal")) return;
+                clean[k] = v;
+            });
+            return clean;
+        }
 
         function authErrorMessage(err) {
             const code = err?.code || "";
@@ -1169,12 +1190,14 @@
         }
 
         async function commitBatchedUpdates(entries) {
+            if (!isAdmin()) return 0;
             let committed = 0;
             for (let i = 0; i < entries.length; i += MAX_BATCH_OPS) {
                 const chunk = entries.slice(i, i + MAX_BATCH_OPS);
                 const batch = writeBatch(db);
                 chunk.forEach(({ docId, data }) => {
-                    batch.set(doc(db, "users", docId), { ...data, updatedAt: serverTimestamp() }, { merge: true });
+                    const clean = sanitizeUserPatch(data, true);
+                    batch.set(doc(db, "users", docId), { ...clean, updatedAt: serverTimestamp() }, { merge: true });
                 });
                 await batch.commit();
                 committed += chunk.length;
@@ -1237,12 +1260,18 @@
             for (const item of q) {
                 try {
                     if (item.type === "setUser") {
-                        await setDoc(doc(db, "users", item.docId), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
+                        const isSelf = item.docId === state.authUser?.uid;
+                        if (!isAdmin() && !isSelf) { remaining.push(item); continue; }
+                        const clean = sanitizeUserPatch(item.data, isAdmin());
+                        await setDoc(doc(db, "users", item.docId), { ...clean, updatedAt: serverTimestamp() }, { merge: true });
                     } else if (item.type === "deleteUser") {
+                        if (!isAdmin()) { remaining.push(item); continue; }
                         await deleteDoc(doc(db, "users", item.docId));
                     } else if (item.type === "setSchedule") {
+                        if (!isAdmin()) { remaining.push(item); continue; }
                         await setDoc(doc(db, "schedule_config", "main"), { grades: item.data, updatedAt: serverTimestamp() }, { merge: true });
                     } else if (item.type === "setAnnouncement") {
+                        if (!isAdmin()) { remaining.push(item); continue; }
                         await setDoc(doc(db, "schedule_config", "announcement"), { ...item.data, updatedAt: serverTimestamp() }, { merge: true });
                     } else if (item.type === "addPost") {
                         await setDoc(doc(db, "posts", item.docId), { ...item.data, createdAt: serverTimestamp() });
@@ -1250,6 +1279,7 @@
                         if (!isAdmin()) { remaining.push(item); continue; }
                         await setDoc(doc(db, "posts", item.docId), { ...item.data }, { merge: true });
                     } else if (item.type === "addAssignment") {
+                        if (!isAdmin()) { remaining.push(item); continue; }
                         await setDoc(doc(db, "assignments", item.docId), { ...item.data, createdAt: serverTimestamp() });
                     }
                     synced++;
@@ -1453,13 +1483,13 @@
             }
         });
 
-        /* ==================== المصادقة (بدون منح صلاحية admin في العميل) ==================== */
+        /* ==================== المصادقة ==================== */
         async function handleLogin(e) {
             e.preventDefault();
             const btn = $("login-submit-btn");
             btn.disabled = true;
             try {
-                const email = $("login-email").value.trim();
+                const email = $("login-email").value.trim().toLowerCase();
                 const pass = $("login-password").value;
                 await signInWithEmailAndPassword(auth, email, pass);
                 showToast("تم تسجيل الدخول بنجاح.", "success");
@@ -1498,6 +1528,7 @@
                     grade,
                     group,
                     attendanceStatus: "unset",
+                    lastAttendanceDateKey: "",
                     levelStatus: "standard_level",
                     strikesCount: 0,
                     extraSessionsCount: 0,
@@ -1540,7 +1571,7 @@
                 if (!el) return;
                 const prev = el.value;
                 el.innerHTML = (includeAll ? `<option value="">${escapeHtml(allLabel)}</option>` : "") +
-                    grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+                    grades.map((g) => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("");
                 if (prev && (grades.includes(prev) || (includeAll && prev === ""))) el.value = prev;
             };
             fill("signup-grade");
@@ -1551,7 +1582,7 @@
             const pg = $("post-grade-select");
             if (pg) {
                 const prev = pg.value;
-                pg.innerHTML = `<option value="عام للجميع">عام للجميع</option>` + grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+                pg.innerHTML = `<option value="عام للجميع">عام للجميع</option>` + grades.map((g) => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("");
                 if (prev) pg.value = prev;
             }
         }
@@ -1560,13 +1591,13 @@
             const g = $("signup-grade")?.value;
             const groups = state.schedulesConfig[g]?.groups || [];
             const el = $("signup-group");
-            if (el) el.innerHTML = groups.map((x) => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)} — ${escapeHtml(x.schedule)}</option>`).join("");
+            if (el) el.innerHTML = groups.map((x) => `<option value="${escapeAttr(x.name)}">${escapeHtml(x.name)} — ${escapeHtml(x.schedule)}</option>`).join("");
         }
 
         function populateNewStudentGroups() {
             const g = $("ns-grade")?.value;
             const groups = state.schedulesConfig[g]?.groups || [];
-            $("ns-group").innerHTML = groups.map((x) => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join("");
+            $("ns-group").innerHTML = groups.map((x) => `<option value="${escapeAttr(x.name)}">${escapeHtml(x.name)}</option>`).join("");
         }
 
         function populateDoorGroupFilter() {
@@ -1585,7 +1616,7 @@
                     if (isActiveStudent(u) && (!gf || u.grade === gf) && u.group) names.add(u.group);
                 });
             }
-            grpSel.innerHTML = `<option value="">كل المجموعات</option>` + Array.from(names).map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+            grpSel.innerHTML = `<option value="">كل المجموعات</option>` + Array.from(names).map((n) => `<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`).join("");
             if (prev && names.has(prev)) grpSel.value = prev;
         }
 
@@ -1769,11 +1800,11 @@
                     <div class="font-black text-khedive-burgundy">${escapeHtml(grade)}</div>
                     ${(cfg.groups || []).map((gr, gri) => `
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                            <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="name" value="${escapeHtml(gr.name)}" class="border rounded-lg px-2.5 py-1 font-bold">
-                            <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="schedule" value="${escapeHtml(gr.schedule)}" class="border rounded-lg px-2.5 py-1">
+                            <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="name" value="${escapeAttr(gr.name)}" class="border rounded-lg px-2.5 py-1 font-bold">
+                            <input data-sched-g="${gi}" data-sched-gr="${gri}" data-field="schedule" value="${escapeAttr(gr.schedule)}" class="border rounded-lg px-2.5 py-1">
                         </div>
                     `).join("")}
-                    <input data-review-g="${gi}" value="${escapeHtml(cfg.finalReview || "")}" class="w-full border rounded-lg px-2.5 py-1.5 bg-amber-50/50">
+                    <input data-review-g="${gi}" value="${escapeAttr(cfg.finalReview || "")}" class="w-full border rounded-lg px-2.5 py-1.5 bg-amber-50/50">
                 </div>
             `).join("");
         }
@@ -1829,13 +1860,14 @@
         async function updateUserWithUndo(uid, patch, undoLabel) {
             const u = state.usersMap.get(uid);
             if (!u || !isAdmin()) return;
+            const safePatch = sanitizeUserPatch(patch, true);
             const prev = {};
-            Object.keys(patch).forEach((k) => { prev[k] = u[k]; });
-            Object.assign(u, patch);
+            Object.keys(safePatch).forEach((k) => { prev[k] = u[k]; });
+            Object.assign(u, safePatch);
             saveUsersCache();
             updateStatsAndDay10Banner();
             renderDoorWorkspace();
-            await enqueueOrRun({ type: "setUser", docId: uid, data: patch });
+            await enqueueOrRun({ type: "setUser", docId: uid, data: safePatch });
             if (undoLabel) {
                 showUndo(undoLabel, async () => {
                     Object.assign(u, prev);
@@ -1892,13 +1924,13 @@
                 const pr = Number(u.presentDaysMonth || 0);
                 const ab = Number(u.absentDaysMonth || 0);
                 const rate = pr + ab > 0 ? Math.round((pr / (pr + ab)) * 100) : null;
-                const feeChip = u.feesStatus === "paid" ? '<span class="chip ok">خالص</span>' : u.feesStatus === "partial" ? `<span class="chip warn">جزئي ${u.feesPaid || 0}/${u.feesTotal || 0}</span>` : '<span class="chip bad">لم يدفع</span>';
+                const feeChip = u.feesStatus === "paid" ? '<span class="chip ok">خالص</span>' : u.feesStatus === "partial" ? `<span class="chip warn">جزئي ${Number(u.feesPaid || 0)}/${Number(u.feesTotal || 0)}</span>` : '<span class="chip bad">لم يدفع</span>';
                 const attChip = u.attendanceStatus === "present" ? '<span class="chip ok">حاضر اليوم</span>' : u.attendanceStatus === "absent" ? '<span class="chip bad">غائب اليوم</span>' : '<span class="chip mute">لم يُسجَّل</span>';
                 const cls = u.attendanceStatus === "present" ? "is-present" : u.attendanceStatus === "absent" ? "is-absent" : "";
-                const pp = String(u.parentPhone || "").trim();
-                const sp = String(u.studentPhone || "").trim();
+                const pp = String(u.parentPhone || "").replace(/[^0-9+]/g, "");
+                const sp = String(u.studentPhone || "").replace(/[^0-9+]/g, "");
                 return `
-                <div class="door-card ${cls}" data-uid="${escapeHtml(u.id)}">
+                <div class="door-card ${cls}" data-uid="${escapeAttr(u.id)}">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="door-avatar ${online ? "on" : ""}">${escapeHtml(getInitials(u.name))}</div>
@@ -1919,8 +1951,8 @@
                         <button type="button" data-action="paid" class="dbtn teal">دفع</button>
                         <button type="button" data-action="unpaid" class="dbtn dark">لم يدفع</button>
                         <button type="button" data-action="fees-modal" class="dbtn gold"><i class="fa-solid fa-coins"></i>دفعة</button>
-                        ${pp ? `<a href="tel:${escapeHtml(pp)}" class="dbtn sky"><i class="fa-solid fa-phone"></i>ولي الأمر</a>` : ""}
-                        ${sp ? `<a href="tel:${escapeHtml(sp)}" class="dbtn sky"><i class="fa-solid fa-mobile-screen"></i>الطالب</a>` : ""}
+                        ${pp ? `<a href="tel:${escapeAttr(pp)}" class="dbtn sky"><i class="fa-solid fa-phone"></i>ولي الأمر</a>` : ""}
+                        ${sp ? `<a href="tel:${escapeAttr(sp)}" class="dbtn sky"><i class="fa-solid fa-mobile-screen"></i>الطالب</a>` : ""}
                         <button type="button" data-action="ban" class="dbtn wine">حظر</button>
                         <button type="button" data-action="delete" class="dbtn bad">حذف</button>
                     </div>
@@ -1931,19 +1963,19 @@
             const reworks = active.filter((u) => Boolean(u.reworkHomework));
             setHtmlIfChanged($("eod-rework-list"), reworks.length ? reworks.map((u) => {
                 const wa = waLink(u.parentPhone, `السلام عليكم، مطلوب إعادة واجب الطالب ${u.name} (${u.grade || ""}).`);
-                return `<div class="bg-orange-50 border border-orange-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone || "-")}</strong></span>${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>` : ""}</div>`;
+                return `<div class="bg-orange-50 border border-orange-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone || "-")}</strong></span>${wa ? `<a href="${escapeAttr(wa)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>` : ""}</div>`;
             }).join("") : `<p class="text-gray-400">لا يوجد.</p>`);
 
             const unpaid = active.filter((u) => u.feesStatus !== "paid");
             setHtmlIfChanged($("eod-unpaid-list"), unpaid.length ? unpaid.map((u) => {
                 const wa = waLink(u.parentPhone, `السلام عليكم، نذكركم بمصاريف الشهر للطالب ${u.name} (${u.grade || ""}).`);
-                return `<div class="bg-rose-50 border border-rose-300 rounded-xl p-2 flex justify-between items-center" data-uid="${escapeHtml(u.id)}"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone || "-")}</strong></span><div class="flex gap-1.5"><button type="button" data-action="paid" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold cursor-pointer">تم الدفع</button>${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>` : ""}</div></div>`;
+                return `<div class="bg-rose-50 border border-rose-300 rounded-xl p-2 flex justify-between items-center" data-uid="${escapeAttr(u.id)}"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone || "-")}</strong></span><div class="flex gap-1.5"><button type="button" data-action="paid" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold cursor-pointer">تم الدفع</button>${wa ? `<a href="${escapeAttr(wa)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>` : ""}</div></div>`;
             }).join("") : `<p class="text-emerald-700 font-bold">الكل دفع.</p>`);
 
             const absents = active.filter((u) => u.attendanceStatus === "absent");
             setHtmlIfChanged($("eod-absent-list"), absents.length ? absents.map((u) => {
                 const wa = waLink(u.parentPhone, `السلام عليكم، غياب الطالب ${u.name} اليوم (${u.grade || ""}).`);
-                return `<div class="bg-rose-50 border border-rose-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone || "-")}</strong></span>${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>` : ""}</div>`;
+                return `<div class="bg-rose-50 border border-rose-200 rounded-xl p-2 flex justify-between items-center"><span><strong>${escapeHtml(u.name)}</strong> • <strong dir="ltr">${escapeHtml(u.parentPhone || "-")}</strong></span>${wa ? `<a href="${escapeAttr(wa)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">واتساب</a>` : ""}</div>`;
             }).join("") : `<p class="text-gray-400">لا يوجد.</p>`);
 
             const extras = active.filter((u) => u.levelStatus === "added_level" || Number(u.strikesCount || 0) > STRIKE_EXTRA_THRESHOLD);
@@ -1955,7 +1987,7 @@
             if (!isAdmin()) return;
             const pending = Array.from(state.usersMap.values()).filter((u) => u.role !== "admin" && u.status === "pending");
             const html = pending.length ? pending.map((u) => `
-                <div class="bg-amber-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs" data-uid="${escapeHtml(u.id)}">
+                <div class="bg-amber-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs" data-uid="${escapeAttr(u.id)}">
                     <div><strong>${escapeHtml(u.name)}</strong> • ${escapeHtml(u.grade || "")} • ${escapeHtml(u.group || "")}</div>
                     <div class="flex gap-2">
                         <button type="button" data-action="approve" class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">موافقة</button>
@@ -1972,7 +2004,7 @@
             const sq = ($("admin-account-search")?.value || "").trim().toLowerCase();
             const list = Array.from(state.usersMap.values()).filter((u) => !sq || [u.name, u.email, u.studentPhone, u.parentPhone, u.grade].some((v) => String(v || "").toLowerCase().includes(sq)));
             const html = list.map((u) => `
-                <div class="bg-gray-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs" data-uid="${escapeHtml(u.id)}">
+                <div class="bg-gray-50 border rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2 text-xs" data-uid="${escapeAttr(u.id)}">
                     <div>
                         <strong>${escapeHtml(u.name)}</strong>
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${u.status === "approved" ? "bg-emerald-100 text-emerald-800" : u.status === "banned" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"}">${u.status === "approved" ? "معتمد" : u.status === "banned" ? "محظور" : "معلق"}</span>
@@ -2077,7 +2109,7 @@
             showToast("تم تصدير CSV.", "success");
         }
 
-        /* ==================== المنشورات (موافقة/رفض + رد الأدمن فقط) + الواجبات ==================== */
+        /* ==================== المنشورات والواجبات ==================== */
         function getApprovalBadge(status) {
             if (status === "pending") return '<span class="chip warn"><i class="fa-regular fa-clock"></i>بانتظار الموافقة</span>';
             if (status === "rejected") return '<span class="chip bad"><i class="fa-solid fa-ban"></i>مرفوض</span>';
@@ -2131,13 +2163,13 @@
                             <button type="button" data-post-action="toggle-reply" class="dbtn gold"><i class="fa-solid fa-reply"></i>${p.adminReply ? "تعديل الرد" : "رد الأدمن"}</button>
                         </div>
                         <form data-reply-form class="hidden flex flex-col sm:flex-row gap-2">
-                            <input type="text" data-reply-input maxlength="800" value="${escapeHtml(p.adminReply || "")}" placeholder="اكتب رد الأدمن على المنشور..." class="flex-1 px-3 py-2 rounded-xl border text-xs outline-none">
+                            <input type="text" data-reply-input maxlength="800" value="${escapeAttr(p.adminReply || "")}" placeholder="اكتب رد الأدمن على المنشور..." class="flex-1 px-3 py-2 rounded-xl border text-xs outline-none">
                             <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-khedive-gold text-xs font-black cursor-pointer">حفظ الرد</button>
                         </form>
                     </div>` : "";
 
                 return `
-                <article class="card-surface space-y-2.5 ${p.isPinned ? "is-pinned" : ""} ${statusCls}" data-post-id="${escapeHtml(p.id)}">
+                <article class="card-surface space-y-2.5 ${p.isPinned ? "is-pinned" : ""} ${statusCls}" data-post-id="${escapeAttr(p.id)}">
                     <div class="flex justify-between items-start gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-9 h-9 shrink-0 rounded-full royal-gradient text-khedive-gold font-black text-xs flex items-center justify-center">${escapeHtml(getInitials(name))}</span>
@@ -2170,7 +2202,7 @@
             const list = mergeById(state.serverAssignments, "addAssignment")
                 .filter((a) => isAdmin() || a.grade === state.profile?.grade);
             const html = list.length ? list.map((a) => `
-                <div class="card-surface p-4 border-r-4 border-orange-600" data-hw-id="${escapeHtml(a.id)}">
+                <div class="card-surface p-4 border-r-4 border-orange-600" data-hw-id="${escapeAttr(a.id)}">
                     <div class="flex justify-between items-center gap-2">
                         <div>
                             <strong class="text-sm text-khedive-burgundy">${escapeHtml(a.title)}</strong>
@@ -2259,12 +2291,19 @@
                 $("eod-unpaid-card")?.scrollIntoView({ behavior: "smooth" });
             });
 
+            const modalIds = ["add-student-modal", "edit-name-modal", "admin-modal", "admin-tools-modal", "account-edit-modal", "fees-modal", "announce-modal", "confirm-modal"];
             document.querySelectorAll("[data-close]").forEach((b) => {
                 b.addEventListener("click", () => $(b.dataset.close)?.classList.add("hidden"));
             });
+            modalIds.forEach((id) => {
+                const m = $(id);
+                m?.addEventListener("click", (e) => {
+                    if (e.target === m) m.classList.add("hidden");
+                });
+            });
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
-                    ["add-student-modal", "edit-name-modal", "admin-modal", "admin-tools-modal", "account-edit-modal", "fees-modal", "announce-modal", "confirm-modal"].forEach((id) => $(id)?.classList.add("hidden"));
+                    modalIds.forEach((id) => $(id)?.classList.add("hidden"));
                 }
             });
 
@@ -2290,6 +2329,7 @@
             $("edit-name-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 const name = $("edit-name-input").value.trim();
+                if (name.length < 2) return;
                 state.profile.name = name;
                 syncUI();
                 await enqueueOrRun({ type: "setUser", docId: state.authUser.uid, data: { name } });
@@ -2360,7 +2400,7 @@
             $("open-add-student-btn").addEventListener("click", () => {
                 if (!isAdmin()) return;
                 const grades = Object.keys(state.schedulesConfig);
-                $("ns-grade").innerHTML = grades.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+                $("ns-grade").innerHTML = grades.map((g) => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("");
                 populateNewStudentGroups();
                 $("add-student-modal").classList.remove("hidden");
             });
@@ -2380,6 +2420,7 @@
                     grade: $("ns-grade").value,
                     group: $("ns-group").value,
                     attendanceStatus: "unset",
+                    lastAttendanceDateKey: "",
                     levelStatus: "standard_level",
                     strikesCount: 0,
                     extraSessionsCount: 0,
@@ -2440,7 +2481,8 @@
                 openConfirm("بدء يوم جديد", `مسح حضور وغياب اليوم لعدد (${targets.length}) طالب مطابقين للفلتر الحالي؟`, "تأكيد", async () => {
                     const entries = targets.map((u) => {
                         u.attendanceStatus = "unset";
-                        return { docId: u.id, data: { attendanceStatus: "unset" } };
+                        u.lastAttendanceDateKey = "";
+                        return { docId: u.id, data: { attendanceStatus: "unset", lastAttendanceDateKey: "" } };
                     });
                     saveUsersCache();
                     if (navigator.onLine) {
@@ -2486,11 +2528,21 @@
                 if (!u) return;
 
                 if (action === "present" || action === "absent") {
-                    const patch = { attendanceStatus: action };
-                    if (u.attendanceStatus !== action) {
-                        if (action === "present") patch.presentDaysMonth = Number(u.presentDaysMonth || 0) + 1;
-                        if (action === "absent") patch.absentDaysMonth = Number(u.absentDaysMonth || 0) + 1;
+                    const prevStatus = u.attendanceStatus || "unset";
+                    let nextPresent = Math.max(0, Number(u.presentDaysMonth || 0));
+                    let nextAbsent = Math.max(0, Number(u.absentDaysMonth || 0));
+                    if (prevStatus !== action) {
+                        if (prevStatus === "present") nextPresent = Math.max(0, nextPresent - 1);
+                        if (prevStatus === "absent") nextAbsent = Math.max(0, nextAbsent - 1);
+                        if (action === "present") nextPresent += 1;
+                        if (action === "absent") nextAbsent += 1;
                     }
+                    const patch = {
+                        attendanceStatus: action,
+                        lastAttendanceDateKey: todayKey(),
+                        presentDaysMonth: nextPresent,
+                        absentDaysMonth: nextAbsent
+                    };
                     await updateUserWithUndo(uid, patch, `تم تسجيل ${u.name} (${action === "present" ? "حاضر" : "غائب"})`);
                 } else if (action === "strike") {
                     const next = Number(u.strikesCount || 0) + 1;
@@ -2535,23 +2587,33 @@
                     });
                 } else if (action === "edit") {
                     const grades = Object.keys(state.schedulesConfig);
+                    const initialGrade = grades.includes(u.grade) ? u.grade : grades[0];
+                    const renderGroupOptions = (gradeKey, selectedGroup) => {
+                        const grps = state.schedulesConfig[gradeKey]?.groups || [];
+                        return grps.map((g) => `<option value="${escapeAttr(g.name)}" ${g.name === selectedGroup ? "selected" : ""}>${escapeHtml(g.name)}</option>`).join("");
+                    };
                     $("account-edit-body").innerHTML = `
                         <form id="account-edit-form" class="space-y-3">
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <label class="space-y-1"><span class="font-bold">الاسم</span><input id="ea-name" value="${escapeHtml(u.name || "")}" class="w-full border rounded-xl px-3 py-1.5 font-bold"></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label class="space-y-1"><span class="font-bold">الاسم</span><input id="ea-name" value="${escapeAttr(u.name || "")}" class="w-full border rounded-xl px-3 py-1.5 font-bold"></label>
                                 <label class="space-y-1"><span class="font-bold">الحالة</span><select id="ea-status" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold"><option value="approved" ${u.status === "approved" ? "selected" : ""}>مفعّل</option><option value="pending" ${u.status === "pending" ? "selected" : ""}>معلق</option><option value="banned" ${u.status === "banned" ? "selected" : ""}>محظور</option></select></label>
-                                <label class="space-y-1"><span class="font-bold">الصف</span><select id="ea-grade" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold">${grades.map((g) => `<option value="${escapeHtml(g)}" ${u.grade === g ? "selected" : ""}>${escapeHtml(g)}</option>`).join("")}</select></label>
-                                <label class="space-y-1"><span class="font-bold">فلوس الشهر</span><select id="ea-fees-status" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold"><option value="unpaid" ${u.feesStatus !== "paid" && u.feesStatus !== "partial" ? "selected" : ""}>لم يُدفع</option><option value="partial" ${u.feesStatus === "partial" ? "selected" : ""}>جزئي</option><option value="paid" ${u.feesStatus === "paid" ? "selected" : ""}>خالص</option></select></label>
+                                <label class="space-y-1"><span class="font-bold">الصف</span><select id="ea-grade" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold">${grades.map((g) => `<option value="${escapeAttr(g)}" ${initialGrade === g ? "selected" : ""}>${escapeHtml(g)}</option>`).join("")}</select></label>
+                                <label class="space-y-1"><span class="font-bold">المجموعة</span><select id="ea-group" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold">${renderGroupOptions(initialGrade, u.group)}</select></label>
+                                <label class="space-y-1 sm:col-span-2"><span class="font-bold">فلوس الشهر</span><select id="ea-fees-status" class="w-full border rounded-xl px-3 py-1.5 bg-white font-bold"><option value="unpaid" ${u.feesStatus !== "paid" && u.feesStatus !== "partial" ? "selected" : ""}>لم يُدفع</option><option value="partial" ${u.feesStatus === "partial" ? "selected" : ""}>جزئي</option><option value="paid" ${u.feesStatus === "paid" ? "selected" : ""}>خالص</option></select></label>
                             </div>
                             <div class="flex justify-end"><button type="submit" class="px-5 py-2 rounded-xl royal-gradient text-khedive-gold font-black cursor-pointer">حفظ</button></div>
                         </form>
                     `;
+                    $("ea-grade")?.addEventListener("change", (ev) => {
+                        $("ea-group").innerHTML = renderGroupOptions(ev.target.value, "");
+                    });
                     $("account-edit-form").addEventListener("submit", async (ev) => {
                         ev.preventDefault();
                         const patch = {
                             name: $("ea-name").value.trim(),
                             status: $("ea-status").value,
                             grade: $("ea-grade").value,
+                            group: $("ea-group").value,
                             feesStatus: $("ea-fees-status").value
                         };
                         Object.assign(u, patch);
