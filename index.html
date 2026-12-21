@@ -709,28 +709,34 @@
     <div id="add-student-modal" class="hidden fixed inset-0 z-[75] bg-black/70 flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl shadow-2xl border-2 border-khedive-gold/60 w-full max-w-lg overflow-hidden">
             <div class="royal-gradient text-white px-5 py-3.5 flex justify-between items-center">
-                <h3 class="font-black text-sm text-khedive-gold">إضافة طالب جديد</h3>
+                <h3 class="font-black text-sm text-khedive-gold">إضافة طالب جديد (إنشاء حساب)</h3>
                 <button type="button" data-close="add-student-modal" class="text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="add-student-form" class="p-5 space-y-3 text-xs">
-                <input type="text" id="ns-name" required minlength="2" maxlength="100" placeholder="اسم الطالب الكامل" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <input type="text" id="ns-name" required minlength="2" maxlength="100" placeholder="الاسم الكامل للطالب" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="email" id="ns-email" required autocomplete="email" dir="ltr" placeholder="البريد الإلكتروني (للدخول)" class="border rounded-xl px-3 py-2 text-left">
+                    <div class="relative">
+                        <input type="password" id="ns-password" required minlength="6" autocomplete="new-password" placeholder="كلمة المرور (6 أحرف+)" class="w-full border rounded-xl px-3 py-2 pl-9">
+                        <button type="button" data-toggle-pass="ns-password" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="tel" id="ns-student-phone" dir="ltr" placeholder="رقم الطالب" class="border rounded-xl px-3 py-2">
-                    <input type="tel" id="ns-parent-phone" required dir="ltr" placeholder="رقم ولي الأمر" class="border rounded-xl px-3 py-2">
+                    <input type="tel" id="ns-student-phone" required dir="ltr" placeholder="رقم الطالب" class="border rounded-xl px-3 py-2 text-left">
+                    <input type="tel" id="ns-parent-phone" required dir="ltr" placeholder="رقم ولي الأمر" class="border rounded-xl px-3 py-2 text-left">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <select id="ns-grade" class="border rounded-xl px-3 py-2 bg-white font-bold"></select>
                     <select id="ns-group" class="border rounded-xl px-3 py-2 bg-white font-bold"></select>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 gap-2">
                     <select id="ns-fees" class="border rounded-xl px-3 py-2 bg-white font-bold">
                         <option value="unpaid">لم يدفع الشهر</option>
                         <option value="paid">دفع الشهر (خالص)</option>
                         <option value="partial">دفع جزئي</option>
                     </select>
-                    <input type="email" id="ns-email" dir="ltr" placeholder="بريد إلكتروني (اختياري)" class="border rounded-xl px-3 py-2">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl royal-gradient text-khedive-gold font-black cursor-pointer">حفظ الطالب</button>
+                <button type="submit" id="ns-submit-btn" class="w-full py-2.5 rounded-xl royal-gradient text-khedive-gold font-black cursor-pointer">إنشاء الحساب وحفظ الطالب</button>
             </form>
         </div>
     </div>
@@ -833,7 +839,7 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getAuth,
             onAuthStateChanged,
@@ -1061,6 +1067,20 @@
                 return "محاولات كثيرة متتالية، انتظر قليلاً ثم حاول مرة أخرى.";
             }
             return err?.message || "حدث خطأ غير متوقع.";
+        }
+
+        async function createStudentAuthAccount({ email, password, name }) {
+            const secondaryName = `khedive_student_creator_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            const secondaryApp = initializeApp(firebaseConfig, secondaryName);
+            const secondaryAuth = getAuth(secondaryApp);
+            try {
+                const cred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                return cred.user.uid;
+            } finally {
+                await signOut(secondaryAuth).catch(() => {});
+                await deleteApp(secondaryApp).catch(() => {});
+            }
         }
 
         function setHtmlIfChanged(el, html) {
@@ -2407,42 +2427,77 @@
             $("add-student-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 if (!isAdmin()) return;
-                const id = makeClientId("stu");
-                const studentData = {
-                    uid: id,
-                    name: $("ns-name").value.trim(),
-                    email: $("ns-email").value.trim().toLowerCase(),
-                    role: "student",
-                    status: "approved",
-                    banReason: "",
-                    studentPhone: $("ns-student-phone").value.trim(),
-                    parentPhone: $("ns-parent-phone").value.trim(),
-                    grade: $("ns-grade").value,
-                    group: $("ns-group").value,
-                    attendanceStatus: "unset",
-                    lastAttendanceDateKey: "",
-                    levelStatus: "standard_level",
-                    strikesCount: 0,
-                    extraSessionsCount: 0,
-                    reworkHomework: false,
-                    presentDaysMonth: 0,
-                    absentDaysMonth: 0,
-                    feesStatus: $("ns-fees").value,
-                    feesPaid: 0,
-                    feesTotal: 0,
-                    isOnline: false,
-                    lastSeenMs: 0
-                };
-                state.usersMap.set(id, { id, ...studentData });
-                saveUsersCache();
-                await enqueueOrRun({ type: "setUser", docId: id, data: studentData });
-                e.target.reset();
-                $("add-student-modal").classList.add("hidden");
-                populateDoorGroupFilter();
-                updateStatsAndDay10Banner();
-                renderDoorWorkspace();
-                renderAdminAccounts();
-                showToast("تمت إضافة الطالب.", "success");
+                const btn = $("ns-submit-btn");
+                const name = $("ns-name").value.trim();
+                const email = $("ns-email").value.trim().toLowerCase();
+                const password = $("ns-password").value;
+                const studentPhone = $("ns-student-phone").value.trim();
+                const parentPhone = $("ns-parent-phone").value.trim();
+                const grade = $("ns-grade").value;
+                const group = $("ns-group").value;
+                const feesStatus = $("ns-fees").value;
+
+                if (!email || password.length < 6) {
+                    showToast("أدخل بريداً إلكترونياً صحيحاً وكلمة مرور 6 أحرف على الأقل.", "error");
+                    return;
+                }
+                if (!navigator.onLine) {
+                    showToast("إنشاء حساب تسجيل دخول للطالب يتطلب اتصالاً بالإنترنت.", "error");
+                    return;
+                }
+
+                btn.disabled = true;
+                try {
+                    const uid = await createStudentAuthAccount({ email, password, name });
+                    const studentData = {
+                        uid,
+                        name,
+                        email,
+                        role: "student",
+                        status: "approved",
+                        banReason: "",
+                        studentPhone,
+                        parentPhone,
+                        grade,
+                        group,
+                        attendanceStatus: "unset",
+                        lastAttendanceDateKey: "",
+                        levelStatus: "standard_level",
+                        strikesCount: 0,
+                        extraSessionsCount: 0,
+                        reworkHomework: false,
+                        presentDaysMonth: 0,
+                        absentDaysMonth: 0,
+                        feesStatus,
+                        feesPaid: 0,
+                        feesTotal: 0,
+                        isOnline: false,
+                        lastSeenMs: 0
+                    };
+
+                    await setDoc(doc(db, "users", uid), {
+                        ...studentData,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+
+                    state.usersMap.set(uid, { id: uid, ...studentData });
+                    state.usersLoadedAt = Date.now();
+                    saveUsersCache();
+                    updateLastUpdatedLabel();
+
+                    e.target.reset();
+                    $("add-student-modal").classList.add("hidden");
+                    populateDoorGroupFilter();
+                    updateStatsAndDay10Banner();
+                    renderDoorWorkspace();
+                    renderAdminAccounts();
+                    showToast("تم إنشاء حساب الطالب وتفعيله بنجاح.", "success");
+                } catch (err) {
+                    showToast(authErrorMessage(err), "error");
+                } finally {
+                    btn.disabled = false;
+                }
             });
 
             $("door-grade-filter").addEventListener("change", () => { populateDoorGroupFilter(); renderDoorWorkspace(); });
